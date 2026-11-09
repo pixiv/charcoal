@@ -66,7 +66,7 @@ No error, no warning. The page just looks wrong.
 
 Not formally — only `createTheme` carries `@deprecated`. But the package has **no Design Token 2.0 support** and receives no new features, while `@charcoal-ui/tailwind-config` keeps getting them. Treat it as a dead end you migrate off, not as a forbidden API.
 
-Packages that _are_ formally deprecated: `@charcoal-ui/react-sandbox` (removal planned) and `@charcoal-ui/tailwind-diff` (announced as 廃止予定).
+Packages that _are_ formally deprecated: `@charcoal-ui/react-sandbox` (deprecated since v6; removal is being considered for the next major) and `@charcoal-ui/tailwind-diff` (announced as 廃止予定).
 
 ## Common mistakes
 
