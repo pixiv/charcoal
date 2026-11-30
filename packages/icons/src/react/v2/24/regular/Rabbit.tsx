@@ -12,7 +12,7 @@ const SvgRabbit = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
     {...props}
   >
     <path
-      d="M9.275 16.657a1 1 0 11-2 0 1 1 0 012 0zM16.725 16.657a1 1 0 11-2 0 1 1 0 012 0z"
+      d="M9.275 16.657a1 1 0 11-2 0 1 1 0 012 0zm7.45 0a1 1 0 11-2 0 1 1 0 012 0z"
       fill="currentColor"
     />
     <path

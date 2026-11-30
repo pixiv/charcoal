@@ -12,7 +12,7 @@ const SvgDot = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
     {...props}
   >
     <path
-      d="M3.5 9.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM8 9.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM14 8a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"
+      d="M3.5 9.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm4.5 0a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM14 8a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"
       fill="currentColor"
     />
   </svg>

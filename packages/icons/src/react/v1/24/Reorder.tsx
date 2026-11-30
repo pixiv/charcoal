@@ -15,7 +15,7 @@ const SvgReorder = (
     {...props}
   >
     <path
-      d="M5 5a1 1 0 000 2h14a1 1 0 100-2H5zM5 9a1 1 0 000 2h14a1 1 0 100-2H5zM4 14a1 1 0 011-1h14a1 1 0 110 2H5a1 1 0 01-1-1zM5 17a1 1 0 100 2h14a1 1 0 100-2H5z"
+      d="M5 5a1 1 0 000 2h14a1 1 0 100-2H5zm0 4a1 1 0 000 2h14a1 1 0 100-2H5zm-1 5a1 1 0 011-1h14a1 1 0 110 2H5a1 1 0 01-1-1zm1 3a1 1 0 100 2h14a1 1 0 100-2H5z"
       fill="currentColor"
     />
   </svg>

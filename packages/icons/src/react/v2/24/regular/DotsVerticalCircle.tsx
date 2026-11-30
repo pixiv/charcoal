@@ -15,7 +15,7 @@ const SvgDotsverticalcircle = (
     {...props}
   >
     <path
-      d="M11 8a1 1 0 102 0 1 1 0 00-2 0zM11 12a1 1 0 102 0 1 1 0 00-2 0zM12 17a1 1 0 110-2 1 1 0 010 2z"
+      d="M11 8a1 1 0 102 0 1 1 0 00-2 0zm0 4a1 1 0 102 0 1 1 0 00-2 0zm1 5a1 1 0 110-2 1 1 0 010 2z"
       fill="currentColor"
     />
     <path

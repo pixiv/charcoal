@@ -15,7 +15,7 @@ const SvgDotshorizontalcircle = (
     {...props}
   >
     <path
-      d="M12 13a1 1 0 100-2 1 1 0 000 2zM9 12a1 1 0 11-2 0 1 1 0 012 0zM16 13a1 1 0 100-2 1 1 0 000 2z"
+      d="M12 13a1 1 0 100-2 1 1 0 000 2zm-3-1a1 1 0 11-2 0 1 1 0 012 0zm7 1a1 1 0 100-2 1 1 0 000 2z"
       fill="currentColor"
     />
     <path
