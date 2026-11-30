@@ -45,6 +45,9 @@ jobs:
           OUTPUT_ROOT_DIR: ../icon-files/
         run: pnpm --filter @charcoal-ui/icons-cli cli:icons svg:optimize --ignoreFile ../../misc/icons-cli-denylist
 
+      - name: Format icon 1.0 SVGs
+        run: pnpm fmt:icons-svg 'packages/icon-files/svg/**/*.svg'
+
       - name: Generate icon 1.0 files
         env:
           OUTPUT_ROOT_DIR: ../icon-files/
@@ -70,6 +73,9 @@ jobs:
         env:
           OUTPUT_ROOT_DIR: ../icon-files/v2
         run: pnpm --filter @charcoal-ui/icons-cli cli:icons svg:optimize --ignoreFile ../../misc/icons-cli-denylist --color "#1F1F1F"
+
+      - name: Format icon 2.0 SVGs
+        run: pnpm fmt:icons-svg 'packages/icon-files/v2/svg/**/*.svg'
 
       - name: Generate icon 2.0 files
         env:
