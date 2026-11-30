@@ -6,11 +6,11 @@ const SvgImageoff = (
   ref: Ref<SVGSVGElement>,
 ) => (
   <svg
-    width={24}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
     height={24}
     viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+    width={24}
     ref={ref}
     {...props}
   >
@@ -19,10 +19,10 @@ const SvgImageoff = (
       fill="currentColor"
     />
     <path
-      fillRule="evenodd"
       clipRule="evenodd"
       d="M6.113 3.054l9.895 9.895.268-.165a2.75 2.75 0 013.366.37L21 14.477V6.75A3.75 3.75 0 0017.25 3H6.75c-.217 0-.43.018-.637.054zM14 8.75a1.75 1.75 0 113.5 0 1.75 1.75 0 01-3.5 0z"
       fill="currentColor"
+      fillRule="evenodd"
     />
   </svg>
 )

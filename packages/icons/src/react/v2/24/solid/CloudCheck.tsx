@@ -6,11 +6,11 @@ const SvgCloudcheck = (
   ref: Ref<SVGSVGElement>,
 ) => (
   <svg
-    width={24}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
     height={24}
     viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+    width={24}
     ref={ref}
     {...props}
   >
@@ -19,10 +19,10 @@ const SvgCloudcheck = (
       fill="currentColor"
     />
     <path
-      fillRule="evenodd"
       clipRule="evenodd"
       d="M18 23a5 5 0 100-10 5 5 0 000 10zm2.604-6.7a.5.5 0 010 .707l-3.247 3.246a.5.5 0 01-.707 0l-1.303-1.303a.5.5 0 11.707-.707l.95.95 2.892-2.893a.5.5 0 01.708 0z"
       fill="currentColor"
+      fillRule="evenodd"
     />
   </svg>
 )

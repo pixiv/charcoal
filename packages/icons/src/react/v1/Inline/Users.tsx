@@ -3,11 +3,11 @@ import type { SVGProps } from 'react'
 import { Ref, forwardRef } from 'react'
 const SvgUsers = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
   <svg
-    width={8}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
     height={12}
     viewBox="0 0 8 12"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+    width={8}
     ref={ref}
     {...props}
   >

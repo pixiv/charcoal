@@ -6,11 +6,11 @@ const SvgColorMixture = (
   ref: Ref<SVGSVGElement>,
 ) => (
   <svg
-    width={24}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
     height={24}
     viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+    width={24}
     ref={ref}
     {...props}
   >
@@ -19,19 +19,19 @@ const SvgColorMixture = (
       fill="currentColor"
     />
     <path
-      fillRule="evenodd"
       clipRule="evenodd"
       d="M15.685 6.386c-.84.973-1.613 1.885-2.273 2.879a1.693 1.693 0 01-2.821 0c-.653-.983-1.406-1.855-2.234-2.812l-.06-.07C7.22 7.68 6.213 8.938 5.34 10.294c-1.424 2.212-1.119 5.105.73 6.902 1.29 1.251 3.415 1.146 4.676-.244a1.694 1.694 0 012.508 0c1.261 1.39 3.387 1.495 4.675.244 1.85-1.797 2.155-4.69.73-6.902-.875-1.36-1.887-2.595-2.974-3.907z"
       fill="url(#paint0_linear_23698_16556)"
+      fillRule="evenodd"
     />
     <defs>
       <linearGradient
+        gradientUnits="userSpaceOnUse"
         id="paint0_linear_23698_16556"
         x1={19.105}
-        y1={8.488}
         x2={6.604}
+        y1={8.488}
         y2={16.235}
-        gradientUnits="userSpaceOnUse"
       >
         <stop stopColor="#fff" />
         <stop offset={1} />

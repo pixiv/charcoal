@@ -6,11 +6,11 @@ const SvgBringBackward = (
   ref: Ref<SVGSVGElement>,
 ) => (
   <svg
-    width={24}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
     height={24}
     viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+    width={24}
     ref={ref}
     {...props}
   >
@@ -19,10 +19,10 @@ const SvgBringBackward = (
       fill="currentColor"
     />
     <path
-      fillRule="evenodd"
       clipRule="evenodd"
       d="M12.522 13.693a1 1 0 01-1.044 0L4.394 9.359a1 1 0 010-1.706l7.084-4.334a1 1 0 011.044 0l7.084 4.334a1 1 0 010 1.706l-7.084 4.334zm0-8.383a1 1 0 00-1.044 0L6.26 8.506l5.218 3.196a1 1 0 001.044 0l5.218-3.196-5.218-3.196z"
       fill="currentColor"
+      fillRule="evenodd"
     />
   </svg>
 )

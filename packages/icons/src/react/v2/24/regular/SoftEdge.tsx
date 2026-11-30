@@ -6,11 +6,11 @@ const SvgSoftEdge = (
   ref: Ref<SVGSVGElement>,
 ) => (
   <svg
-    width={24}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
     height={24}
     viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+    width={24}
     ref={ref}
     {...props}
   >
@@ -19,10 +19,10 @@ const SvgSoftEdge = (
       fill="currentColor"
     />
     <path
-      fillRule="evenodd"
       clipRule="evenodd"
       d="M3.766 6.549a.75.75 0 00-.75.75v12.947c0 .415.336.75.75.75H16.44a.75.75 0 00.75-.75V13.3a6.75 6.75 0 00-6.75-6.75H3.766zm.75 12.947V8.05h5.923c2.9 0 5.25 2.35 5.25 5.25v6.197H4.516z"
       fill="currentColor"
+      fillRule="evenodd"
     />
   </svg>
 )

@@ -6,11 +6,11 @@ const SvgLayersetting = (
   ref: Ref<SVGSVGElement>,
 ) => (
   <svg
-    width={24}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
     height={24}
     viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+    width={24}
     ref={ref}
     {...props}
   >
@@ -19,10 +19,10 @@ const SvgLayersetting = (
       fill="currentColor"
     />
     <path
-      fillRule="evenodd"
       clipRule="evenodd"
       d="M18 23a5 5 0 100-10 5 5 0 000 10zm-.904-8.083c.6 0 1.11.375 1.312.903h2.378a.5.5 0 010 1h-2.378a1.404 1.404 0 01-2.623 0h-.57a.5.5 0 110-1h.57a1.404 1.404 0 011.311-.903zm-1.882 4.264h2.378a1.404 1.404 0 012.623 0h.57a.5.5 0 110 1h-.57a1.404 1.404 0 01-2.623 0h-2.378a.5.5 0 110-1z"
       fill="currentColor"
+      fillRule="evenodd"
     />
   </svg>
 )

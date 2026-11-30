@@ -6,11 +6,11 @@ const SvgHorizontalWriting = (
   ref: Ref<SVGSVGElement>,
 ) => (
   <svg
-    width={32}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
     height={32}
     viewBox="0 0 32 32"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+    width={32}
     ref={ref}
     {...props}
   >

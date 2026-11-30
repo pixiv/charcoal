@@ -6,11 +6,11 @@ const SvgAlbumadd = (
   ref: Ref<SVGSVGElement>,
 ) => (
   <svg
-    width={24}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
     height={24}
     viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+    width={24}
     ref={ref}
     {...props}
   >
@@ -19,20 +19,20 @@ const SvgAlbumadd = (
       fill="currentColor"
     />
     <path
-      fillRule="evenodd"
       clipRule="evenodd"
       d="M6.25 7.75a3 3 0 00-3 3v6.547l3.627-2.887a2.75 2.75 0 013.437.01l1.602 1.288a6.503 6.503 0 018.834-3.6V10.75a3 3 0 00-3-3H6.25zm1.396 4.016a1 1 0 11-2 0 1 1 0 012 0z"
       fill="currentColor"
+      fillRule="evenodd"
     />
     <path
       d="M9.373 15.588l2.161 1.739a6.47 6.47 0 00.835 3.923H6.25a3.001 3.001 0 01-2.878-2.15.752.752 0 00.118-.077l4.321-3.44a1.25 1.25 0 011.562.005z"
       fill="currentColor"
     />
     <path
-      fillRule="evenodd"
       clipRule="evenodd"
       d="M18 23a5 5 0 100-10 5 5 0 000 10zm.5-2.25V18.5h2.25a.5.5 0 000-1H18.5v-2.25a.5.5 0 00-1 0v2.25h-2.25a.5.5 0 000 1h2.25v2.25a.5.5 0 001 0z"
       fill="currentColor"
+      fillRule="evenodd"
     />
   </svg>
 )

@@ -6,11 +6,11 @@ const SvgCharacterreplace = (
   ref: Ref<SVGSVGElement>,
 ) => (
   <svg
-    width={24}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
     height={24}
     viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+    width={24}
     ref={ref}
     {...props}
   >
@@ -19,20 +19,20 @@ const SvgCharacterreplace = (
       fill="currentColor"
     />
     <path
-      fillRule="evenodd"
       clipRule="evenodd"
       d="M20.389 3.61a5.5 5.5 0 10-7.778 7.779 5.5 5.5 0 007.778-7.778zm-6.717 1.062a4 4 0 115.656 5.657 4 4 0 01-5.656-5.657z"
       fill="currentColor"
+      fillRule="evenodd"
     />
     <path
       d="M5.444 17.308a.75.75 0 011.058.079c.144.168.275.273.413.341.134.067.315.116.585.116.27 0 .45-.05.585-.116.138-.068.269-.174.413-.341a.75.75 0 111.137.979 2.811 2.811 0 01-.885.707c-.369.182-.782.271-1.25.271-.468 0-.88-.089-1.25-.271a2.811 2.811 0 01-.884-.707.75.75 0 01.078-1.058zM5.892 16.65a1 1 0 100-2 1 1 0 000 2zM10.108 15.65a1 1 0 11-2 0 1 1 0 012 0z"
       fill="currentColor"
     />
     <path
-      fillRule="evenodd"
       clipRule="evenodd"
       d="M3.61 12.61a5.5 5.5 0 117.779 7.779 5.5 5.5 0 01-7.778-7.778zm6.718 1.062a4 4 0 10-5.656 5.657 4 4 0 005.656-5.657z"
       fill="currentColor"
+      fillRule="evenodd"
     />
   </svg>
 )

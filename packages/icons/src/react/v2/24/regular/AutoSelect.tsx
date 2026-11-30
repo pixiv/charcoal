@@ -6,11 +6,11 @@ const SvgAutoSelect = (
   ref: Ref<SVGSVGElement>,
 ) => (
   <svg
-    width={24}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
     height={24}
     viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+    width={24}
     ref={ref}
     {...props}
   >
@@ -19,10 +19,10 @@ const SvgAutoSelect = (
       fill="currentColor"
     />
     <path
-      fillRule="evenodd"
       clipRule="evenodd"
       d="M11.983 7.89a3 3 0 114.243 4.242L7.21 21.148a3 3 0 11-4.243-4.243l9.016-9.015zm3.182 1.06a1.5 1.5 0 00-2.121 0l-1.506 1.506 2.122 2.121 1.505-1.505a1.5 1.5 0 000-2.122zm-2.672 4.794l-2.121-2.121-6.344 6.343a1.5 1.5 0 102.121 2.121l6.344-6.343z"
       fill="currentColor"
+      fillRule="evenodd"
     />
   </svg>
 )

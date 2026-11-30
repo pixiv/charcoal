@@ -6,11 +6,11 @@ const SvgWarntriangle = (
   ref: Ref<SVGSVGElement>,
 ) => (
   <svg
-    width={24}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
     height={24}
     viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+    width={24}
     ref={ref}
     {...props}
   >
@@ -19,10 +19,10 @@ const SvgWarntriangle = (
       fill="currentColor"
     />
     <path
-      fillRule="evenodd"
       clipRule="evenodd"
       d="M9.614 4.394c1.058-1.84 3.713-1.839 4.77.002L21.52 16.83c1.053 1.833-.27 4.119-2.385 4.119H4.848c-2.115 0-3.439-2.288-2.384-4.121l7.15-12.435zm3.468.748a1.25 1.25 0 00-2.167 0L3.764 17.577a1.25 1.25 0 001.084 1.873h14.288a1.25 1.25 0 001.084-1.872L13.082 5.142z"
       fill="currentColor"
+      fillRule="evenodd"
     />
   </svg>
 )

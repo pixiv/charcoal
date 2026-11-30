@@ -6,11 +6,11 @@ const SvgNextworks = (
   ref: Ref<SVGSVGElement>,
 ) => (
   <svg
-    width={14}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
     height={14}
     viewBox="0 0 14 14"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+    width={14}
     ref={ref}
     {...props}
   >

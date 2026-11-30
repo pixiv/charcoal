@@ -6,11 +6,11 @@ const SvgColorSets = (
   ref: Ref<SVGSVGElement>,
 ) => (
   <svg
-    width={24}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
     height={24}
     viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+    width={24}
     ref={ref}
     {...props}
   >
@@ -19,10 +19,10 @@ const SvgColorSets = (
       fill="currentColor"
     />
     <path
-      fillRule="evenodd"
       clipRule="evenodd"
       d="M16.645 17.897l-5.425-5.424-2.616 2.615a2.75 2.75 0 000 3.89l1.536 1.535a2.75 2.75 0 003.89 0l2.615-2.616zm-4.018-.126a1 1 0 01-1.414 0l-.007-.007a1 1 0 011.414-1.414l.007.007a1 1 0 010 1.414z"
       fill="currentColor"
+      fillRule="evenodd"
     />
   </svg>
 )

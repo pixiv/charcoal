@@ -6,11 +6,11 @@ const SvgLikeOnPrivate = (
   ref: Ref<SVGSVGElement>,
 ) => (
   <svg
-    width={32}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
     height={32}
     viewBox="0 0 32 32"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+    width={32}
     ref={ref}
     {...props}
   >
@@ -23,16 +23,16 @@ const SvgLikeOnPrivate = (
       fill="#fff"
     />
     <path
-      fillRule="evenodd"
       clipRule="evenodd"
       d="M32 24a3.998 3.998 0 00-2.02-3.477 5.5 5.5 0 00-10.96 0A3.998 3.998 0 0017 24v4a4 4 0 004 4h7a4 4 0 004-4v-4zm-2 0a2 2 0 00-2-2v-1a3.5 3.5 0 10-7 0v1a2 2 0 00-2 2v4a2 2 0 002 2h7a2 2 0 002-2v-4z"
       fill="#fff"
+      fillRule="evenodd"
     />
     <path
-      fillRule="evenodd"
       clipRule="evenodd"
       d="M28 22a2 2 0 012 2v4a2 2 0 01-2 2h-7a2 2 0 01-2-2v-4a2 2 0 012-2v-1a3.5 3.5 0 117 0v1zm-5-1a1.5 1.5 0 013 0v1h-3v-1z"
       fill="#1F1F1F"
+      fillRule="evenodd"
     />
   </svg>
 )

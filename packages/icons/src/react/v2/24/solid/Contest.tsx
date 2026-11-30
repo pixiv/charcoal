@@ -6,11 +6,11 @@ const SvgContest = (
   ref: Ref<SVGSVGElement>,
 ) => (
   <svg
-    width={24}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
     height={24}
     viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+    width={24}
     ref={ref}
     {...props}
   >
@@ -19,10 +19,10 @@ const SvgContest = (
       fill="currentColor"
     />
     <path
-      fillRule="evenodd"
       clipRule="evenodd"
       d="M12 7.25a7.5 7.5 0 100 15 7.5 7.5 0 000-15zm-3.5 7.5a3.5 3.5 0 117 0 3.5 3.5 0 01-7 0z"
       fill="currentColor"
+      fillRule="evenodd"
     />
   </svg>
 )

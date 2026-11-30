@@ -6,11 +6,11 @@ const SvgLayeropacity = (
   ref: Ref<SVGSVGElement>,
 ) => (
   <svg
-    width={24}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
     height={24}
     viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+    width={24}
     ref={ref}
     {...props}
   >
@@ -19,10 +19,10 @@ const SvgLayeropacity = (
       fill="currentColor"
     />
     <path
-      fillRule="evenodd"
       clipRule="evenodd"
       d="M18 23a5 5 0 100-10 5 5 0 000 10zm-3.008-6.623a1.385 1.385 0 112.77 0 1.385 1.385 0 01-2.77 0zm5.722-1.091a.5.5 0 010 .707l-4.721 4.721a.5.5 0 01-.707-.707l4.721-4.721a.5.5 0 01.707 0zm-1.091 2.952a1.385 1.385 0 100 2.77 1.385 1.385 0 000-2.77z"
       fill="currentColor"
+      fillRule="evenodd"
     />
   </svg>
 )

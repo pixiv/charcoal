@@ -6,11 +6,11 @@ const SvgSelectimage = (
   ref: Ref<SVGSVGElement>,
 ) => (
   <svg
-    width={24}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
     height={24}
     viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+    width={24}
     ref={ref}
     {...props}
   >
@@ -19,10 +19,10 @@ const SvgSelectimage = (
       fill="currentColor"
     />
     <path
-      fillRule="evenodd"
       clipRule="evenodd"
       d="M7.75 6A1.75 1.75 0 006 7.75v8.5c0 .966.784 1.75 1.75 1.75h8.5A1.75 1.75 0 0018 16.25v-8.5A1.75 1.75 0 0016.25 6h-8.5zM7.5 7.75a.25.25 0 01.25-.25h8.5a.25.25 0 01.25.25v8.5a.25.25 0 01-.25.25h-.568a.807.807 0 00-.029-.03l-3.58-3.581a2.75 2.75 0 00-3.89 0l-.683.684V7.75zm0 7.942v.558c0 .138.112.25.25.25h5.812l-2.55-2.55a1.25 1.25 0 00-1.768 0L7.53 15.664l-.03.028z"
       fill="currentColor"
+      fillRule="evenodd"
     />
   </svg>
 )
