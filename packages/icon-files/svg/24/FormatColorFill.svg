@@ -14,8 +14,12 @@
     d="M2 20h20c1.1 0 2 .9 2 2s-.9 2-2 2H2c-1.1 0-2-.9-2-2s.9-2 2-2z"
     fill="#0096FA"
     fill-rule="evenodd"
-  /><path
-    d="M2 20.25h20c.962 0 1.75.788 1.75 1.75s-.788 1.75-1.75 1.75H2c-.962 0-1.75-.788-1.75-1.75s.788-1.75 1.75-1.75z"
+  /><mask fill="#fff" id="a"><path
+      clip-rule="evenodd"
+      d="M2 20h20c1.1 0 2 .9 2 2s-.9 2-2 2H2c-1.1 0-2-.9-2-2s.9-2 2-2z"
+      fill-rule="evenodd"
+    /></mask><path
+    d="M2 20h20c1.1 0 2 .9 2 2s-.9 2-2 2H2c-1.1 0-2-.9-2-2s.9-2 2-2z"
+    mask="url(#a)"
     stroke="#000"
-    stroke-width=".5"
   /></svg>
