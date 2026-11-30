@@ -21,7 +21,7 @@ const SvgFaceEdit = (
       fillRule="evenodd"
     />
     <path
-      d="M8 11a2 2 0 11-4 0 2 2 0 014 0zM20 11a2 2 0 11-4 0 2 2 0 014 0z"
+      d="M8 11a2 2 0 11-4 0 2 2 0 014 0zm12 0a2 2 0 11-4 0 2 2 0 014 0z"
       fill="currentColor"
     />
   </svg>

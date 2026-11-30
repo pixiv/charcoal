@@ -12,7 +12,7 @@ const SvgIndex = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
     {...props}
   >
     <path
-      d="M9 7a1 1 0 011-1h9a1 1 0 110 2h-9a1 1 0 01-1-1zM9 12a1 1 0 011-1h9a1 1 0 110 2h-9a1 1 0 01-1-1zM10 16a1 1 0 100 2h9a1 1 0 100-2h-9z"
+      d="M9 7a1 1 0 011-1h9a1 1 0 110 2h-9a1 1 0 01-1-1zm0 5a1 1 0 011-1h9a1 1 0 110 2h-9a1 1 0 01-1-1zm1 4a1 1 0 100 2h9a1 1 0 100-2h-9z"
       fill="currentColor"
     />
     <rect fill="currentColor" height={3} rx={1.5} width={3} x={4} y={5.5} />

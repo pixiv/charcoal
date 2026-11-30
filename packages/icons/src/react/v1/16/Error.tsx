@@ -12,7 +12,7 @@ const SvgError = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
     {...props}
   >
     <path
-      d="M9 3.5a1 1 0 00-2 0v5a1 1 0 002 0v-5zM8 13.5A1.25 1.25 0 108 11a1.25 1.25 0 000 2.5z"
+      d="M9 3.5a1 1 0 00-2 0v5a1 1 0 002 0v-5zm-1 10A1.25 1.25 0 108 11a1.25 1.25 0 000 2.5z"
       fill="currentColor"
     />
   </svg>
