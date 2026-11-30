@@ -12,7 +12,7 @@ const SvgUsers = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
     {...props}
   >
     <path
-      d="M4 6A2.75 2.75 0 104 .5 2.75 2.75 0 004 6zm0 0a4 4 0 014 4 1 1 0 01-1 1H1a1 1 0 01-1-1 4 4 0 014-4z"
+      d="M4 6A2.75 2.75 0 104 .5 2.75 2.75 0 004 6zM4 6a4 4 0 014 4 1 1 0 01-1 1H1a1 1 0 01-1-1 4 4 0 014-4z"
       fill="currentColor"
     />
   </svg>

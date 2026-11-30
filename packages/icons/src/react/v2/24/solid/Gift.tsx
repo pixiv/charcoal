@@ -18,7 +18,7 @@ const SvgGift = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
       fillRule="evenodd"
     />
     <path
-      d="M5 14.75h6.25v7H7A2.75 2.75 0 014.25 19v-4.337c.24.057.492.087.75.087zm7.75 0v7H17A2.75 2.75 0 0019.75 19v-4.337c-.24.057-.492.087-.75.087h-6.25z"
+      d="M5 14.75h6.25v7H7A2.75 2.75 0 014.25 19v-4.337c.24.057.492.087.75.087zM12.75 14.75v7H17A2.75 2.75 0 0019.75 19v-4.337c-.24.057-.492.087-.75.087h-6.25z"
       fill="currentColor"
     />
   </svg>

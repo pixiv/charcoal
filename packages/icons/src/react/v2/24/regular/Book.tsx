@@ -12,7 +12,7 @@ const SvgBook = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
     {...props}
   >
     <path
-      d="M9 6.25a.75.75 0 000 1.5h6a.75.75 0 000-1.5H9zm0 4a.75.75 0 000 1.5h3a.75.75 0 000-1.5H9z"
+      d="M9 6.25a.75.75 0 000 1.5h6a.75.75 0 000-1.5H9zM9 10.25a.75.75 0 000 1.5h3a.75.75 0 000-1.5H9z"
       fill="currentColor"
     />
     <path

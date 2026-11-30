@@ -21,7 +21,7 @@ const SvgFormatLetterSpacing = (
       fillRule="evenodd"
     />
     <path
-      d="M6 4a1 1 0 00-2 0v9a1 1 0 102 0V4zm13-1a1 1 0 011 1v9a1 1 0 11-2 0V4a1 1 0 011-1z"
+      d="M6 4a1 1 0 00-2 0v9a1 1 0 102 0V4zM19 3a1 1 0 011 1v9a1 1 0 11-2 0V4a1 1 0 011-1z"
       fill="currentColor"
     />
     <path

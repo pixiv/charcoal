@@ -26,10 +26,17 @@ const SvgFormatColorFill = (
       fill="#0096FA"
       fillRule="evenodd"
     />
+    <mask fill="#fff" id="a">
+      <path
+        clipRule="evenodd"
+        d="M2 20h20c1.1 0 2 .9 2 2s-.9 2-2 2H2c-1.1 0-2-.9-2-2s.9-2 2-2z"
+        fillRule="evenodd"
+      />
+    </mask>
     <path
-      d="M2 20.25h20c.962 0 1.75.788 1.75 1.75s-.788 1.75-1.75 1.75H2c-.962 0-1.75-.788-1.75-1.75s.788-1.75 1.75-1.75z"
+      d="M2 20h20c1.1 0 2 .9 2 2s-.9 2-2 2H2c-1.1 0-2-.9-2-2s.9-2 2-2z"
+      mask="url(#a)"
       stroke="#000"
-      strokeWidth={0.5}
     />
   </svg>
 )

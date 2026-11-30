@@ -12,7 +12,7 @@ const SvgDelete = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
     {...props}
   >
     <path
-      d="M10 10.25a.75.75 0 01.75.75v5a.75.75 0 01-1.5 0v-5a.75.75 0 01.75-.75zm4.75.75a.75.75 0 00-1.5 0v5a.75.75 0 001.5 0v-5z"
+      d="M10 10.25a.75.75 0 01.75.75v5a.75.75 0 01-1.5 0v-5a.75.75 0 01.75-.75zM14.75 11a.75.75 0 00-1.5 0v5a.75.75 0 001.5 0v-5z"
       fill="currentColor"
     />
     <path

@@ -15,7 +15,7 @@ const SvgHightlightText = (
     {...props}
   >
     <path
-      d="M4 16a1 1 0 011 1v2h2a1 1 0 110 2H3v-4a1 1 0 011-1zm16 0a1 1 0 011 1v4h-4a1 1 0 110-2h2v-2a1 1 0 011-1z"
+      d="M4 16a1 1 0 011 1v2h2a1 1 0 110 2H3v-4a1 1 0 011-1zM20 16a1 1 0 011 1v4h-4a1 1 0 110-2h2v-2a1 1 0 011-1z"
       fill="currentColor"
     />
     <path
@@ -25,7 +25,7 @@ const SvgHightlightText = (
       fillRule="evenodd"
     />
     <path
-      d="M7 3a1 1 0 010 2H5v2a1 1 0 01-2 0V3h4zm14 4a1 1 0 11-2 0V5h-2a1 1 0 110-2h4v4z"
+      d="M7 3a1 1 0 010 2H5v2a1 1 0 01-2 0V3h4zM21 7a1 1 0 11-2 0V5h-2a1 1 0 110-2h4v4z"
       fill="currentColor"
     />
   </svg>

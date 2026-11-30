@@ -18,7 +18,7 @@ const SvgPause = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
       fillRule="evenodd"
     />
     <path
-      d="M9 8a1 1 0 00-1 1v6a1 1 0 001 1h1a1 1 0 001-1V9a1 1 0 00-1-1H9zm5 0a1 1 0 00-1 1v6a1 1 0 001 1h1a1 1 0 001-1V9a1 1 0 00-1-1h-1z"
+      d="M9 8a1 1 0 00-1 1v6a1 1 0 001 1h1a1 1 0 001-1V9a1 1 0 00-1-1H9zM14 8a1 1 0 00-1 1v6a1 1 0 001 1h1a1 1 0 001-1V9a1 1 0 00-1-1h-1z"
       fill="#fff"
     />
   </svg>

@@ -12,7 +12,7 @@ const SvgTrash = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
     {...props}
   >
     <path
-      d="M4 7a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1V7zm6-4h1.5a1 1 0 110 2h-7a1 1 0 010-2H6V2h4v1z"
+      d="M4 7a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1V7zM10 3h1.5a1 1 0 110 2h-7a1 1 0 010-2H6V2h4v1z"
       fill="currentColor"
     />
   </svg>
