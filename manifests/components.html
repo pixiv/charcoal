@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">13/43 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">39/43 infos</a><span class="filter-pill ok" aria-disabled="true">221 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">11/221 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">31 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">13/43 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">39/43 infos</a><span class="filter-pill ok" aria-disabled="true">222 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">11/222 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">31 docs ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note err" style="margin-bottom: 16px;">
-              <strong>Performance warning:</strong> <code>react-docgen-typescript</code> took <strong>74.0s</strong> to generate the manifest. This delay applies every time the manifest is used by an agent. Consider switching to the faster <code>react-docgen</code> in your <code>main.ts</code>:
+              <strong>Performance warning:</strong> <code>react-docgen-typescript</code> took <strong>59.0s</strong> to generate the manifest. This delay applies every time the manifest is used by an agent. Consider switching to the faster <code>react-docgen</code> in your <code>main.ts</code>:
               <pre><code>typescript: {
   reactDocgen: 'react-docgen',
 }</code></pre>
@@ -19619,9 +19619,9 @@ value?: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Modal</h2>
       <div class="badges">
-        <label for="c-21-react-modal-props" class="badge ok as-toggle">22 prop types</label>
+        <label for="c-21-react-modal-props" class="badge ok as-toggle">23 prop types</label>
         
-        <label for="c-21-react-modal-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-21-react-modal-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -19648,7 +19648,7 @@ value?: string</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
-              <span class="badge ok">22 prop types</span>
+              <span class="badge ok">23 prop types</span>
             </div>
             <pre><code>Component: packages/react/src/components/Modal/index.tsx::Modal</code></pre>
             <pre><code>Props:</code></pre>
@@ -19721,6 +19721,12 @@ ref?: LegacyRef&lt;HTMLDivElement&gt;
  * The accessibility role for the dialog.
  */
 role?: &quot;alertdialog&quot; | &quot;dialog&quot; = &#39;dialog&#39;
+
+/**
+ * `inside` にするとダイアログの高さを画面内に収め、`ModalBody` だけをスクロールさせる。
+ * `ModalButtons` を `ModalBody` の外（後ろ）に置くとボタンは下に固定される
+ */
+scroll?: Scroll
 
 /**
  * When user interacts with the argument element outside of the overlay ref,
@@ -19954,6 +19960,50 @@ import { OverlayProvider } from 'react-aria';</code></pre>
                 isDismissable
                 isOpen={state.isOpen}
                 onClose={() =&gt; state.close()} /&gt;
+        &lt;/OverlayProvider&gt;
+    );
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Scroll Inside</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ScrollInside = () =&gt; {
+    const state = useOverlayTriggerState({ defaultOpen })
+
+    return (
+        &lt;OverlayProvider&gt;
+            &lt;Button onClick={() =&gt; state.open()}&gt;Open Modal&lt;/Button&gt;
+            &lt;Modal
+                title=&quot;react/Title&quot;
+                scroll=&quot;inside&quot;
+                isDismissable
+                isOpen={state.isOpen}
+                onClose={() =&gt; state.close()}&gt;
+                &lt;ModalHeader /&gt;
+                &lt;ModalBody&gt;
+                    &lt;ModalVStack&gt;
+                        {Array.from({ length: 12 }, (_, i) =&gt; (
+                          &lt;StyledModalText key={i}&gt;
+                            {i + 1}. Lorem ipsum dolor sit amet consectetur adipisicing
+                            elit. Quod placeat tenetur, necessitatibus laudantium cumque
+                            exercitationem provident. Quaerat iure enim, eveniet dolores
+                            earum odio quo possimus fugiat aspernatur, numquam, commodi
+                            repellat.
+                          &lt;/StyledModalText&gt;
+                        ))}
+                    &lt;/ModalVStack&gt;
+                &lt;/ModalBody&gt;
+                &lt;ModalButtons&gt;
+                    &lt;Button variant=&quot;Primary&quot; onClick={() =&gt; state.close()} fullWidth&gt;Apply
+                                    &lt;/Button&gt;
+                    &lt;ModalDismissButton&gt;Cancel&lt;/ModalDismissButton&gt;
+                &lt;/ModalButtons&gt;
+            &lt;/Modal&gt;
         &lt;/OverlayProvider&gt;
     );
 };</code></pre>

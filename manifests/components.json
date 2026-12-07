@@ -2700,6 +2700,30 @@
               "name": "BottomSheet"
             }
           },
+          "scroll": {
+            "defaultValue": null,
+            "description": "`inside` にするとダイアログの高さを画面内に収め、`ModalBody` だけをスクロールさせる。\n`ModalButtons` を `ModalBody` の外（後ろ）に置くとボタンは下に固定される",
+            "name": "scroll",
+            "declarations": [
+              {
+                "fileName": "charcoal/packages/react/src/components/Modal/index.tsx",
+                "name": "TypeLiteral"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "Scroll",
+              "value": [
+                {
+                  "value": "\"outside\""
+                },
+                {
+                  "value": "\"inside\""
+                }
+              ]
+            }
+          },
           "isOpen": {
             "defaultValue": null,
             "description": "",
@@ -2865,6 +2889,11 @@
           "id": "react-modal--background-scroll",
           "name": "Background Scroll",
           "snippet": "const BackgroundScroll = () => {\n    const state = useOverlayTriggerState({ defaultOpen })\n\n    return (\n        <OverlayProvider>\n            <div\n                style={{\n                  height: 1024,\n                }}>\n                <Button onClick={() => state.open()}>Open Modal</Button>\n            </div>\n            <M\n                title=\"react/Title\"\n                isDismissable\n                isOpen={state.isOpen}\n                onClose={() => state.close()} />\n        </OverlayProvider>\n    );\n};"
+        },
+        {
+          "id": "react-modal--scroll-inside",
+          "name": "Scroll Inside",
+          "snippet": "const ScrollInside = () => {\n    const state = useOverlayTriggerState({ defaultOpen })\n\n    return (\n        <OverlayProvider>\n            <Button onClick={() => state.open()}>Open Modal</Button>\n            <Modal\n                title=\"react/Title\"\n                scroll=\"inside\"\n                isDismissable\n                isOpen={state.isOpen}\n                onClose={() => state.close()}>\n                <ModalHeader />\n                <ModalBody>\n                    <ModalVStack>\n                        {Array.from({ length: 12 }, (_, i) => (\n                          <StyledModalText key={i}>\n                            {i + 1}. Lorem ipsum dolor sit amet consectetur adipisicing\n                            elit. Quod placeat tenetur, necessitatibus laudantium cumque\n                            exercitationem provident. Quaerat iure enim, eveniet dolores\n                            earum odio quo possimus fugiat aspernatur, numquam, commodi\n                            repellat.\n                          </StyledModalText>\n                        ))}\n                    </ModalVStack>\n                </ModalBody>\n                <ModalButtons>\n                    <Button variant=\"Primary\" onClick={() => state.close()} fullWidth>Apply\n                                    </Button>\n                    <ModalDismissButton>Cancel</ModalDismissButton>\n                </ModalButtons>\n            </Modal>\n        </OverlayProvider>\n    );\n};"
         }
       ],
       "import": "import {\n  Button,\n  Checkbox,\n  DropdownMenuItem,\n  DropdownSelector,\n  Modal,\n  ModalAlign,\n  ModalBody,\n  ModalButtons,\n  ModalDismissButton,\n  ModalHeader,\n  TextField,\n} from '@charcoal-ui/react';\nimport { OverlayProvider } from 'react-aria';"
@@ -6926,6 +6955,6 @@
   },
   "meta": {
     "docgen": "react-docgen-typescript",
-    "durationMs": 74032
+    "durationMs": 58991
   }
 }
