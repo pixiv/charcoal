@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">13/43 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">39/43 infos</a><span class="filter-pill ok" aria-disabled="true">222 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">11/222 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">31 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">13/43 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">39/43 infos</a><span class="filter-pill ok" aria-disabled="true">224 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">11/224 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">31 docs ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note err" style="margin-bottom: 16px;">
-              <strong>Performance warning:</strong> <code>react-docgen-typescript</code> took <strong>59.0s</strong> to generate the manifest. This delay applies every time the manifest is used by an agent. Consider switching to the faster <code>react-docgen</code> in your <code>main.ts</code>:
+              <strong>Performance warning:</strong> <code>react-docgen-typescript</code> took <strong>55.6s</strong> to generate the manifest. This delay applies every time the manifest is used by an agent. Consider switching to the faster <code>react-docgen</code> in your <code>main.ts</code>:
               <pre><code>typescript: {
   reactDocgen: 'react-docgen',
 }</code></pre>
@@ -33830,9 +33830,9 @@ theme?: DefaultTheme</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TextField</h2>
       <div class="badges">
-        <label for="c-39-react-textfield-props" class="badge ok as-toggle">14 prop types</label>
+        <label for="c-39-react-textfield-props" class="badge ok as-toggle">15 prop types</label>
         <label for="c-39-react-textfield-info" class="badge info as-toggle">1 info</label>
-        <label for="c-39-react-textfield-stories" class="badge ok as-toggle">14 stories</label>
+        <label for="c-39-react-textfield-stories" class="badge ok as-toggle">16 stories</label>
         
         
       </div>
@@ -33866,11 +33866,11 @@ theme?: DefaultTheme</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
-              <span class="badge ok">14 prop types</span>
+              <span class="badge ok">15 prop types</span>
             </div>
             <pre><code>Component: packages/react/src/components/TextField/index.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>assistiveText?: string
+            <pre><code>assistiveText?: ReactNode
 
 css?: CSSProp&lt;DefaultTheme&gt; | ThemeProp&lt;DefaultTheme&gt;
 
@@ -33883,6 +33883,8 @@ invalid?: boolean
 label?: string
 
 onChange?: ((value: string) =&gt; void)
+
+optionalText?: string
 
 prefix?: ReactNode = null
 
@@ -33975,6 +33977,18 @@ import Clickable from '../Clickable';</code></pre>
             </div>
             <div class="note ok">
               <div class="row">
+                <span class="ex-name">Optional Text</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const OptionalText = () =&gt; {
+  return &lt;TextField label=&quot;Label&quot; showLabel optionalText=&quot;任意&quot; /&gt;
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
                 <span class="ex-name">Assistive Text</span>
                 <span class="badge ok">story ok</span>
               </div>
@@ -33982,6 +33996,69 @@ import Clickable from '../Clickable';</code></pre>
               
               <pre><code>const AssistiveText = () =&gt; {
   return &lt;TextField label=&quot;Label&quot; assistiveText=&quot;説明が入ります&quot; /&gt;
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Assistive Text With Link</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const AssistiveTextWithLink = () =&gt; {
+  return (
+    &lt;div style={{ display: &#39;grid&#39;, gap: 24, width: 320 }}&gt;
+      &lt;TextField
+        label=&quot;通常&quot;
+        assistiveText={
+          &lt;&gt;
+            パスワードは8文字以上で入力してください。
+            &lt;Clickable component=&quot;a&quot; href=&quot;https://www.pixiv.net/&quot;&gt;
+              パスワードの要件を確認する
+            &lt;/Clickable&gt;
+          &lt;/&gt;
+        }
+      /&gt;
+      &lt;TextField
+        label=&quot;Invalid&quot;
+        invalid
+        assistiveText={
+          &lt;&gt;
+            メールアドレスの形式が正しくありません。
+            &lt;Clickable component=&quot;a&quot; href=&quot;https://www.pixiv.net/&quot;&gt;
+              メールアドレスの入力規則を確認する
+            &lt;/Clickable&gt;
+          &lt;/&gt;
+        }
+      /&gt;
+      &lt;TextField
+        label=&quot;Disabled&quot;
+        disabled
+        assistiveText={
+          &lt;&gt;
+            この項目は現在変更できません。
+            &lt;Clickable component=&quot;a&quot; href=&quot;https://www.pixiv.net/&quot;&gt;
+              アカウント設定の変更方法を確認する
+            &lt;/Clickable&gt;
+          &lt;/&gt;
+        }
+      /&gt;
+      &lt;TextField
+        label=&quot;長文と横overflow&quot;
+        assistiveText={
+          &lt;&gt;
+            長文の折り返しと横方向のoverflowを確認できます。
+            長文の折り返しと横方向のoverflowを確認できます。
+            長文の折り返しと横方向のoverflowを確認できます。
+            &lt;Clickable component=&quot;a&quot; href=&quot;https://pixiv.net&quot;&gt;
+              パスワード再設定の詳細ガイドを確認する
+            &lt;/Clickable&gt;
+          &lt;/&gt;
+        }
+      /&gt;
+    &lt;/div&gt;
+  )
 };</code></pre>
               
             </div>

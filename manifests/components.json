@@ -5122,7 +5122,7 @@
             ],
             "required": false,
             "type": {
-              "name": "string"
+              "name": "ReactNode"
             }
           },
           "invalid": {
@@ -5161,6 +5161,21 @@
             "defaultValue": null,
             "description": "",
             "name": "requiredText",
+            "declarations": [
+              {
+                "fileName": "charcoal/packages/react/src/components/TextField/index.tsx",
+                "name": "TypeLiteral"
+              }
+            ],
+            "required": false,
+            "type": {
+              "name": "string"
+            }
+          },
+          "optionalText": {
+            "defaultValue": null,
+            "description": "",
+            "name": "optionalText",
             "declarations": [
               {
                 "fileName": "charcoal/packages/react/src/components/TextField/index.tsx",
@@ -5271,9 +5286,19 @@
           "snippet": "const RequiredText = () => {\n  return <TextField label=\"Label\" showLabel required requiredText=\"*必須\" />\n};"
         },
         {
+          "id": "react-textfield--optional-text",
+          "name": "Optional Text",
+          "snippet": "const OptionalText = () => {\n  return <TextField label=\"Label\" showLabel optionalText=\"任意\" />\n};"
+        },
+        {
           "id": "react-textfield--assistive-text",
           "name": "Assistive Text",
           "snippet": "const AssistiveText = () => {\n  return <TextField label=\"Label\" assistiveText=\"説明が入ります\" />\n};"
+        },
+        {
+          "id": "react-textfield--assistive-text-with-link",
+          "name": "Assistive Text With Link",
+          "snippet": "const AssistiveTextWithLink = () => {\n  return (\n    <div style={{ display: 'grid', gap: 24, width: 320 }}>\n      <TextField\n        label=\"通常\"\n        assistiveText={\n          <>\n            パスワードは8文字以上で入力してください。\n            <Clickable component=\"a\" href=\"https://www.pixiv.net/\">\n              パスワードの要件を確認する\n            </Clickable>\n          </>\n        }\n      />\n      <TextField\n        label=\"Invalid\"\n        invalid\n        assistiveText={\n          <>\n            メールアドレスの形式が正しくありません。\n            <Clickable component=\"a\" href=\"https://www.pixiv.net/\">\n              メールアドレスの入力規則を確認する\n            </Clickable>\n          </>\n        }\n      />\n      <TextField\n        label=\"Disabled\"\n        disabled\n        assistiveText={\n          <>\n            この項目は現在変更できません。\n            <Clickable component=\"a\" href=\"https://www.pixiv.net/\">\n              アカウント設定の変更方法を確認する\n            </Clickable>\n          </>\n        }\n      />\n      <TextField\n        label=\"長文と横overflow\"\n        assistiveText={\n          <>\n            長文の折り返しと横方向のoverflowを確認できます。\n            長文の折り返しと横方向のoverflowを確認できます。\n            長文の折り返しと横方向のoverflowを確認できます。\n            <Clickable component=\"a\" href=\"https://pixiv.net\">\n              パスワード再設定の詳細ガイドを確認する\n            </Clickable>\n          </>\n        }\n      />\n    </div>\n  )\n};"
         },
         {
           "id": "react-textfield--sub-label",
@@ -6955,6 +6980,6 @@
   },
   "meta": {
     "docgen": "react-docgen-typescript",
-    "durationMs": 58991
+    "durationMs": 55639
   }
 }
