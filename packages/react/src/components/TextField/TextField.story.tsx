@@ -119,11 +119,7 @@ export const AssistiveTextWithLink: StoryObj<typeof TextField> = {
 export const SubLabel: StoryObj<typeof TextField> = {
   render() {
     return (
-      <TextField
-        label="Label"
-        subLabel={<Clickable>Text Link</Clickable>}
-        showLabel
-      />
+      <TextField label="Label" subLabel={<Clickable>Text Link</Clickable>} />
     )
   },
 }

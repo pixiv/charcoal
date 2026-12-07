@@ -13740,6 +13740,58 @@ exports[`Storybook Tests > react/TextField > react/TextField > Number 1`] = `
 </div>
 `;
 
+exports[`Storybook Tests > react/TextField > react/TextField > OptionalText 1`] = `
+<div>
+  <div
+    data-dark="false"
+  >
+    <div
+      aria-disabled="false"
+      class="charcoal-text-field-root"
+    >
+      <div
+        class="charcoal-field-label-root"
+      >
+        <label
+          class="charcoal-field-label"
+          for="test-id"
+          id="test-id"
+        >
+          Label
+        </label>
+        <div
+          class="charcoal-field-label-required-text"
+        >
+          任意
+        </div>
+        <div
+          class="charcoal-field-label-sub-label"
+        >
+          <span />
+        </div>
+      </div>
+      <div
+        class="charcoal-text-field-container"
+        data-invalid="false"
+      >
+        <div
+          class="charcoal-text-field-input-root"
+        >
+          <input
+            aria-labelledby="test-id"
+            class="charcoal-text-field-input"
+            data-invalid="false"
+            id="test-id"
+            type="text"
+            value=""
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
 exports[`Storybook Tests > react/TextField > react/TextField > Placeholder 1`] = `
 <div>
   <div
