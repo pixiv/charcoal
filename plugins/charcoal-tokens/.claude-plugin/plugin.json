@@ -1,0 +1,17 @@
+{
+  "name": "charcoal-tokens",
+  "version": "0.1.0-g50a455e0",
+  "description": "Choose the charcoal token for a color, text style, spacing, radius or border instead of a literal.",
+  "author": {
+    "name": "pixiv"
+  },
+  "homepage": "https://github.com/pixiv/charcoal",
+  "repository": "https://github.com/pixiv/charcoal",
+  "license": "Apache-2.0",
+  "keywords": [
+    "charcoal",
+    "pixiv",
+    "design-system",
+    "design-tokens"
+  ]
+}

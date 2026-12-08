@@ -1,5 +1,5 @@
 {
-  "description": "Ask the user before building on existing code that imports a deprecated @charcoal-ui package; load choosing-charcoal-icons before writing code that renders Charcoal icons",
+  "description": "Hooks of charcoal",
   "hooks": {
     "PostToolUse": [
       {

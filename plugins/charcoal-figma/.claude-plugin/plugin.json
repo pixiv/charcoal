@@ -1,0 +1,17 @@
+{
+  "name": "charcoal-figma",
+  "version": "0.1.0-g1e120c4f",
+  "description": "Turn a Figma link into files a teammate can build from without any Figma access of their own, and build a screen from them.",
+  "author": {
+    "name": "pixiv"
+  },
+  "homepage": "https://github.com/pixiv/charcoal",
+  "repository": "https://github.com/pixiv/charcoal",
+  "license": "Apache-2.0",
+  "keywords": [
+    "charcoal",
+    "pixiv",
+    "design-system",
+    "figma"
+  ]
+}

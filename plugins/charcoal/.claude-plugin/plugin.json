@@ -1,0 +1,25 @@
+{
+  "name": "charcoal",
+  "version": "0.1.0-gffa6a873",
+  "description": "Every charcoal skill and hook in one plugin: setup, tokens, icons, deprecated APIs and Figma. Install the charcoal-* plugins instead to take only some of them.",
+  "author": {
+    "name": "pixiv"
+  },
+  "homepage": "https://github.com/pixiv/charcoal",
+  "repository": "https://github.com/pixiv/charcoal",
+  "license": "Apache-2.0",
+  "keywords": [
+    "charcoal",
+    "pixiv",
+    "design-system",
+    "css-variables",
+    "tailwind",
+    "styled-components",
+    "react",
+    "deprecated",
+    "migration",
+    "design-tokens",
+    "icons",
+    "figma"
+  ]
+}

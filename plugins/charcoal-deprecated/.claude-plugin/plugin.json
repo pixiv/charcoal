@@ -1,0 +1,18 @@
+{
+  "name": "charcoal-deprecated",
+  "version": "0.1.0-gf9295d8a",
+  "description": "Keep deprecated @charcoal-ui packages and APIs out of new code, with a hook that asks the user before building on existing code that imports one.",
+  "author": {
+    "name": "pixiv"
+  },
+  "homepage": "https://github.com/pixiv/charcoal",
+  "repository": "https://github.com/pixiv/charcoal",
+  "license": "Apache-2.0",
+  "keywords": [
+    "charcoal",
+    "pixiv",
+    "design-system",
+    "deprecated",
+    "migration"
+  ]
+}

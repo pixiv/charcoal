@@ -1,0 +1,17 @@
+{
+  "name": "charcoal-icons",
+  "version": "0.1.0-g004f8c69",
+  "description": "Choose the Charcoal icon whose glyph the design draws, Icons 1.0 or 2.0, with a hook that has the agent compare the design with the glyphs before it writes icon names.",
+  "author": {
+    "name": "pixiv"
+  },
+  "homepage": "https://github.com/pixiv/charcoal",
+  "repository": "https://github.com/pixiv/charcoal",
+  "license": "Apache-2.0",
+  "keywords": [
+    "charcoal",
+    "pixiv",
+    "design-system",
+    "icons"
+  ]
+}

@@ -12,6 +12,7 @@ export default defineConfig([
       'dev/',
       'storybook-static/',
       'coverage/',
+      'plugins/',
       '**/.next/',
       'misc/',
       'packages/tailwind-diff/bin/tailwind-diff.js',

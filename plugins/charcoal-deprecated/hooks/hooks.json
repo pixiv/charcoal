@@ -1,0 +1,27 @@
+{
+  "description": "Hooks of charcoal-deprecated",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Read|Bash|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/avoiding-deprecated-charcoal-apis/bin/deprecated-hook.mjs\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "AskUserQuestion|Write|Edit|MultiEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/avoiding-deprecated-charcoal-apis/bin/deprecated-hook.mjs\""
+          }
+        ]
+      }
+    ]
+  }
+}

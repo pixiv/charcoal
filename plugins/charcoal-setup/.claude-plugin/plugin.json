@@ -1,0 +1,20 @@
+{
+  "name": "charcoal-setup",
+  "version": "0.1.0-g7966f5ec",
+  "description": "Set up @charcoal-ui in an app: choose between CSS variables, Tailwind and styled-components, then wire the chosen one, with Design Token 2.0 opt-in and theme switching.",
+  "author": {
+    "name": "pixiv"
+  },
+  "homepage": "https://github.com/pixiv/charcoal",
+  "repository": "https://github.com/pixiv/charcoal",
+  "license": "Apache-2.0",
+  "keywords": [
+    "charcoal",
+    "pixiv",
+    "design-system",
+    "css-variables",
+    "tailwind",
+    "styled-components",
+    "react"
+  ]
+}
