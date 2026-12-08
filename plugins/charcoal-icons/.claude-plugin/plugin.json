@@ -1,6 +1,6 @@
 {
   "name": "charcoal-icons",
-  "version": "0.1.0-g004f8c69",
+  "version": "0.1.0-g1815c62d",
   "description": "Choose the Charcoal icon whose glyph the design draws, Icons 1.0 or 2.0, with a hook that has the agent compare the design with the glyphs before it writes icon names.",
   "author": {
     "name": "pixiv"

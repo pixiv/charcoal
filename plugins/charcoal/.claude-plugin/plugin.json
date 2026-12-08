@@ -1,6 +1,6 @@
 {
   "name": "charcoal",
-  "version": "0.1.0-g5a6f5c6f",
+  "version": "0.1.0-g9b8bb13b",
   "description": "Every charcoal skill and hook in one plugin: setup, tokens, icons, deprecated APIs and Figma. Install the charcoal-* plugins instead to take only some of them.",
   "author": {
     "name": "pixiv"
