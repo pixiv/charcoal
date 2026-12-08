@@ -18,6 +18,7 @@ choose its tokens once it is in.
 | Skill                      | Use it for                                                      |
 | -------------------------- | --------------------------------------------------------------- |
 | `choosing-charcoal-tokens` | Which color, text style, spacing, radius or border token to use |
+| `choosing-charcoal-icons`  | Which icon name draws the glyph in the design, Icons 1.0 or 2.0 |
 | `prepare-figma-design`     | Turning a Figma link into files a teammate can build from       |
 | `implement-figma-design`   | Building a screen from those files, and checking it matches     |
 
@@ -55,6 +56,10 @@ As a plugin, from this repository:
 The Claude Code plugin also ships a hook (`hooks/hooks.json`). When the agent reads existing code that imports `@charcoal-ui/react-sandbox` or `@charcoal-ui/tailwind-diff`, the hook tells it the package is deprecated and that migrating is the user's call. Until the agent has asked with AskUserQuestion, its writes to code files are blocked. Without the hook, agents read such code and built on it without asking, even with the skill installed and an instruction to ask in the skill.
 
 In a headless run where nobody can answer (`claude -p` in CI, say), set `CHARCOAL_DEPRECATED_GATE=0` to keep the note and drop the block. `npx skills` installs skills only, so this hook is Claude Code plugin only.
+
+### The icon hook
+
+The plugin's second hook (`skills/choosing-charcoal-icons/bin/icons-hook.mjs`) keeps agents from naming icons from memory. A write that renders a Charcoal icon, or draws one by hand with a symbol character or CSS on empty elements, is blocked until `choosing-charcoal-icons` is loaded. After that, the first write is sent back once when the design has not been compared with the glyphs (`bin/match-icon.mjs`), when the names disagree with that comparison, or when icons are still drawn by hand; at Stop, hand-drawn icons that were sent back and are still there are pointed out once. On a selection-only benchmark of icons never used in tuning (Codex, 144 picks), agents chose 17 right with no plugin, 128 with the skill alone, and 138 with the skill and this hook.
 
 ## Install for Codex, Cursor, and others
 
@@ -106,7 +111,7 @@ charcoal/
 ├── .claude-plugin/
 │   └── marketplace.json   # Claude Code plugin entry
 ├── hooks/
-│   └── hooks.json         # the deprecated-package hook, plugin only
+│   └── hooks.json         # the deprecated-package and icon hooks, plugin only
 └── skills/
     ├── choosing-charcoal-styling/SKILL.md
     ├── setting-up-charcoal-css-variables/SKILL.md
@@ -119,6 +124,10 @@ charcoal/
     ├── choosing-charcoal-tokens/
     │   ├── SKILL.md
     │   └── references/        # the design team's guidelines
+    ├── choosing-charcoal-icons/
+    │   ├── SKILL.md
+    │   ├── references/        # React SVG, Tailwind and custom-element routes
+    │   └── bin/               # icons-hook.mjs and match-icon.mjs
     ├── prepare-figma-design/
     │   ├── SKILL.md
     │   └── bin/               # fetch-design.mjs and its modules
