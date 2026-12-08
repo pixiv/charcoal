@@ -1,5 +1,5 @@
 {
-  "description": "Ask the user before building on existing code that imports a deprecated @charcoal-ui package",
+  "description": "Ask the user before building on existing code that imports a deprecated @charcoal-ui package; load choosing-charcoal-icons before writing code that renders Charcoal icons",
   "hooks": {
     "PostToolUse": [
       {
@@ -8,6 +8,15 @@
           {
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/avoiding-deprecated-charcoal-apis/bin/deprecated-hook.mjs\""
+          }
+        ]
+      },
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/choosing-charcoal-icons/bin/icons-hook.mjs\""
           }
         ]
       }
@@ -19,6 +28,25 @@
           {
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/avoiding-deprecated-charcoal-apis/bin/deprecated-hook.mjs\""
+          }
+        ]
+      },
+      {
+        "matcher": "Skill|Write|Edit|MultiEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/choosing-charcoal-icons/bin/icons-hook.mjs\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/choosing-charcoal-icons/bin/icons-hook.mjs\""
           }
         ]
       }
