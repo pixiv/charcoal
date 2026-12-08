@@ -44,22 +44,38 @@ They exist because charcoal's own documentation is not machine-readable: the doc
 
 ## Install for Claude Code
 
-As a plugin, from this repository:
+As a plugin, from this repository. `charcoal` carries every skill and hook:
 
 ```
 /plugin marketplace add pixiv/charcoal
 /plugin install charcoal@charcoal
 ```
 
+Or take only the parts you need. Each part is its own plugin:
+
+| Plugin                | Skills                                                   | Hook                |
+| --------------------- | -------------------------------------------------------- | ------------------- |
+| `charcoal-setup`      | `choosing-charcoal-styling` and the three `setting-up-*` |                     |
+| `charcoal-deprecated` | `avoiding-deprecated-charcoal-apis`                      | the deprecated hook |
+| `charcoal-tokens`     | `choosing-charcoal-tokens`                               |                     |
+| `charcoal-icons`      | `choosing-charcoal-icons`                                | the icon hook       |
+| `charcoal-figma`      | `prepare-figma-design`, `implement-figma-design`         |                     |
+
+```
+/plugin install charcoal-icons@charcoal
+```
+
+`charcoal-deprecated` names the `setting-up-*` skills of `charcoal-setup`, so install the two together.
+
 ### The deprecated-package hook
 
-The Claude Code plugin also ships a hook (`hooks/hooks.json`). When the agent reads existing code that imports `@charcoal-ui/react-sandbox` or `@charcoal-ui/tailwind-diff`, the hook tells it the package is deprecated and that migrating is the user's call. Until the agent has asked with AskUserQuestion, its writes to code files are blocked. Without the hook, agents read such code and built on it without asking, even with the skill installed and an instruction to ask in the skill.
+`charcoal-deprecated` (and `charcoal`) ships a hook. When the agent reads existing code that imports `@charcoal-ui/react-sandbox` or `@charcoal-ui/tailwind-diff`, the hook tells it the package is deprecated and that migrating is the user's call. Until the agent has asked with AskUserQuestion, its writes to code files are blocked. Without the hook, agents read such code and built on it without asking, even with the skill installed and an instruction to ask in the skill.
 
 In a headless run where nobody can answer (`claude -p` in CI, say), set `CHARCOAL_DEPRECATED_GATE=0` to keep the note and drop the block. `npx skills` installs skills only, so this hook is Claude Code plugin only.
 
 ### The icon hook
 
-The plugin's second hook (`skills/choosing-charcoal-icons/bin/icons-hook.mjs`) keeps agents from naming icons from memory. The skill alone was not enough: building a screen, agents often wrote icon names from memory without loading it, and even after loading it they went back to the Icons 1.0 name they remembered over the glyph the comparison ranked first. A write that renders a Charcoal icon, or draws one by hand with a symbol character or CSS on empty elements, is blocked until `choosing-charcoal-icons` is loaded. After that, the first write is sent back once when the design has not been compared with the glyphs (`bin/match-icon.mjs`), when the names disagree with that comparison, or when icons are still drawn by hand; at Stop, hand-drawn icons that were sent back and are still there are pointed out once. On a selection-only benchmark of icons never used in tuning (Codex, 144 picks), agents chose 17 right with no plugin, 128 with the skill alone, and 138 with the skill and this hook.
+`charcoal-icons` (and `charcoal`) ships a hook (`skills/choosing-charcoal-icons/bin/icons-hook.mjs`) that keeps agents from naming icons from memory. The skill alone was not enough: building a screen, agents often wrote icon names from memory without loading it, and even after loading it they went back to the Icons 1.0 name they remembered over the glyph the comparison ranked first. A write that renders a Charcoal icon, or draws one by hand with a symbol character or CSS on empty elements, is blocked until `choosing-charcoal-icons` is loaded. After that, the first write is sent back once when the design has not been compared with the glyphs (`bin/match-icon.mjs`), when the names disagree with that comparison, or when icons are still drawn by hand; at Stop, hand-drawn icons that were sent back and are still there are pointed out once. On a selection-only benchmark of icons never used in tuning (Codex, 144 picks), agents chose 17 right with no plugin, 128 with the skill alone, and 138 with the skill and this hook.
 
 ## Install for Codex, Cursor, and others
 
@@ -109,10 +125,14 @@ Then ask the agent something the skills cover — "charcoal のボタンに色�
 ```
 charcoal/
 ├── .claude-plugin/
-│   └── marketplace.json   # Claude Code plugin entry
-├── hooks/
-│   └── hooks.json         # the deprecated-package and icon hooks, plugin only
-└── skills/
+│   └── marketplace.json   # generated: lists plugins/*
+├── plugins/               # generated: one Claude Code plugin per part, and charcoal for all
+│   └── charcoal-icons/
+│       ├── .claude-plugin/plugin.json   # version 0.1.0-g<hash of the plugin's files>
+│       ├── hooks/hooks.json
+│       └── skills/choosing-charcoal-icons/
+└── skills/                # the source: edit here
+    ├── build-plugins.mjs  # builds plugins/ and the marketplace from skills/
     ├── choosing-charcoal-styling/SKILL.md
     ├── setting-up-charcoal-css-variables/SKILL.md
     ├── setting-up-charcoal-tailwind/SKILL.md
@@ -120,7 +140,7 @@ charcoal/
     ├── avoiding-deprecated-charcoal-apis/
     │   ├── SKILL.md
     │   ├── references/packages.md
-    │   └── bin/deprecated-hook.mjs   # what hooks/hooks.json runs
+    │   └── bin/deprecated-hook.mjs   # the deprecated hook
     ├── choosing-charcoal-tokens/
     │   ├── SKILL.md
     │   └── references/        # the design team's guidelines
@@ -136,7 +156,7 @@ charcoal/
         └── bin/               # check-design.mjs
 ```
 
-Both installers read the same `skills/` directory — `npx skills` scans it directly, and also honours the `.claude-plugin/` manifest. There is one copy of every fact.
+`skills/` holds the one copy of every fact. `npx skills` installs from it, and `skills/build-plugins.mjs` copies it into `plugins/` for Claude Code, leaving out tests. After changing anything under `skills/`, run `node skills/build-plugins.mjs` and commit `plugins/` with it; `pnpm test` fails while the committed plugins are stale. Each plugin's version is a hash of its files, so an installed copy sees every change without a hand-made bump, and the build fails when a plugin names a skill it does not ship (allow one in `ALLOWED_REFERENCES` only when the text offers it as optional).
 
 ## Editing
 
