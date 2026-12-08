@@ -17,7 +17,7 @@
  * hook found agents act on.
  */
 import { createHash } from 'node:crypto'
-import { constants } from 'node:fs'
+import { constants, mkdirSync } from 'node:fs'
 import {
   access,
   appendFile,
@@ -27,7 +27,7 @@ import {
   rm,
   writeFile,
 } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
+import { homedir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
@@ -222,13 +222,38 @@ async function iconKeys(code, cwd) {
 }
 
 /**
+ * The default directory for the hook's state: the user's own cache, closed to other users,
+ * so nobody else can plant a ranking or read the copies of files kept for comparison.
+ */
+const privateStateDir = () => {
+  const dir = join(homedir(), '.cache', 'charcoal-icons')
+  mkdirSync(dir, { recursive: true, mode: 0o700 })
+  return dir
+}
+
+/** A line match-icon writes: box, the key ranked first, and its lead over the second. */
+const RANKED_LINE = /^[\d,@.]+\t[\w./-]+(?:\t[\d.]+)?$/
+
+/**
+ * The rankings recorded for the project in cwd, as [box, key, margin].
+ *
+ * @param {string} cwd
+ * @param {string} stateDir
+ */
+const readRanked = async (cwd, stateDir) =>
+  (await readFile(rankedFile(cwd, stateDir), 'utf8').catch(() => ''))
+    .split('\n')
+    .filter((line) => RANKED_LINE.test(line))
+    .map((line) => line.split('\t'))
+
+/**
  * Where match-icon records the key it ranked first for each box, for the project in cwd.
  * The script writes it; the hook compares written keys with it.
  *
  * @param {string} cwd
  * @param {string} [stateDir]
  */
-export const rankedFile = (cwd, stateDir = tmpdir()) =>
+export const rankedFile = (cwd, stateDir = privateStateDir()) =>
   join(
     stateDir,
     `charcoal-icons-ranked-${createHash('sha1').update(resolve(cwd)).digest('hex').slice(0, 12)}`,
@@ -399,12 +424,7 @@ async function stopReason(input, stateDir, loaded) {
       text.includes(`iconv${rest.length > 1 ? 2 : 1}${flat(rest.at(-1))}`)
     )
   }
-  const ranked = (
-    await readFile(rankedFile(cwd, stateDir), 'utf8').catch(() => '')
-  )
-    .split('\n')
-    .filter(Boolean)
-    .map((line) => line.split('\t'))
+  const ranked = await readRanked(cwd, stateDir)
   // A top that barely leads came from a badly cut box (`24/Archive` by 0.005 beside a
   // bookmark); asking for it at the end replaces a right icon with a wrong one.
   const unused =
@@ -433,7 +453,12 @@ async function stopReason(input, stateDir, loaded) {
     ...shown
       .filter((line) => line.startsWith('symbol:'))
       .map((line) => line.slice(7))
-      .filter((c) => new RegExp(`>\\s*${c}\\s*<`, 'u').test(screens))
+      .filter((c) =>
+        new RegExp(
+          `>\\s*${c.replace(/[\\^$.*+?()[\]{}|/]/g, '\\$&')}\\s*<`,
+          'u',
+        ).test(screens),
+      )
       .map((c) => `\`${c}\``),
   ]
   if (
@@ -637,7 +662,7 @@ const exists = (path) =>
  * @param {{ session_id?: string, cwd?: string, hook_event_name?: string, tool_name?: string, tool_input?: Record<string, unknown> }} input
  * @param {{ stateDir?: string }} [options]
  */
-export async function respond(input, { stateDir = tmpdir() } = {}) {
+export async function respond(input, { stateDir = privateStateDir() } = {}) {
   const loaded = join(
     stateDir,
     `charcoal-icons-loaded-${input.session_id ?? 'unknown'}`,
@@ -736,14 +761,7 @@ export async function respond(input, { stateDir = tmpdir() } = {}) {
         !shown.has(`css:${tag}`) && !prior.replace(/\s+/g, ' ').includes(tag),
     )
     // The last key ranked first for each box the script was run on.
-    const ranked = [
-      ...new Map(
-        (await readFile(rankedFile(cwd, stateDir), 'utf8').catch(() => ''))
-          .split('\n')
-          .filter(Boolean)
-          .map((line) => line.split('\t')),
-      ),
-    ]
+    const ranked = [...new Map(await readRanked(cwd, stateDir))]
     // A written key disagrees when match-icon ranked the same icon first in another
     // generation (`24/Play` where it ranked `24/regular/play`). A key whose box was not
     // run is left alone.
