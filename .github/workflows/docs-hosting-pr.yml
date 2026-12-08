@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   build_and_preview:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     # NOTE: forkされたリポジトリからのPullRequestだと権限の関係でOIDCによる認証が利用できないためスキップする
     # c.f. https://github.com/pixiv/charcoal/issues/277
@@ -64,6 +64,7 @@ jobs:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           expires: 7d
           projectId: pixiv-charcoal-web
+          firebaseToolsVersion: '15.34.0'
           firebaseServiceAccount: ${{ env.SERVICE_ACCOUNT_KEY }}
         env:
           FIREBASE_CLI_PREVIEWS: hostingchannels

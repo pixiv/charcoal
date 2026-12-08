@@ -16,6 +16,15 @@ const svgo = new Svgo({
   ],
 })
 
+const pathDataOptimizer = new Svgo({
+  full: true,
+  plugins: [{ convertPathData: true }],
+})
+
+export async function normalizeSvgPathData(input: string) {
+  return (await pathDataOptimizer.optimize(input)).data
+}
+
 /**
  * SVGを最適化するオプション
  */
@@ -28,6 +37,7 @@ interface Options {
    * svgoによる最適化を行わない
    */
   withoutOptimizeBySVGO?: boolean
+  normalizePathData?: boolean
 }
 
 export async function optimizeSvg(input: string, options: Options) {
@@ -42,9 +52,11 @@ export async function optimizeSvg(input: string, options: Options) {
 
   if (options.withoutOptimizeBySVGO === true) {
     return svg.outerHTML
-  } else {
-    return (await svgo.optimize(svg.outerHTML)).data
   }
+
+  const { data } = await svgo.optimize(svg.outerHTML)
+  // mergePaths can create new opportunities for convertPathData.
+  return options.normalizePathData ? normalizeSvgPathData(data) : data
 }
 
 const TARGET_ATTRS = ['fill', 'stroke']

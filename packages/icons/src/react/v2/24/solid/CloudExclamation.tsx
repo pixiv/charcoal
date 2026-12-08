@@ -6,11 +6,11 @@ const SvgCloudexclamation = (
   ref: Ref<SVGSVGElement>,
 ) => (
   <svg
-    width={24}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
     height={24}
     viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+    width={24}
     ref={ref}
     {...props}
   >
@@ -19,10 +19,10 @@ const SvgCloudexclamation = (
       fill="currentColor"
     />
     <path
-      fillRule="evenodd"
       clipRule="evenodd"
       d="M19.208 14.193a1.394 1.394 0 00-2.409 0l-3.612 6.24c-.532.92.136 2.067 1.204 2.067h7.218c1.068 0 1.736-1.147 1.205-2.067l-3.606-6.24zm-.708 2.004a.5.5 0 10-1 0v2.4a.5.5 0 101 0v-2.4zm-.425 5.103a.638.638 0 00.625-.65c0-.359-.28-.65-.625-.65h-.05a.638.638 0 00-.625.65c0 .359.28.65.625.65h.05z"
       fill="currentColor"
+      fillRule="evenodd"
     />
   </svg>
 )
