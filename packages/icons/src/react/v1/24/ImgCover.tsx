@@ -6,11 +6,11 @@ const SvgImgCover = (
   ref: Ref<SVGSVGElement>,
 ) => (
   <svg
-    width={24}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
     height={24}
     viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+    width={24}
     ref={ref}
     {...props}
   >
@@ -19,15 +19,15 @@ const SvgImgCover = (
       fill="currentColor"
     />
     <path
-      fillRule="evenodd"
       clipRule="evenodd"
       d="M5 2a3 3 0 00-3 3v14a3 3 0 003 3h10a3 3 0 003-3V5a3 3 0 00-3-3H5zM4 5a1 1 0 011-1h10a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5z"
       fill="currentColor"
+      fillRule="evenodd"
     />
     <path
-      opacity={0.32}
       d="M19 5h2a1 1 0 011 1v12a1 1 0 01-1 1h-2V5z"
       fill="currentColor"
+      opacity={0.32}
     />
   </svg>
 )
