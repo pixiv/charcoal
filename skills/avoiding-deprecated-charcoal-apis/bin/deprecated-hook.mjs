@@ -16,8 +16,10 @@
  * project's own tooling: signed as a plugin's advice, the note was set aside until the
  * gate blocked a write.
  */
+import { createHash } from 'node:crypto'
+import { mkdirSync } from 'node:fs'
 import { access, realpath, writeFile } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
+import { homedir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
@@ -88,6 +90,16 @@ const exists = (path) =>
   )
 
 /**
+ * The default directory for the hook's markers: the user's own cache, closed to other users,
+ * so nobody else can plant or remove a marker.
+ */
+const privateStateDir = () => {
+  const dir = join(homedir(), '.cache', 'charcoal-deprecated')
+  mkdirSync(dir, { recursive: true, mode: 0o700 })
+  return dir
+}
+
+/**
  * The hook's stdout for one event, or undefined to stay silent.
  *
  * @param {HookInput} input
@@ -95,12 +107,15 @@ const exists = (path) =>
  */
 export async function respond(
   input,
-  { stateDir = tmpdir(), gate = true } = {},
+  { stateDir = privateStateDir(), gate = true } = {},
 ) {
   const marker = (/** @type {string} */ kind) =>
     join(
       stateDir,
-      `charcoal-deprecated-${kind}-${input.session_id ?? 'unknown'}`,
+      `charcoal-deprecated-${kind}-${createHash('sha256')
+        .update(String(input.session_id ?? 'unknown'))
+        .digest('hex')
+        .slice(0, 32)}`,
     )
 
   if (input.hook_event_name === 'PostToolUse') {
