@@ -1,6 +1,6 @@
 {
   "name": "charcoal-deprecated",
-  "version": "0.1.0-gf9295d8a",
+  "version": "0.1.0-g2ad99651",
   "description": "Keep deprecated @charcoal-ui packages and APIs out of new code, with a hook that asks the user before building on existing code that imports one.",
   "author": {
     "name": "pixiv"

@@ -1,5 +1,5 @@
 /**
- * Claude Code hook for the charcoal plugin: keeps an agent from silently building on
+ * Hook for the charcoal plugin: keeps an agent from silently building on
  * existing code that imports a deprecated `@charcoal-ui` package.
  *
  * - PostToolUse on Read / Bash / Grep: when the output shows such an import, record it and,

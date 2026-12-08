@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Builds the Claude Code plugins under plugins/ and the marketplace that lists them from
+ * Builds the plugins under plugins/ and the marketplace that lists them from
  * the skills in this directory, which stay the one source (`npx skills` reads them here).
  *
  * usage: node skills/build-plugins.mjs           rebuilds plugins/ and .claude-plugin/marketplace.json

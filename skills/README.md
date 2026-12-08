@@ -71,7 +71,7 @@ Or take only the parts you need. Each part is its own plugin:
 
 `charcoal-deprecated` (and `charcoal`) ships a hook. When the agent reads existing code that imports `@charcoal-ui/react-sandbox` or `@charcoal-ui/tailwind-diff`, the hook tells it the package is deprecated and that migrating is the user's call. Until the agent has asked with AskUserQuestion, its writes to code files are blocked. Without the hook, agents read such code and built on it without asking, even with the skill installed and an instruction to ask in the skill.
 
-In a headless run where nobody can answer (`claude -p` in CI, say), set `CHARCOAL_DEPRECATED_GATE=0` to keep the note and drop the block. `npx skills` installs skills only, so this hook is Claude Code plugin only.
+In a headless run where nobody can answer (`claude -p` in CI, say), set `CHARCOAL_DEPRECATED_GATE=0` to keep the note and drop the block. `npx skills` installs skills only, so this hook comes only with the plugin.
 
 ### The icon hook
 
@@ -126,7 +126,7 @@ Then ask the agent something the skills cover — "charcoal のボタンに色�
 charcoal/
 ├── .claude-plugin/
 │   └── marketplace.json   # generated: lists plugins/*
-├── plugins/               # generated: one Claude Code plugin per part, and charcoal for all
+├── plugins/               # generated: one plugin per part, and charcoal for all
 │   └── charcoal-icons/
 │       ├── .claude-plugin/plugin.json   # version 0.1.0-g<hash of the plugin's files>
 │       ├── hooks/hooks.json
@@ -156,7 +156,7 @@ charcoal/
         └── bin/               # check-design.mjs
 ```
 
-`skills/` holds the one copy of every fact. `npx skills` installs from it, and `skills/build-plugins.mjs` copies it into `plugins/` for Claude Code, leaving out tests. After changing anything under `skills/`, run `node skills/build-plugins.mjs` and commit `plugins/` with it; `pnpm test` fails while the committed plugins are stale. Each plugin's version is a hash of its files, so an installed copy sees every change without a hand-made bump, and the build fails when a plugin names a skill it does not ship (allow one in `ALLOWED_REFERENCES` only when the text offers it as optional).
+`skills/` holds the one copy of every fact. `npx skills` installs from it, and `skills/build-plugins.mjs` copies it into `plugins/`, leaving out tests. After changing anything under `skills/`, run `node skills/build-plugins.mjs` and commit `plugins/` with it; `pnpm test` fails while the committed plugins are stale. Each plugin's version is a hash of its files, so an installed copy sees every change without a hand-made bump, and the build fails when a plugin names a skill it does not ship (allow one in `ALLOWED_REFERENCES` only when the text offers it as optional).
 
 ## Editing
 
