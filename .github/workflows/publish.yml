@@ -16,18 +16,26 @@ on:
           - beta
           - rc
 
+permissions: {}
+
 jobs:
   validate-inputs:
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-26.04
-    permissions: {}
+    outputs:
+      release_ref: ${{ steps.validate.outputs.release_ref }}
     steps:
       - name: Validate release inputs
+        id: validate
         shell: bash
         env:
           RELEASE_VERSION: ${{ inputs.version }}
           RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
+          if [[ "$GITHUB_REF" != refs/heads/main && ! "$GITHUB_REF" =~ ^refs/heads/release/[^/]+$ ]]; then
+            echo "::error::Select main or a release/* branch."
+            exit 1
+          fi
+
           number='(0|[1-9][0-9]*)'
           prerelease_id="($number|[0-9]*[A-Za-z-][0-9A-Za-z-]*)"
           build_id='[0-9A-Za-z-]+'
@@ -45,19 +53,24 @@ jobs:
               ;;
           esac
 
+          if [[ "$GITHUB_REF" != refs/heads/main && "$RELEASE_TAG" == latest ]]; then
+            echo "::error::Only main can publish to the latest dist-tag."
+            exit 1
+          fi
+
+          printf 'release_ref=%s\n' "$GITHUB_REF" >> "$GITHUB_OUTPUT"
+
   build:
-    if: github.ref == 'refs/heads/main'
     needs: validate-inputs
+    if: needs.validate-inputs.outputs.release_ref != ''
     runs-on: ubuntu-26.04
     permissions:
       contents: write
       id-token: write
     environment: www.npmjs.com
+    env:
+      RELEASE_REF: ${{ needs.validate-inputs.outputs.release_ref }}
     steps:
-      - name: Get pnpm store path
-        id: pnpm-store-path
-        run: echo "dir=$(pnpm store path)" >> $GITHUB_OUTPUT
-
       - name: Checkout repository
         uses: actions/checkout@v7
 
@@ -82,16 +95,29 @@ jobs:
           git config --local user.name "actions-user"
 
       - name: Set package version
-        run: pnpm lerna version "$RELEASE_VERSION" --no-push --force-publish --yes
+        id: version
+        run: |
+          pnpm lerna version "$RELEASE_VERSION" --no-push --force-publish --yes
+          release_tag="$(git describe --exact-match --tags HEAD)"
+          printf 'tag_ref=refs/tags/%s\n' "$release_tag" >> "$GITHUB_OUTPUT"
         env:
           RELEASE_VERSION: ${{ inputs.version }}
 
       - name: Build & Publish to npmjs
-        run: pnpm release --tag "$RELEASE_TAG"
+        shell: bash
+        run: |
+          remote_ref="$(git ls-remote --exit-code --refs origin "$RELEASE_REF")"
+          if [[ "$remote_ref" != "$GITHUB_SHA"$'\t'"$RELEASE_REF" ]]; then
+            echo "::error::The release branch moved after this run started. Start a new release run."
+            exit 1
+          fi
+
+          pnpm release --tag "$RELEASE_TAG"
         env:
           RELEASE_TAG: ${{ inputs.release_tag }}
           NPM_CONFIG_PROVENANCE: true
 
-      # push tag only when publish success
-      - name: git push version up commits
-        run: git push origin HEAD:refs/heads/main --tags
+      - name: Push version commit and tag
+        env:
+          RELEASE_TAG_REF: ${{ steps.version.outputs.tag_ref }}
+        run: git push --atomic origin "HEAD:$RELEASE_REF" "$RELEASE_TAG_REF"
