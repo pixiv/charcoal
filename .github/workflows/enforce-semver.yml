@@ -9,6 +9,9 @@ env:
   # see: https://github.com/pixiv/charcoal/issues/labels
   SEMVER_LABELS: '["major", "minor", "patch", "beta"]'
 
+permissions:
+  pull-requests: read
+
 jobs:
   enforce-semver:
     runs-on: ubuntu-26.04
@@ -18,8 +21,8 @@ jobs:
           script: |
             const { issue, repo } = context
 
-            const { data: pull } = await github.rest.issues.get({
-              issue_number: issue.number,
+            const { data: pull } = await github.rest.pulls.get({
+              pull_number: issue.number,
               owner: repo.owner,
               repo: repo.repo,
             })
