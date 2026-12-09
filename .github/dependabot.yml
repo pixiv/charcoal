@@ -45,12 +45,15 @@ updates:
           - 'storybook'
           - '@storybook/*'
           - '@vueless/storybook-dark-mode'
+      vitest:
+        patterns:
+          - 'vitest'
+          - '@vitest/*'
       build-tools:
         patterns:
           - 'tsdown'
           - 'vite'
           - '@vitejs/*'
-          - 'vitest'
           - 'esbuild'
           - '@rollup/*'
         update-types:
