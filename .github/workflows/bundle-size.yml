@@ -8,6 +8,9 @@ permissions:
 
 jobs:
   build:
+    permissions:
+      contents: read
+      pull-requests: write
     runs-on: ubuntu-26.04
 
     steps:

@@ -3,15 +3,53 @@ name: Dependabot Helper
 on:
   pull_request:
     types: [opened, synchronize, reopened]
+  workflow_call:
+    inputs:
+      labels-only:
+        type: boolean
+        default: false
 
 permissions: {}
 
 jobs:
+  label:
+    if: inputs.labels-only
+    runs-on: ubuntu-26.04
+    permissions:
+      issues: write
+    steps:
+      - name: Keep the highest SemVer label
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const issue = { ...context.repo, issue_number: context.issue.number }
+            const versions = ['major', 'minor', 'patch']
+            const { data } = await github.rest.issues.get(issue)
+            let labels = data.labels.map(({ name }) => name)
+
+            if (!labels.some(label => versions.includes(label) || label === 'beta')) {
+              const { data } = await github.rest.issues.addLabels({ ...issue, labels: ['patch'] })
+              labels = data.map(({ name }) => name)
+            }
+
+            const lowerVersions = versions.filter(label => labels.includes(label)).slice(1)
+            for (const name of lowerVersions) {
+              try {
+                await github.rest.issues.removeLabel({ ...issue, name })
+              } catch (error) {
+                // Another label event may have already removed it.
+                if (error.status !== 404) throw error
+              }
+            }
+
   metadata:
     permissions:
       contents: read
       pull-requests: read
-    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'pixiv/charcoal'
+    if: |
+      !inputs.labels-only &&
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.repository == 'pixiv/charcoal'
     runs-on: ubuntu-26.04
     outputs:
       dependency-names: ${{ steps.metadata.outputs.dependency-names }}
@@ -24,38 +62,6 @@ jobs:
         uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-
-  label:
-    permissions:
-      issues: write
-    needs: metadata
-    runs-on: ubuntu-26.04
-    steps:
-      - name: Add semver label
-        uses: actions/github-script@v9
-        env:
-          UPDATE_TYPE: ${{ needs.metadata.outputs.update-type }}
-          DEPENDENCY_TYPE: ${{ needs.metadata.outputs.dependency-type }}
-        with:
-          script: |
-            const updateType = process.env.UPDATE_TYPE;
-            const depType = process.env.DEPENDENCY_TYPE;
-
-            // major update on production dependency → minor (conservative)
-            // everything else → patch
-            let semverLabel = 'patch';
-            if (updateType === 'version-update:semver-major' && depType === 'direct:production') {
-              semverLabel = 'minor';
-            }
-
-            await github.rest.issues.addLabels({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-              labels: [semverLabel],
-            });
-
-            console.log(`Added "${semverLabel}" label (update-type: ${updateType}, dep-type: ${depType})`);
 
   comment:
     permissions:
