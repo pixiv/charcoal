@@ -3,9 +3,23 @@ name: Publish to npmjs
 on:
   workflow_dispatch:
     inputs:
-      version:
-        description: 'リリースしたいバージョン名'
+      bump:
+        description: 'バージョンの更新方法'
         required: true
+        type: choice
+        default: patch
+        options:
+          - patch
+          - minor
+          - major
+          - prepatch
+          - preminor
+          - premajor
+          - prerelease
+          - custom
+      version:
+        description: 'custom の場合のみ指定するバージョン'
+        type: string
       release_tag:
         description: 'Release tag'
         required: true
@@ -23,25 +37,19 @@ jobs:
     runs-on: ubuntu-26.04
     outputs:
       release_ref: ${{ steps.validate.outputs.release_ref }}
+      version_arg: ${{ steps.validate.outputs.version_arg }}
+      preid: ${{ steps.validate.outputs.preid }}
     steps:
       - name: Validate release inputs
         id: validate
         shell: bash
         env:
+          BUMP: ${{ inputs.bump }}
           RELEASE_VERSION: ${{ inputs.version }}
           RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
           if [[ "$GITHUB_REF_TYPE" != branch ]]; then
             echo "::error::Select a branch to publish from."
-            exit 1
-          fi
-
-          number='(0|[1-9][0-9]*)'
-          prerelease_id="($number|[0-9]*[A-Za-z-][0-9A-Za-z-]*)"
-          build_id='[0-9A-Za-z-]+'
-          version_pattern="^v?$number\.$number\.$number(-$prerelease_id(\.$prerelease_id)*)?(\+$build_id(\.$build_id)*)?$"
-          if [[ ! "$RELEASE_VERSION" =~ $version_pattern ]]; then
-            echo "::error::Enter a semantic version such as 6.4.2, 6.5.0-beta.0, or 6.5.0-rc.1."
             exit 1
           fi
 
@@ -58,6 +66,41 @@ jobs:
             exit 1
           fi
 
+          version_arg="$BUMP"
+          preid=''
+          case "$BUMP" in
+            patch|minor|major)
+              ;;
+            prepatch|preminor|premajor|prerelease)
+              if [[ "$RELEASE_TAG" == latest ]]; then
+                echo "::error::Select beta or rc for a prerelease bump."
+                exit 1
+              fi
+              preid="$RELEASE_TAG"
+              ;;
+            custom)
+              number='(0|[1-9][0-9]*)'
+              prerelease_id="($number|[0-9]*[A-Za-z-][0-9A-Za-z-]*)"
+              build_id='[0-9A-Za-z-]+'
+              version_pattern="^v?$number\.$number\.$number(-$prerelease_id(\.$prerelease_id)*)?(\+$build_id(\.$build_id)*)?$"
+              if [[ ! "$RELEASE_VERSION" =~ $version_pattern ]]; then
+                echo "::error::Enter a semantic version such as 6.4.2, 6.5.0-beta.0, or 6.5.0-rc.1."
+                exit 1
+              fi
+              version_arg="$RELEASE_VERSION"
+              ;;
+            *)
+              echo "::error::Select a supported version bump."
+              exit 1
+              ;;
+          esac
+
+          if [[ "$BUMP" != custom && -n "$RELEASE_VERSION" ]]; then
+            echo "::error::Enter a version only when selecting custom."
+            exit 1
+          fi
+
+          printf 'version_arg=%s\npreid=%s\n' "$version_arg" "$preid" >> "$GITHUB_OUTPUT"
           printf 'release_ref=%s\n' "$GITHUB_REF" >> "$GITHUB_OUTPUT"
 
   build:
@@ -68,6 +111,9 @@ jobs:
       contents: write
       id-token: write
     environment: www.npmjs.com
+    concurrency:
+      group: npm-publish
+      queue: max
     env:
       RELEASE_REF: ${{ needs.validate-inputs.outputs.release_ref }}
     steps:
@@ -96,12 +142,20 @@ jobs:
 
       - name: Set package version
         id: version
+        shell: bash
+        env:
+          VERSION_ARG: ${{ needs.validate-inputs.outputs.version_arg }}
+          PREID: ${{ needs.validate-inputs.outputs.preid }}
         run: |
-          pnpm lerna version "$RELEASE_VERSION" --no-push --force-publish --yes
+          options=(--no-push --force-publish --yes)
+          if [[ -n "$PREID" ]]; then
+            options+=(--preid "$PREID")
+          fi
+
+          pnpm lerna version "$VERSION_ARG" "${options[@]}"
           release_tag="$(git describe --exact-match --tags HEAD)"
           printf 'tag_ref=refs/tags/%s\n' "$release_tag" >> "$GITHUB_OUTPUT"
-        env:
-          RELEASE_VERSION: ${{ inputs.version }}
+          echo "Release version: $(node -p "require('./lerna.json').version")"
 
       - name: Build & Publish to npmjs
         shell: bash
@@ -112,9 +166,19 @@ jobs:
             exit 1
           fi
 
+          if git ls-remote --exit-code --refs origin "$RELEASE_TAG_REF"; then
+            echo "::error::Git tag $RELEASE_TAG_REF already exists on origin."
+            exit 1
+          elif [[ $? != 2 ]]; then
+            echo "::error::Could not verify that the Git tag is available."
+            exit 1
+          fi
+
+          node misc/check-npm-release.mjs
           pnpm release --tag "$RELEASE_TAG"
         env:
           RELEASE_TAG: ${{ inputs.release_tag }}
+          RELEASE_TAG_REF: ${{ steps.version.outputs.tag_ref }}
           NPM_CONFIG_PROVENANCE: true
 
       - name: Push version commit and tag
