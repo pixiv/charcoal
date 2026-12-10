@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";function t(e){throw Error(arguments.length===0?`unreachable`:`unreachable (${JSON.stringify(e)})`)}function n(){return(n=e((()=>{})))()}export{t as n,n as t};

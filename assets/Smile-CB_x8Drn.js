@@ -1,1 +1,0 @@
-import{n as e}from"./chunk-BneVvdWh.js";var t;e((()=>{t=`<svg  xmlns="http://www.w3.org/2000/svg"  fill="none"  height="12"  viewBox="0 0 12 12"  width="12"><path    d="M2 6a2 2 0 100-4 2 2 0 000 4zm8 0a2 2 0 100-4 2 2 0 000 4zm-.11 2.89a5.5 5.5 0 01-7.78 0 1 1 0 011.415-1.415 3.5 3.5 0 004.95 0 1 1 0 011.414 1.414z"    fill="currentColor"  /></svg>`}))();export{t as default};

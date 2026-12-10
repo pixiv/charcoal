@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";var t;function n(){return(n=e((()=>{t=`<svg  xmlns="http://www.w3.org/2000/svg"  fill="none"  height="24"  viewBox="0 0 24 24"  width="24"><path    d="M2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10S2 17.523 2 12z"    fill="currentColor"  /></svg>`})))()}n();export{t as default};
