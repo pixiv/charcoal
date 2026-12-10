@@ -43,7 +43,6 @@
     "@commitlint/config-conventional": "17.8.1",
     "@commitlint/config-pnpm-scopes": "17.8.1",
     "@octokit/rest": "22.0.1",
-    "@originjs/vite-plugin-commonjs": "1.0.3",
     "@pixiv/eslint-config": "2.0.2",
     "@playwright/test": "1.65.2",
     "@prettier/plugin-xml": "3.4.2",
