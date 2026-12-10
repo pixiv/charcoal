@@ -19,10 +19,10 @@
     "icons": "node src/index.ts"
   },
   "devDependencies": {
-    "@figma/rest-api-spec": "^0.47.0",
-    "@svgr/cli": "^8.1.0",
-    "@types/fs-extra": "^11.0.4",
-    "@types/jsdom": "^21.1.7"
+    "@figma/rest-api-spec": "0.47.0",
+    "@svgr/cli": "8.1.0",
+    "@types/fs-extra": "catalog:",
+    "@types/jsdom": "21.1.7"
   },
   "dependencies": {
     "@gitbeaker/rest": "^43.8.0",
