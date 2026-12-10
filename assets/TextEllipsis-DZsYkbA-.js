@@ -1,0 +1,17 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Tt as t,at as n,ct as r,st as i}from"./iframe-9pINVpdP.js";var a,o,s,c;function l(){return(l=e((()=>{a=t(),o=e=>(0,a.isValidElement)(e)&&!!e.props.children,s=e=>e==null||typeof e==`boolean`||JSON.stringify(e)===`{}`?``:e.toString(),c=e=>!Array.isArray(e)&&!(0,a.isValidElement)(e)?s(e):a.Children.toArray(e).reduce((e,t)=>{let n=``;return n=(0,a.isValidElement)(t)&&o(t)?c(t.props.children):(0,a.isValidElement)(t)&&!o(t)?``:s(t),e.concat(n)},``)})))()}var u;function d(){return(d=e((()=>{i(),l(),u=r.div.attrs(({children:e,title:t=c(e)})=>({title:t===``?void 0:t}))`
+  overflow: hidden;
+  line-height: ${e=>e.lineHeight}px;
+  /* For english */
+  overflow-wrap: break-word;
+
+  ${({lineLimit:e=1,lineHeight:t})=>e===1?n`
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        `:n`
+          display: -webkit-box;
+          -webkit-box-orient: vertical;
+          -webkit-line-clamp: ${e};
+          /* Fallback for -webkit-line-clamp */
+          max-height: ${t*e}px;
+        `}
+`;try{u.displayName=`TextEllipsis`,u.__docgenInfo={description:"複数行のテキストに表示行数制限を設けて`...`で省略する",displayName:`TextEllipsis`,filePath:`/home/runner/work/charcoal/charcoal/packages/react-sandbox/src/components/TextEllipsis/index.tsx`,methods:[],props:{ref:{defaultValue:null,declarations:[{fileName:`charcoal/node_modules/.pnpm/@types+react@18.3.20/node_modules/@types/react/index.d.ts`,name:`TypeLiteral`}],description:``,name:`ref`,required:!1,tags:{},type:{name:`((instance: HTMLDivElement | null) => void) | RefObject<HTMLDivElement> | null | undefined`}},css:{defaultValue:null,declarations:[{fileName:`charcoal/packages/react-sandbox/src/type.d.ts`,name:`Attributes`}],description:``,name:`css`,parent:{fileName:`charcoal/packages/react-sandbox/src/type.d.ts`,name:`Attributes`},required:!1,tags:{},type:{name:`CSSProp<DefaultTheme> | ThemeProp<DefaultTheme> | undefined`}},lineHeight:{defaultValue:null,declarations:[{fileName:`charcoal/packages/react-sandbox/src/components/TextEllipsis/index.tsx`,name:`Props`}],description:``,name:`lineHeight`,parent:{fileName:`charcoal/packages/react-sandbox/src/components/TextEllipsis/index.tsx`,name:`Props`},required:!0,tags:{},type:{name:`number`}},lineLimit:{defaultValue:null,declarations:[{fileName:`charcoal/packages/react-sandbox/src/components/TextEllipsis/index.tsx`,name:`Props`}],description:``,name:`lineLimit`,parent:{fileName:`charcoal/packages/react-sandbox/src/components/TextEllipsis/index.tsx`,name:`Props`},required:!1,tags:{},type:{name:`number | undefined`}},theme:{defaultValue:null,declarations:[{fileName:`charcoal/node_modules/.pnpm/@types+styled-components@5.1.34/node_modules/@types/styled-components/index.d.ts`,name:`TypeLiteral`}],description:``,name:`theme`,required:!1,tags:{},type:{name:`DefaultTheme | undefined`}},as:{defaultValue:null,declarations:[{fileName:`charcoal/node_modules/.pnpm/@types+styled-components@5.1.34/node_modules/@types/styled-components/index.d.ts`,name:`TypeLiteral`}],description:``,name:`as`,required:!1,tags:{},type:{name:`undefined`}},forwardedAs:{defaultValue:null,declarations:[{fileName:`charcoal/node_modules/.pnpm/@types+styled-components@5.1.34/node_modules/@types/styled-components/index.d.ts`,name:`TypeLiteral`}],description:``,name:`forwardedAs`,required:!1,tags:{},type:{name:`undefined`}}},tags:{}}}catch{}})))()}export{d as n,u as t};
