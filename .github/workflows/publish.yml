@@ -52,7 +52,15 @@ jobs:
           git config --local user.name "actions-user"
 
       - name: Set package version
-        run: pnpm lerna version ${{ github.event.inputs.version }} --no-push --force-publish --yes
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          pnpm version --recursive --filter '@charcoal-ui/*' -- "$RELEASE_VERSION"
+          pnpm install --lockfile-only --ignore-scripts --no-frozen-lockfile
+          version="$(node -p 'require("./packages/foundation/package.json").version')"
+          git add -- 'packages/*/package.json' pnpm-lock.yaml
+          git commit -m 'chore: publish [skip ci]'
+          git tag -a "v$version" -m "v$version"
 
       - name: Build & Publish to npmjs
         run: pnpm release --tag ${{ github.event.inputs.release_tag }}
