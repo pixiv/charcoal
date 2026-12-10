@@ -38,6 +38,13 @@ export default {
       },
       defaultValue: false,
     },
+    bottomSheetAnimation: {
+      options: ['mobile', 'all'],
+      control: {
+        type: 'inline-radio',
+      },
+      defaultValue: 'mobile',
+    },
     scroll: {
       options: ['outside', 'inside'],
       control: {

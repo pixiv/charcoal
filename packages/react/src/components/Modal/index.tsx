@@ -18,6 +18,7 @@ import { Overlay } from 'react-aria/Overlay'
 import { useObjectRef } from 'react-aria/useObjectRef'
 
 export type BottomSheet = boolean | 'full'
+export type BottomSheetAnimation = 'mobile' | 'all'
 export type Size = 'S' | 'M' | 'L'
 export type Scroll = 'outside' | 'inside'
 
@@ -28,6 +29,13 @@ export type ModalProps = CharcoalModalOverlayProps &
     title: string
     size?: Size
     bottomSheet?: BottomSheet
+    /**
+     * Controls the bottom-sheet open/close animation.
+     *
+     * When omitted, the legacy behavior is preserved: animation is enabled
+     * on mobile and disabled on desktop.
+     */
+    bottomSheetAnimation?: BottomSheetAnimation
     /**
      * `inside` にするとダイアログの高さを画面内に収め、`ModalBody` だけをスクロールさせる。
      * `ModalButtons` を `ModalBody` の外（後ろ）に置くとボタンは下に固定される
@@ -81,6 +89,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function ModalInner(
     title,
     size = 'M',
     bottomSheet = false,
+    bottomSheetAnimation = 'mobile',
     scroll = 'outside',
     isDismissable,
     onClose,
@@ -105,7 +114,10 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function ModalInner(
   )
 
   const isMobile = (useWindowWidth() ?? Infinity) < 744
-  const transitionEnabled = isMobile && bottomSheet !== false
+  const animationEnabled =
+    bottomSheetAnimation === 'all' ||
+    (bottomSheetAnimation === 'mobile' && isMobile)
+  const transitionEnabled = bottomSheet !== false && animationEnabled
   const showDismiss = !isMobile || bottomSheet !== true
 
   const context = useMemo(
