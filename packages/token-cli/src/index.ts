@@ -75,6 +75,8 @@ const fetchTokens = async (args: string[]): Promise<void> => {
     requiredOption(values.output, 'output'),
   )
   const res = await getDesignToken(FIGMA_TOKEN, FIGMA_FILE_ID)
+  if (!res.ok)
+    throw new Error(`Figma Variables API returned HTTP ${res.status}`)
 
   await ensureFile(outputPath)
   await writeFile(outputPath, JSON.stringify(await res.json()), 'utf8')
@@ -86,6 +88,7 @@ const transformTokens = async (args: string[]): Promise<void> => {
     options: {
       ...commandOptions,
       'mode-name': { type: 'string' },
+      strict: { type: 'boolean' },
       'variable-collection-names': { type: 'string', multiple: true },
       source: { type: 'string' },
       output: { type: 'string', short: 'o' },
@@ -117,6 +120,7 @@ const transformTokens = async (args: string[]): Promise<void> => {
     raw,
     Array.isArray(collectionNames) ? collectionNames : [],
     typeof values['mode-name'] === 'string' ? values['mode-name'] : undefined,
+    values.strict,
   )
 
   await ensureFile(outputPath)
