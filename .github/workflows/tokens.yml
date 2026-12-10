@@ -61,9 +61,8 @@ jobs:
         working-directory: packages/token-cli
         run: |
           rm -rf ../theme/src/json/*.json
-          rm -rf ../theme/src/unstable-css/*.css
           cp -r ./tokens/*.json ../theme/src/json/
-          cp -r ./build/css/*.css ../theme/src/unstable-css/
+          cp ./build/css/v2/light.css ./build/css/v2/dark.css ../theme/src/css/v2/
           find ../theme/src
 
       - name: Run prettier
