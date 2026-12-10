@@ -1,6 +1,6 @@
 {
   "name": "@charcoal-ui/styled",
-  "version": "6.0.0-rc.4",
+  "version": "6.4.1",
   "license": "Apache-2.0",
   "type": "module",
   "types": "./dist/index.d.ts",
@@ -16,21 +16,21 @@
   "scripts": {
     "build": "run-s --print-label 'build:*'",
     "build:bundle": "tsdown",
-    "build:dts": "tsc --pretty --emitDeclarationOnly",
+    "build:dts": "tsc --pretty --emitDeclarationOnly --incremental false",
     "typecheck": "tsc --pretty --noEmit",
     "clean": "rimraf dist .tsbuildinfo",
     "test": "vitest run --passWithNoTests"
   },
   "devDependencies": {
     "@charcoal-ui/react": "workspace:*",
-    "@types/react": "^18.3.3",
-    "@types/styled-components": "^5.1.21",
-    "@types/warning": "^3.0.4",
-    "@vitejs/plugin-react": "^4.3.1",
-    "jest-styled-components": "^7.1.1",
-    "jsdom": "^24.1.0",
-    "react": "^18.3.1",
-    "styled-components": "^5.3.3"
+    "@types/react": "catalog:",
+    "@types/styled-components": "catalog:",
+    "@types/warning": "catalog:",
+    "@vitejs/plugin-react": "4.3.4",
+    "jest-styled-components": "catalog:",
+    "jsdom": "catalog:",
+    "react": "catalog:",
+    "styled-components": "catalog:"
   },
   "dependencies": {
     "@charcoal-ui/foundation": "workspace:*",

@@ -1,6 +1,6 @@
 .charcoal-button {
   appearance: none;
-  background: transparent;
+  background-image: none;
   box-sizing: border-box;
   padding: 0 24px;
   border-style: none;
@@ -9,7 +9,9 @@
   letter-spacing: inherit;
   word-spacing: inherit;
   text-decoration: none;
-  font: inherit;
+  font-family: inherit;
+  font-style: inherit;
+  font-variant: inherit;
   margin: 0;
   overflow: visible;
   text-transform: none;
@@ -25,7 +27,10 @@
   line-height: 22px;
   font-weight: bold;
   color: var(--charcoal-color-text-default);
-  background-color: var(--charcoal-color-container-secondary-default-a);
+  background-color: var(
+    --charcoal-color-container-secondary-default-a,
+    transparent
+  );
   transition:
     0.2s color,
     0.2s background-color,
@@ -41,7 +46,11 @@
   &:not(:disabled):not([aria-disabled]):focus-visible,
   &[aria-disabled='false']:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 4px rgba(0, 150, 250, 0.32);
+    box-shadow:
+      inset 0 0 0 var(--charcoal-border-width-focus-1)
+        var(--charcoal-color-border-focus-1),
+      0 0 0 var(--charcoal-border-width-focus-2)
+        var(--charcoal-color-border-focus-2);
   }
 
   &:not(:disabled):not([aria-disabled]):hover,

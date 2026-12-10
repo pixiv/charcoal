@@ -1,6 +1,6 @@
 {
   "name": "@charcoal-ui/tailwind-diff",
-  "version": "6.0.0-rc.4",
+  "version": "6.4.1",
   "type": "commonjs",
   "bin": "bin/tailwind-diff.js",
   "scripts": {
@@ -9,13 +9,11 @@
   },
   "dependencies": {
     "import-from": "^4.0.0",
-    "postcss": "^8.4.5",
-    "postcss-selector-parser": "^6.0.9",
-    "yargs": "^17.3.1"
+    "postcss": "catalog:",
+    "postcss-selector-parser": "catalog:"
   },
   "devDependencies": {
-    "@types/tailwindcss": "^2.2.4",
-    "@types/yargs": "^17.0.8"
+    "@types/tailwindcss": "2.2.4"
   },
   "publishConfig": {
     "access": "public"

@@ -1,6 +1,6 @@
 {
   "name": "@charcoal-ui/icons",
-  "version": "6.0.0-rc.4",
+  "version": "6.4.1",
   "license": "Apache-2.0",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -31,13 +31,12 @@
     "test": "vitest run --passWithNoTests"
   },
   "devDependencies": {
-    "@types/react": "^18.3.3",
-    "@types/styled-components": "^5.1.21",
-    "@types/warning": "^3.0.4",
-    "@types/webpack-env": "^1.18.8",
-    "jsdom": "^24.1.0",
-    "react": "^18.3.1",
-    "styled-components": "^5.3.11"
+    "@types/react": "catalog:",
+    "@types/styled-components": "catalog:",
+    "@types/warning": "catalog:",
+    "jsdom": "catalog:",
+    "react": "catalog:",
+    "styled-components": "catalog:"
   },
   "dependencies": {
     "@charcoal-ui/icon-files": "workspace:*",

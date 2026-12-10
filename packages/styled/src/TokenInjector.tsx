@@ -13,21 +13,24 @@ const GlobalStyle = createGlobalStyle<{
         ? css`
             ${key} {
               :root {
-                ${background !== undefined &&
-                css`
-                  background-color: ${theme.color[background]};
-                `}
+                ${
+                  background !== undefined &&
+                  css`
+                    background-color: ${theme.color[background]};
+                  `
+                }
                 ${defineColorVariableCSS(theme)}
               }
             }
           `
         : css`
-            /* stylelint-disable-next-line no-duplicate-selectors */
             ${key} {
-              ${background !== undefined &&
-              css`
-                background-color: ${theme.color[background]};
-              `}
+              ${
+                background !== undefined &&
+                css`
+                  background-color: ${theme.color[background]};
+                `
+              }
               ${defineColorVariableCSS(theme)}
             }
           `,

@@ -13,11 +13,13 @@ env:
 jobs:
   prepare-base-branch:
     name: Prepare base branch image snapshots
+    permissions:
+      contents: read
     timeout-minutes: 20
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout base branch
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.base.ref }}
           fetch-depth: 0
@@ -25,16 +27,16 @@ jobs:
         id: commit-hash
         run: echo "hash=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
       - name: Restore image snapshot from cache
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         id: cache-image-snapshots
         with:
           path: __image_snapshots__
-          key: image-snapshots-${{ steps.commit-hash.outputs.hash }}
+          key: image-snapshots-ubuntu-26.04-${{ steps.commit-hash.outputs.hash }}
       - name: setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           version: '11.1.3'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: steps.cache-image-snapshots.outputs.cache-hit != 'true'
         with:
           node-version-file: '.node-version'
@@ -44,11 +46,11 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Cache Playwright runners
         if: steps.cache-image-snapshots.outputs.cache-hit != 'true'
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: |
             /home/runner/.cache/ms-playwright/
-          key: ${{ runner.os }}-playwright-${{ hashFiles('**/pnpm-lock.yaml') }}
+          key: ubuntu-26.04-playwright-${{ hashFiles('**/pnpm-lock.yaml') }}
       - name: Install Playwright
         if: steps.cache-image-snapshots.outputs.cache-hit != 'true'
         run: pnpm playwright install --with-deps
@@ -70,19 +72,22 @@ jobs:
 
   test-storybook:
     name: Run image snapshot test
+    permissions:
+      contents: read
+      issues: read
     timeout-minutes: 20
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     needs: prepare-base-branch
     steps:
       - name: Checkout branch
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           version: '11.1.3'
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: '.node-version'
           cache: pnpm
@@ -90,11 +95,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Cache Playwright runners
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: |
             /home/runner/.cache/ms-playwright/
-          key: ${{ runner.os }}-playwright-${{ hashFiles('**/pnpm-lock.yaml') }}
+          key: ubuntu-26.04-playwright-${{ hashFiles('**/pnpm-lock.yaml') }}
       - name: Install Playwright
         run: pnpm playwright install --with-deps
       - name: Build Storybook
@@ -102,7 +107,7 @@ jobs:
           pnpm build
           pnpm storybook:build
       - name: Check label
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         id: label-checking
         env:
           SNAPSHOT_UPDATE_LABEL: image snapshots update
@@ -126,7 +131,7 @@ jobs:
             console.log(`Not fount "${process.env.SNAPSHOT_UPDATE_LABEL}" label. Compare with image snapshots of main branch.`)
             return 'false'
       - name: Load base branch image snapshots
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         if: steps.label-checking.outputs.result != 'true'
         with:
           name: base__image-snapshots__

@@ -1,4 +1,4 @@
-import { useContext, forwardRef, memo } from 'react'
+import { useContext, forwardRef, memo, useMemo } from 'react'
 import * as React from 'react'
 import type { AriaDialogProps } from 'react-aria/useDialog'
 import Button, { ButtonProps } from '../Button'
@@ -19,6 +19,7 @@ import { useObjectRef } from 'react-aria/useObjectRef'
 
 export type BottomSheet = boolean | 'full'
 export type Size = 'S' | 'M' | 'L'
+export type Scroll = 'outside' | 'inside'
 
 export type ModalProps = CharcoalModalOverlayProps &
   AriaDialogProps & {
@@ -27,6 +28,11 @@ export type ModalProps = CharcoalModalOverlayProps &
     title: string
     size?: Size
     bottomSheet?: BottomSheet
+    /**
+     * `inside` にするとダイアログの高さを画面内に収め、`ModalBody` だけをスクロールさせる。
+     * `ModalButtons` を `ModalBody` の外（後ろ）に置くとボタンは下に固定される
+     */
+    scroll?: Scroll
     isOpen: boolean
     onClose: () => void
     className?: string
@@ -75,6 +81,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function ModalInner(
     title,
     size = 'M',
     bottomSheet = false,
+    scroll = 'outside',
     isDismissable,
     onClose,
     className,
@@ -101,19 +108,15 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function ModalInner(
   const transitionEnabled = isMobile && bottomSheet !== false
   const showDismiss = !isMobile || bottomSheet !== true
 
+  const context = useMemo(
+    () => ({ title, close: onClose, showDismiss, bottomSheet }),
+    [title, onClose, showDismiss, bottomSheet],
+  )
+
   const bgRef = React.useRef<HTMLDivElement>(null)
 
   const { isPresent, animationState, handleTransitionEnd } =
     useTransitionPresence(isOpen, transitionEnabled, bgRef, ref)
-
-  const handleClick = React.useCallback(
-    (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
-      if (e.currentTarget === e.target) {
-        onClose()
-      }
-    },
-    [onClose],
-  )
 
   if (!isPresent) {
     return null
@@ -128,7 +131,6 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function ModalInner(
         style={{ zIndex }}
         data-bottom-sheet={bottomSheet}
         data-animation={transitionEnabled ? animationState : undefined}
-        onClick={handleClick}
         onTransitionEnd={handleTransitionEnd}
       >
         <ModalBackgroundContext.Provider value={bgRef.current}>
@@ -137,25 +139,19 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function ModalInner(
             {...modalProps}
             size={size}
             bottomSheet={bottomSheet}
+            scroll={scroll}
             className={className}
+            aria-label={props['aria-label']}
+            aria-labelledby={props['aria-labelledby']}
+            context={context}
           >
-            <ModalContext.Provider
-              value={{
-                titleProps: {},
-                title,
-                close: onClose,
-                showDismiss,
-                bottomSheet,
-              }}
-            >
-              {children}
-              {isDismissable === true && (
-                <ModalCloseButton
-                  aria-label={closeButtonAriaLabel}
-                  onClick={onClose}
-                />
-              )}
-            </ModalContext.Provider>
+            {children}
+            {isDismissable === true && (
+              <ModalCloseButton
+                aria-label={closeButtonAriaLabel}
+                onClick={onClose}
+              />
+            )}
           </Dialog>
         </ModalBackgroundContext.Provider>
       </div>
@@ -165,16 +161,15 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function ModalInner(
 
 export default memo(Modal)
 
-export const ModalContext = React.createContext<{
-  /**
-   * @deprecated
-   */
+export type ModalContextValue = {
   titleProps: React.HTMLAttributes<HTMLElement>
   title: string
   close?: () => void
   showDismiss: boolean
   bottomSheet: BottomSheet
-}>({
+}
+
+export const ModalContext = React.createContext<ModalContextValue>({
   titleProps: {},
   title: '',
   close: undefined,

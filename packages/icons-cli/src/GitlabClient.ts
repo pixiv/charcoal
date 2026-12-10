@@ -1,13 +1,15 @@
-import type { CommitAction } from '@gitbeaker/core/dist/types/services/Commits'
-import { Gitlab } from '@gitbeaker/node'
+import { Gitlab, type CommitAction } from '@gitbeaker/rest'
 import path from 'path'
-import { getChangedFiles } from './getChangedFiles'
+import { getChangedFiles } from './getChangedFiles.ts'
 
 type GitlabApi = InstanceType<typeof Gitlab>
 
 export class GitlabClient {
   private readonly api: GitlabApi
   private readonly now: Date
+  private readonly host: string
+  private readonly projectId: number
+  private readonly defaultBranch: string
 
   static async runFromCli(
     host: string,
@@ -32,16 +34,19 @@ export class GitlabClient {
   }
 
   constructor(
-    private readonly host: string,
-    private readonly projectId: number,
+    host: string,
+    projectId: number,
     privateToken: string,
-    private readonly defaultBranch: string,
+    defaultBranch: string,
     now = new Date(),
   ) {
     this.api = new Gitlab({
-      host: this.host,
+      host,
       token: privateToken,
     })
+    this.host = host
+    this.projectId = projectId
+    this.defaultBranch = defaultBranch
     this.now = now
   }
 
@@ -82,7 +87,7 @@ export class GitlabClient {
       this.message,
       diff,
       {
-        start_branch: this.defaultBranch,
+        startBranch: this.defaultBranch,
       },
     )
   }

@@ -2,7 +2,7 @@
   "name": "@charcoal-ui/token-cli",
   "bin": "./dist/index.js",
   "type": "commonjs",
-  "version": "6.0.0-rc.4",
+  "version": "6.4.1",
   "license": "Apache-2.0",
   "scripts": {
     "build": "tsdown",
@@ -16,14 +16,11 @@
     "README.md"
   ],
   "devDependencies": {
-    "@types/fs-extra": "^11.0.4",
-    "@types/yargs": "^17.0.32",
-    "style-dictionary": "^3.9.2",
-    "typescript": "^5.4.2"
+    "@types/fs-extra": "catalog:",
+    "style-dictionary": "3.9.2"
   },
   "dependencies": {
-    "fs-extra": "^11.2.0",
-    "yargs": "^17.7.2"
+    "fs-extra": "^11.2.0"
   },
   "publishConfig": {
     "access": "public"

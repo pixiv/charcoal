@@ -1,4 +1,5 @@
 .charcoal-carousel {
+  --charcoal-carousel-gap: 0px;
   position: relative;
   display: block;
 }
@@ -13,16 +14,27 @@
 }
 
 /* フォーカスリングは scroller ではなく viewport に描く。scroller に置くと
-     hasGradient の mask（mask-clip: border-box）で外側の box-shadow ごと消えるため。 */
+     hasGradient の mask（mask-clip: border-box）で外側の box-shadow ごと消えるため。
+     inset はスライドに覆われるので focus-1 も外側に描く。 */
 
 .charcoal-carousel__viewport[data-focus-visible] {
-  box-shadow: 0 0 0 4px rgba(0, 150, 250, 0.32);
+  box-shadow: 0 0 0 var(--charcoal-border-width-focus-1)
+        var(--charcoal-color-border-focus-1),
+      0 0 0
+        calc(
+          var(--charcoal-border-width-focus-1) +
+            var(--charcoal-border-width-focus-2)
+        )
+        var(--charcoal-color-border-focus-2);
 }
+
+/* スライド間隔は gap prop（--charcoal-carousel-gap）で注入する。
+   スライド寸法は sandbox 同様、利用者が children 側で持つ。 */
 
 .charcoal-carousel__scroller {
   position: relative;
   display: flex;
-  gap: 24px;
+  gap: var(--charcoal-carousel-gap);
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;
@@ -35,8 +47,11 @@
   display: none;
 }
 
-.charcoal-carousel[data-size='S'] .charcoal-carousel__scroller {
-  gap: 0;
+/* loop では物理端の rubber-band を無効化する。緊急テレポートの壁クランプ検出が
+   弾性 overscroll 中の座標（範囲外の scrollLeft）と衝突しないための前提。 */
+
+.charcoal-carousel[data-loop='true'] .charcoal-carousel__scroller {
+  overscroll-behavior-x: none;
 }
 
 /* スクロールスナップ type は prop（scrollSnap.type）で scroller に出し分ける。
@@ -144,9 +159,11 @@
   display: none;
 }
 
-/* hover で表示。キーボード操作でも到達できるよう focus-within でも表示する。 */
+/* hover で表示。キーボード操作でも到達できるよう、キーボード由来のフォーカスが
+   カルーセル内にある間も表示する（:focus-within だとクリックで残ったフォーカスでも
+   表示され続けるため、react-aria が付与する data 属性で判定する）。 */
 
-.charcoal-carousel:hover .charcoal-carousel__navigation, .charcoal-carousel:focus-within .charcoal-carousel__navigation {
+.charcoal-carousel:hover .charcoal-carousel__navigation, .charcoal-carousel[data-focus-visible-within] .charcoal-carousel__navigation {
   opacity: 1;
 }
 
@@ -154,14 +171,34 @@
   pointer-events: auto;
 }
 
+/* ヒットエリアをグリッド端列（= mask のフェード帯と同じ 72px）全体へ広げる。
+     擬似要素上のクリックは元の button に届くため、帯のどこを押してもページ送りになる。
+     position: absolute の基準は positioned な .charcoal-carousel__navigation（inset: 0）。 */
+
+.charcoal-carousel__navigation__item::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 72px;
+}
+
 .charcoal-carousel__navigation__item[data-direction='prev'] {
   grid-column: 1;
   justify-self: center;
 }
 
+.charcoal-carousel__navigation__item[data-direction='prev']::after {
+  left: 0;
+}
+
 .charcoal-carousel__navigation__item[data-direction='next'] {
   grid-column: 3;
   justify-self: center;
+}
+
+.charcoal-carousel__navigation__item[data-direction='next']::after {
+  right: 0;
 }
 
 /* スクロール端では非表示。IconButton の disabled スタイル(opacity:0.32)より
@@ -223,9 +260,9 @@
 
 /* ── CSS Scroll Markers (progressive enhancement) ── */
 
-/* CSS Scroll Markers / Anchor Positioning は新しい仕様で、stylelint がプロパティ・
-   擬似要素・擬似クラスを未知と判定するため、この @supports ブロックでは該当ルールを無効化する。 */
-/* stylelint-disable property-no-unknown, selector-pseudo-element-no-unknown, selector-pseudo-class-no-unknown */
+/* CSS Scroll Markers / Anchor Positioning の擬似要素・擬似クラスは新しい仕様のため、
+   この @supports ブロックでは該当ルールを無効化する。 */
+/* stylelint-disable selector-pseudo-class-no-unknown */
 
 @supports (scroll-marker-group: after) {
 
@@ -282,9 +319,15 @@
   background-color: var(--charcoal-color-text-default);
 }
 
+  /* loop の複製スライドには marker を生成しない（content が none なら marker 自体が作られない） */
+
+.charcoal-carousel__item[data-clone]::scroll-marker {
+  content: none;
+}
+
 .charcoal-carousel__indicator {
   display: none;
 }
 }
-/* stylelint-enable property-no-unknown, selector-pseudo-element-no-unknown, selector-pseudo-class-no-unknown */
+/* stylelint-enable selector-pseudo-class-no-unknown */
 

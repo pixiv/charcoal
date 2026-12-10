@@ -23,7 +23,9 @@
   border-style: none;
   outline: none;
   text-decoration: none;
-  font: inherit;
+  font-family: inherit;
+  font-style: inherit;
+  font-variant: inherit;
   margin: 0;
   user-select: none;
   display: flex;
@@ -37,10 +39,9 @@
    * Safari doesn't correctly repaint the elements when they're reordered in response to interaction.
    * This forces it to repaint them. This doesn't work if put on the parents either, has to be here.
    */
-  /* stylelint-disable-next-line property-no-vendor-prefix */
   -webkit-transform: translateZ(0);
   color: var(--charcoal-color-text-tertiary-default);
-  background-color: var(--charcoal-color-container-default-a);
+  background-color: transparent;
   border-radius: 20px;
   transition: 0.2s background-color,
     0.2s box-shadow;
@@ -72,11 +73,17 @@
 
 .charcoal-pagination-button:not(:disabled):not([aria-disabled]):focus, .charcoal-pagination-button[aria-disabled='false']:focus {
   outline: none;
-  box-shadow: 0 0 0 4px rgba(0, 150, 250, 0.32);
+  box-shadow: inset 0 0 0 var(--charcoal-border-width-focus-1)
+        var(--charcoal-color-border-focus-1),
+      0 0 0 var(--charcoal-border-width-focus-2)
+        var(--charcoal-color-border-focus-2);
 }
 
 .charcoal-pagination-button:not(:disabled):not([aria-disabled]):focus-visible, .charcoal-pagination-button[aria-disabled='false']:focus-visible {
-  box-shadow: 0 0 0 4px rgba(0, 150, 250, 0.32);
+  box-shadow: inset 0 0 0 var(--charcoal-border-width-focus-1)
+        var(--charcoal-color-border-focus-1),
+      0 0 0 var(--charcoal-border-width-focus-2)
+        var(--charcoal-color-border-focus-2);
 }
 
 .charcoal-pagination-button:not(:disabled):not([aria-disabled]):focus:not(:focus-visible), .charcoal-pagination-button[aria-disabled='false']:focus:not(:focus-visible) {

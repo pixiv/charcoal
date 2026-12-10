@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   build_and_preview:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     # NOTE: forkされたリポジトリからのPullRequestだと権限の関係でOIDCによる認証が利用できないためスキップする
     # c.f. https://github.com/pixiv/charcoal/issues/277
@@ -30,11 +30,11 @@ jobs:
         id: pnpm-store-path
         run: echo "dir=$(pnpm store path)" >> $GITHUB_OUTPUT
 
-      - uses: actions/checkout@v6
-      - uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
         with:
           version: '11.1.3'
-      - uses: actions/setup-node@v3
+      - uses: actions/setup-node@v7
         with:
           node-version-file: '.node-version'
           cache: pnpm
@@ -64,6 +64,7 @@ jobs:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           expires: 7d
           projectId: pixiv-charcoal-web
+          firebaseToolsVersion: '15.34.0'
           firebaseServiceAccount: ${{ env.SERVICE_ACCOUNT_KEY }}
         env:
           FIREBASE_CLI_PREVIEWS: hostingchannels

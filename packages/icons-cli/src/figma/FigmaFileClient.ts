@@ -1,11 +1,17 @@
 /* eslint-disable no-console */
 import path from 'path'
 import camelCase from 'camelcase'
-import * as Figma from 'figma-js'
-import { ensureDir, remove, writeFile } from 'fs-extra'
-import got from 'got'
+import type {
+  DocumentNode,
+  GetFileResponse,
+  GetImagesResponse,
+  Node,
+} from '@figma/rest-api-spec'
+import fsExtra from 'fs-extra'
 import { match } from 'path-to-regexp'
-import { concurrently } from '../concurrently'
+import { concurrently } from '../concurrently.ts'
+
+const { ensureDir, remove, writeFile } = fsExtra
 
 const DRY_RUN = Boolean(process.env.DRY_RUN)
 
@@ -34,7 +40,7 @@ function filenamify(name: string) {
 
 const iconName = /^(?:\d+|Inline)\s*\//u
 
-function isIconNode(node: Figma.Node) {
+function isIconNode(node: Node) {
   return iconName.test(node.name)
 }
 
@@ -79,7 +85,7 @@ export class FigmaFileClient {
   private readonly fileId: string
   private readonly nodeId?: string
   private readonly exportFormat: ExportFormat
-  private readonly client: Figma.ClientInterface
+  private readonly personalAccessToken: string
   private readonly layoutVersion: FigmaIconFileLayoutVersion
   private readonly requestSleepMs?: number
 
@@ -119,9 +125,7 @@ export class FigmaFileClient {
     layoutVersion: FigmaIconFileLayoutVersion,
     requestSleepMs?: number,
   ) {
-    this.client = Figma.Client({
-      personalAccessToken,
-    })
+    this.personalAccessToken = personalAccessToken
 
     const { fileId, nodeId } = extractParams(url)
     this.fileId = fileId
@@ -143,9 +147,6 @@ export class FigmaFileClient {
 
   private async loadComponents() {
     const { document } = await this.getFile()
-    // const { document } = (
-    // await import('../../../../blob-report/scripts/doc.json')
-    // ).default as Figma.FileResponse
 
     if (this.layoutVersion === 'v2') {
       this.findComponentsV2(document)
@@ -172,16 +173,19 @@ export class FigmaFileClient {
   private async loadImageUrls() {
     console.log('Getting export urls')
 
-    await this.sleepBeforeRequest()
-    const { data } = await this.client.fileImages(this.fileId, {
+    const url = new URL(
+      `https://api.figma.com/v1/images/${encodeURIComponent(this.fileId)}`,
+    )
+    url.search = new URLSearchParams({
       format: this.exportFormat,
-      ids: Object.keys(this.components),
-      scale: 1,
-      ...(this.exportFormat == 'pdf' ? { use_absolute_bounds: true } : {}),
-    })
+      ids: Object.keys(this.components).join(','),
+      scale: '1',
+      ...(this.exportFormat === 'pdf' ? { use_absolute_bounds: 'true' } : {}),
+    }).toString()
+    const { images } = await this.request<GetImagesResponse>(url)
 
-    for (const [id, image] of Object.entries(data.images)) {
-      this.components[id].image = image
+    for (const component of Object.values(this.components)) {
+      component.image = images[component.id] ?? undefined
     }
   }
 
@@ -212,15 +216,17 @@ export class FigmaFileClient {
       }
 
       await this.sleepBeforeRequest()
-      const response = await got.get(
-        component.image,
-        this.exportFormat == 'pdf' ? { responseType: 'buffer' } : {},
-      )
+      const response = await fetch(component.image)
+      if (!response.ok) {
+        throw new Error(
+          `Failed to download ${component.image}: ${response.status} ${response.statusText}`,
+        )
+      }
 
       await ensureDir(dirname)
 
       console.log(`found: ${filename} => ✅ writing...`)
-      await writeFile(fullname, response.body, 'utf8')
+      await writeFile(fullname, new Uint8Array(await response.arrayBuffer()))
     }
 
     // sleep指定時は直列実行
@@ -241,10 +247,25 @@ export class FigmaFileClient {
   private async getFile() {
     console.log('Processing response')
 
-    await this.sleepBeforeRequest()
-    const { data } = await this.client.file(this.fileId.toString())
+    const url = new URL(
+      `https://api.figma.com/v1/files/${encodeURIComponent(this.fileId)}`,
+    )
+    return this.request<GetFileResponse>(url)
+  }
 
-    return data
+  private async request<T>(url: URL): Promise<T> {
+    await this.sleepBeforeRequest()
+    const response = await fetch(url, {
+      headers: { 'X-Figma-Token': this.personalAccessToken },
+      redirect: 'error',
+    })
+    if (!response.ok) {
+      throw new Error(
+        `Figma API request failed: ${response.status} ${response.statusText}`,
+      )
+    }
+
+    return (await response.json()) as T
   }
 
   private async sleepBeforeRequest() {
@@ -262,7 +283,7 @@ export class FigmaFileClient {
     this.hasRequested = true
   }
 
-  private findComponentsRecursively(child: Figma.Node) {
+  private findComponentsRecursively(child: Node) {
     if (child.type === 'COMPONENT') {
       const { name, id } = child
 
@@ -279,16 +300,13 @@ export class FigmaFileClient {
     }
   }
 
-  private findComponentsV2(document: Figma.Document) {
+  private findComponentsV2(document: DocumentNode) {
     const iconsPage = document.children.find(
-      (child): child is Figma.Canvas =>
-        child.name === 'Icons 一覧' && child.type === 'CANVAS',
+      (child) => child.name === 'Icons 一覧',
     )
     const iconComponentSets = iconsPage?.children.flatMap((c) => {
       if (c.type !== 'FRAME') return []
-      return c.children.filter(
-        (c): c is Figma.ComponentSet => c.type === 'COMPONENT_SET',
-      )
+      return c.children.filter((child) => child.type === 'COMPONENT_SET')
     })
     iconComponentSets?.forEach((set) => {
       set.children.forEach((i) => {

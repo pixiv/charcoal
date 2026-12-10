@@ -1,20 +1,33 @@
 import { JSDOM } from 'jsdom'
 import { parseToRgb } from 'polished'
 import type { RgbColor, RgbaColor } from 'polished/lib/types/color'
-import Svgo from 'svgo'
+import { optimize, type Config } from 'svgo'
 
 export const DEFAULT_CURRENT_COLOR_TARGET = '#858585'
 
-const svgo = new Svgo({
+const optimizeConfig: Config = {
   plugins: [
     // NOTICE: SVGO は「svg 内のすべての fill を currentColor に変える」機能しかない
     // icons-cli に必要なのは「特定の黒っぽい色だけ currentColor に変える」機能
     // なので、convertColors plugin は使わない
-    // { convertColors: { currentColor: true } },
-    { removeViewBox: false },
-    { removeAttrs: { attrs: ['stroke-opacity', 'fill-opacity'] } },
+    'preset-default',
+    'convertStyleToAttrs',
+    'removeTitle',
+    { name: 'removeDesc', params: { removeAny: true } },
+    {
+      name: 'removeAttrs',
+      params: { attrs: ['stroke-opacity', 'fill-opacity'] },
+    },
   ],
-})
+}
+
+const pathDataConfig: Config = {
+  plugins: ['convertPathData'],
+}
+
+export async function normalizeSvgPathData(input: string) {
+  return optimize(input, pathDataConfig).data
+}
 
 /**
  * SVGを最適化するオプション
@@ -28,6 +41,7 @@ interface Options {
    * svgoによる最適化を行わない
    */
   withoutOptimizeBySVGO?: boolean
+  normalizePathData?: boolean
 }
 
 export async function optimizeSvg(input: string, options: Options) {
@@ -42,9 +56,11 @@ export async function optimizeSvg(input: string, options: Options) {
 
   if (options.withoutOptimizeBySVGO === true) {
     return svg.outerHTML
-  } else {
-    return (await svgo.optimize(svg.outerHTML)).data
   }
+
+  const { data } = optimize(svg.outerHTML, optimizeConfig)
+  // mergePaths can create new opportunities for convertPathData.
+  return options.normalizePathData ? normalizeSvgPathData(data) : data
 }
 
 const TARGET_ATTRS = ['fill', 'stroke']

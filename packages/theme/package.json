@@ -1,6 +1,6 @@
 {
   "name": "@charcoal-ui/theme",
-  "version": "6.0.0-rc.4",
+  "version": "6.4.1",
   "license": "Apache-2.0",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -39,16 +39,16 @@
     "*.css"
   ],
   "scripts": {
-    "build": "tsdown --config-loader unrun",
+    "build": "tsdown",
     "typecheck": "tsc --pretty --noEmit",
     "clean": "rimraf dist",
     "test": "vitest run --passWithNoTests",
     "bench": "vitest bench --passWithNoTests"
   },
   "devDependencies": {
-    "@types/css": "^0.0.38",
-    "css": "^3.0.0",
-    "polished": "^4.1.4"
+    "@types/css": "0.0.38",
+    "css": "3.0.0",
+    "polished": "4.3.1"
   },
   "dependencies": {
     "@charcoal-ui/foundation": "workspace:*",
