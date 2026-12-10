@@ -42,20 +42,12 @@ overrides:
   # SVGO and its selector engine still request vulnerable css-what majors.
   'css-select@5 || 6>css-what': 8.1.0
   'svgo@3 || 4>css-what': 8.1.0
-  # These consumers use the v4 UUID API. Keep the CommonJS entry point.
-  '@storybook/test-runner@0.26.1>uuid': 11.1.1
-  'jest-junit@16>uuid': 11.1.1
   # glob 10 cannot interpret minimatch 11's parsed patterns.
   'glob@>=10 <14.0.6': 14.0.6
   # SVGR uses glob.glob.sync, which is available in glob 14.
   '@svgr/cli@8.1.0>glob': 14.0.6
-  # Keep rimraf 3's callback API for Storybook and adapt its glob calls.
-  'rimraf@3.0.2>glob': 14.0.6
-  '@storybook/test-runner@0.26.1>nyc': 18.0.0
   'babel-plugin-istanbul>test-exclude': 8.0.0
   # Keep older minimatch majors for their consumers' legacy call conventions.
   'minimatch@>=7 <11.0.10': 11.0.10
   # import-x 4.17 imports the makeRe export removed in minimatch 11.
   '@pixiv/eslint-config@2.0.2>eslint-plugin-import-x': 4.18.1
-patchedDependencies:
-  rimraf@3.0.2: patches/rimraf@3.0.2.patch
