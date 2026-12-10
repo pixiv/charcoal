@@ -16,8 +16,8 @@
     "README.md"
   ],
   "devDependencies": {
-    "@types/fs-extra": "^11.0.4",
-    "style-dictionary": "^3.9.2"
+    "@types/fs-extra": "catalog:",
+    "style-dictionary": "3.9.2"
   },
   "dependencies": {
     "fs-extra": "^11.2.0"

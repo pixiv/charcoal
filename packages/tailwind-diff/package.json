@@ -13,7 +13,7 @@
     "postcss-selector-parser": "catalog:"
   },
   "devDependencies": {
-    "@types/tailwindcss": "^2.2.4"
+    "@types/tailwindcss": "2.2.4"
   },
   "publishConfig": {
     "access": "public"

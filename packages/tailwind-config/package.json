@@ -24,12 +24,12 @@
     "test": "vitest run --passWithNoTests"
   },
   "devDependencies": {
-    "@types/react": "18",
-    "jsdom": "^24.1.0",
+    "@types/react": "catalog:",
+    "jsdom": "catalog:",
     "postcss": "catalog:",
     "postcss-selector-parser": "catalog:",
-    "react": "^18.3.1",
-    "tailwindcss": "^3.4.17"
+    "react": "catalog:",
+    "tailwindcss": "catalog:"
   },
   "dependencies": {
     "@charcoal-ui/foundation": "workspace:*",

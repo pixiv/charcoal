@@ -50,6 +50,12 @@ pnpm storybook
 pnpm clean
 ```
 
+### Dependency versions
+
+- Pin external dev dependencies to exact versions. Use `pnpm add --save-dev --save-exact` when adding one, and put versions shared across workspaces in the catalog in `pnpm-workspace.yaml`.
+- Use compatible ranges for published dependencies. Declare the versions we support in `peerDependencies` and verify those versions in CI before changing the range.
+- Commit manifest and lockfile changes together. Update related tools together through the existing Dependabot groups.
+
 ### Commit
 
 `@charcoal-ui` is using [commitlint](https://github.com/conventional-changelog/commitlint) and following the [Conventional Commits](https://www.conventionalcommits.org/ja/v1.0.0/) rules.
