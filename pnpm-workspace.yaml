@@ -28,3 +28,9 @@ minimumReleaseAgeExclude:
 overrides:
   # Storybook must use the same Playwright version as the root browser installer.
   playwright: '$@playwright/test'
+  # Keep the icons-cli runtime tree on patched versions within the upstream ranges.
+  '@gitbeaker/core@43.8.0>qs': ^6.17.1
+  '@gitbeaker/requester-utils@43.8.0>qs': ^6.17.1
+  'jsdom@26.1.0>ws': ^8.23.1
+  'css-tree@2.2.1>source-map-js': ^1.2.2
+  'css-tree@3.2.1>source-map-js': ^1.2.2
