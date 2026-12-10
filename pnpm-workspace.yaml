@@ -17,10 +17,21 @@ catalog:
   '@testing-library/user-event': '14.6.14'
   'react-compiler-runtime': '1.0.0'
   '@react-spring/web': '^10'
-  postcss: '8.5.19'
-  postcss-selector-parser: '7.1.6'
+  postcss: '8.5.34'
+  postcss-selector-parser: '7.2.1'
   react-aria: '3.48.0'
   react-stately: '3.46.0'
+  '@types/fs-extra': 11.0.4
+  '@types/react': 18.3.20
+  '@types/react-dom': 18.3.5
+  '@types/styled-components': 5.1.34
+  '@types/warning': 3.0.4
+  jest-styled-components: 7.4.1
+  jsdom: 26.1.0
+  react: 18.3.1
+  react-dom: 18.3.1
+  styled-components: 5.3.11
+  tailwindcss: 3.4.17
 
 minimumReleaseAge: 10080 # 7 days
 minimumReleaseAgeExclude:

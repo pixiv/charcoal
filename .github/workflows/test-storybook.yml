@@ -13,6 +13,8 @@ env:
 jobs:
   prepare-base-branch:
     name: Prepare base branch image snapshots
+    permissions:
+      contents: read
     timeout-minutes: 20
     runs-on: ubuntu-26.04
     steps:
@@ -70,6 +72,9 @@ jobs:
 
   test-storybook:
     name: Run image snapshot test
+    permissions:
+      contents: read
+      issues: read
     timeout-minutes: 20
     runs-on: ubuntu-26.04
     needs: prepare-base-branch
