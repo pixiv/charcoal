@@ -46,8 +46,7 @@
     "bench": "vitest bench --passWithNoTests"
   },
   "devDependencies": {
-    "@types/css": "^0.0.38",
-    "css": "^3.0.0",
+    "postcss": "catalog:",
     "polished": "^4.1.4"
   },
   "dependencies": {
