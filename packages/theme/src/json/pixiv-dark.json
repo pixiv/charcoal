@@ -29,9 +29,6 @@
     "border/default": {
       "value": "{color.dark/neutral-a/30}"
     },
-    "border/default-text3": {
-      "value": "{color.dark/neutral-a/30}"
-    },
     "border/disable": {
       "value": "{color.dark/neutral-a/5}"
     },
@@ -47,9 +44,6 @@
     "border/hover": {
       "value": "{color.dark/neutral-a/40}"
     },
-    "border/hover-text3": {
-      "value": "{color.dark/neutral-a/40}"
-    },
     "border/hud": {
       "value": "{color.background/default}"
     },
@@ -57,9 +51,6 @@
       "value": "{color.dark/red/20}"
     },
     "border/press": {
-      "value": "{color.dark/neutral-a/50}"
-    },
-    "border/press-text3": {
       "value": "{color.dark/neutral-a/50}"
     },
     "border/secondary": {
@@ -95,10 +86,19 @@
     "container/hud/default": {
       "value": "{color.dark/neutral/90}"
     },
+    "container/hud/default-surface8": {
+      "value": "{color.dark/neutral/90}"
+    },
     "container/hud/hover": {
       "value": "{color.dark/neutral/80}"
     },
+    "container/hud/hover-surface8": {
+      "value": "{color.dark/neutral/80}"
+    },
     "container/hud/press": {
+      "value": "{color.dark/neutral/70}"
+    },
+    "container/hud/press-surface8": {
       "value": "{color.dark/neutral/70}"
     },
     "container/negative/default": {
@@ -610,6 +610,9 @@
     "font-size/caption/s": {
       "value": "{text.font-size/1}"
     },
+    "font-size/caption/s-10": {
+      "value": "{text.font-size/1}"
+    },
     "font-size/heading/l": {
       "value": "{text.font-size/60}"
     },
@@ -653,6 +656,9 @@
       "value": "{text.line-height/5}"
     },
     "line-height/caption/s": {
+      "value": "{text.line-height/1}"
+    },
+    "line-height/caption/s-10": {
       "value": "{text.line-height/1}"
     },
     "line-height/heading/l": {
