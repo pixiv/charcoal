@@ -28,6 +28,3 @@ minimumReleaseAgeExclude:
 overrides:
   # Storybook must use the same Playwright version as the root browser installer.
   playwright: '$@playwright/test'
-  # SVGO 4 declares CSS parser ranges affected by CVE-2026-141400.
-  'svgo@4.1.0>css-what': ^8.1.0
-  'css-select@6.0.0>css-what': ^8.1.0
