@@ -19,7 +19,6 @@ exports[`createCSSTokenObject test: dark theme > should match snapshot 1`] = `
     },
     "border": {
       "default": "var(--charcoal-color-border-default)",
-      "default-text3": "var(--charcoal-color-border-default-text3)",
       "disable": "var(--charcoal-color-border-disable)",
       "focus": {
         "1": "var(--charcoal-color-border-focus-1)",
@@ -27,11 +26,9 @@ exports[`createCSSTokenObject test: dark theme > should match snapshot 1`] = `
         "legacy": "var(--charcoal-color-border-focus-legacy)",
       },
       "hover": "var(--charcoal-color-border-hover)",
-      "hover-text3": "var(--charcoal-color-border-hover-text3)",
       "hud": "var(--charcoal-color-border-hud)",
       "negative": "var(--charcoal-color-border-negative)",
       "press": "var(--charcoal-color-border-press)",
-      "press-text3": "var(--charcoal-color-border-press-text3)",
       "secondary": "var(--charcoal-color-border-secondary)",
       "selected": "var(--charcoal-color-border-selected)",
     },
@@ -48,8 +45,11 @@ exports[`createCSSTokenObject test: dark theme > should match snapshot 1`] = `
       "hover-a": "var(--charcoal-color-container-hover-a)",
       "hud": {
         "default": "var(--charcoal-color-container-hud-default)",
+        "default-surface8": "var(--charcoal-color-container-hud-default-surface8)",
         "hover": "var(--charcoal-color-container-hud-hover)",
+        "hover-surface8": "var(--charcoal-color-container-hud-hover-surface8)",
         "press": "var(--charcoal-color-container-hud-press)",
+        "press-surface8": "var(--charcoal-color-container-hud-press-surface8)",
       },
       "negative": {
         "default": "var(--charcoal-color-container-negative-default)",
@@ -309,6 +309,7 @@ exports[`createCSSTokenObject test: dark theme > should match snapshot 1`] = `
       "caption": {
         "m": "var(--charcoal-text-font-size-caption-m)",
         "s": "var(--charcoal-text-font-size-caption-s)",
+        "s-10": "var(--charcoal-text-font-size-caption-s-10)",
       },
       "heading": {
         "l": "var(--charcoal-text-font-size-heading-l)",
@@ -332,6 +333,7 @@ exports[`createCSSTokenObject test: dark theme > should match snapshot 1`] = `
       "caption": {
         "m": "var(--charcoal-text-line-height-caption-m)",
         "s": "var(--charcoal-text-line-height-caption-s)",
+        "s-10": "var(--charcoal-text-line-height-caption-s-10)",
       },
       "heading": {
         "l": "var(--charcoal-text-line-height-heading-l)",
@@ -369,7 +371,6 @@ exports[`createCSSTokenObject test: light theme > should match snapshot 1`] = `
     },
     "border": {
       "default": "var(--charcoal-color-border-default)",
-      "default-text3": "var(--charcoal-color-border-default-text3)",
       "disable": "var(--charcoal-color-border-disable)",
       "focus": {
         "1": "var(--charcoal-color-border-focus-1)",
@@ -377,11 +378,9 @@ exports[`createCSSTokenObject test: light theme > should match snapshot 1`] = `
         "legacy": "var(--charcoal-color-border-focus-legacy)",
       },
       "hover": "var(--charcoal-color-border-hover)",
-      "hover-text3": "var(--charcoal-color-border-hover-text3)",
       "hud": "var(--charcoal-color-border-hud)",
       "negative": "var(--charcoal-color-border-negative)",
       "press": "var(--charcoal-color-border-press)",
-      "press-text3": "var(--charcoal-color-border-press-text3)",
       "secondary": "var(--charcoal-color-border-secondary)",
       "selected": "var(--charcoal-color-border-selected)",
     },
@@ -398,8 +397,11 @@ exports[`createCSSTokenObject test: light theme > should match snapshot 1`] = `
       "hover-a": "var(--charcoal-color-container-hover-a)",
       "hud": {
         "default": "var(--charcoal-color-container-hud-default)",
+        "default-surface8": "var(--charcoal-color-container-hud-default-surface8)",
         "hover": "var(--charcoal-color-container-hud-hover)",
+        "hover-surface8": "var(--charcoal-color-container-hud-hover-surface8)",
         "press": "var(--charcoal-color-container-hud-press)",
+        "press-surface8": "var(--charcoal-color-container-hud-press-surface8)",
       },
       "negative": {
         "default": "var(--charcoal-color-container-negative-default)",
@@ -659,6 +661,7 @@ exports[`createCSSTokenObject test: light theme > should match snapshot 1`] = `
       "caption": {
         "m": "var(--charcoal-text-font-size-caption-m)",
         "s": "var(--charcoal-text-font-size-caption-s)",
+        "s-10": "var(--charcoal-text-font-size-caption-s-10)",
       },
       "heading": {
         "l": "var(--charcoal-text-font-size-heading-l)",
@@ -682,6 +685,7 @@ exports[`createCSSTokenObject test: light theme > should match snapshot 1`] = `
       "caption": {
         "m": "var(--charcoal-text-line-height-caption-m)",
         "s": "var(--charcoal-text-line-height-caption-s)",
+        "s-10": "var(--charcoal-text-line-height-caption-s-10)",
       },
       "heading": {
         "l": "var(--charcoal-text-line-height-heading-l)",
@@ -719,7 +723,6 @@ exports[`createTokenObject test: dark theme > should match snapshot 1`] = `
     },
     "border": {
       "default": "rgba(255, 255, 255, 0.36)",
-      "default-text3": "rgba(255, 255, 255, 0.36)",
       "disable": "rgba(255, 255, 255, 0.045)",
       "focus": {
         "1": "rgba(114, 181, 245, 1)",
@@ -727,11 +730,9 @@ exports[`createTokenObject test: dark theme > should match snapshot 1`] = `
         "legacy": "rgba(0, 150, 250, 0.32)",
       },
       "hover": "rgba(255, 255, 255, 0.44)",
-      "hover-text3": "rgba(255, 255, 255, 0.44)",
       "hud": "rgba(31, 31, 31, 1)",
       "negative": "rgba(136, 54, 46, 1)",
       "press": "rgba(255, 255, 255, 0.535)",
-      "press-text3": "rgba(255, 255, 255, 0.535)",
       "secondary": "rgba(255, 255, 255, 0.09)",
       "selected": "rgba(8, 114, 190, 1)",
     },
@@ -748,8 +749,11 @@ exports[`createTokenObject test: dark theme > should match snapshot 1`] = `
       "hover-a": "rgba(255, 255, 255, 0.045)",
       "hud": {
         "default": "rgba(228, 228, 228, 1)",
+        "default-surface8": "rgba(228, 228, 228, 1)",
         "hover": "rgba(202, 202, 202, 1)",
+        "hover-surface8": "rgba(202, 202, 202, 1)",
         "press": "rgba(188, 188, 188, 1)",
+        "press-surface8": "rgba(188, 188, 188, 1)",
       },
       "negative": {
         "default": "rgba(197, 60, 51, 1)",
@@ -1009,6 +1013,7 @@ exports[`createTokenObject test: dark theme > should match snapshot 1`] = `
       "caption": {
         "m": "14px",
         "s": "12px",
+        "s-10": "12px",
       },
       "heading": {
         "l": "28px",
@@ -1032,6 +1037,7 @@ exports[`createTokenObject test: dark theme > should match snapshot 1`] = `
       "caption": {
         "m": "20px",
         "s": "18px",
+        "s-10": "18px",
       },
       "heading": {
         "l": "36px",
@@ -1069,7 +1075,6 @@ exports[`createTokenObject test: light theme > should match snapshot 1`] = `
     },
     "border": {
       "default": "rgba(0, 0, 0, 0.42)",
-      "default-text3": "rgba(0, 0, 0, 0.42)",
       "disable": "rgba(0, 0, 0, 0.09)",
       "focus": {
         "1": "rgba(31, 117, 188, 1)",
@@ -1077,11 +1082,9 @@ exports[`createTokenObject test: light theme > should match snapshot 1`] = `
         "legacy": "rgba(0, 150, 250, 0.32)",
       },
       "hover": "rgba(0, 0, 0, 0.555)",
-      "hover-text3": "rgba(0, 0, 0, 0.555)",
       "hud": "rgba(255, 255, 255, 1)",
       "negative": "rgba(253, 206, 199, 1)",
       "press": "rgba(0, 0, 0, 0.683)",
-      "press-text3": "rgba(0, 0, 0, 0.683)",
       "secondary": "rgba(0, 0, 0, 0.09)",
       "selected": "rgba(0, 150, 250, 1)",
     },
@@ -1098,8 +1101,11 @@ exports[`createTokenObject test: light theme > should match snapshot 1`] = `
       "hover-a": "rgba(0, 0, 0, 0.047)",
       "hud": {
         "default": "rgba(56, 56, 56, 1)",
+        "default-surface8": "rgba(56, 56, 56, 1)",
         "hover": "rgba(81, 81, 81, 1)",
+        "hover-surface8": "rgba(81, 81, 81, 1)",
         "press": "rgba(113, 113, 113, 1)",
+        "press-surface8": "rgba(113, 113, 113, 1)",
       },
       "negative": {
         "default": "rgba(253, 91, 78, 1)",
@@ -1359,6 +1365,7 @@ exports[`createTokenObject test: light theme > should match snapshot 1`] = `
       "caption": {
         "m": "14px",
         "s": "12px",
+        "s-10": "12px",
       },
       "heading": {
         "l": "28px",
@@ -1382,6 +1389,7 @@ exports[`createTokenObject test: light theme > should match snapshot 1`] = `
       "caption": {
         "m": "20px",
         "s": "18px",
+        "s-10": "18px",
       },
       "heading": {
         "l": "36px",
