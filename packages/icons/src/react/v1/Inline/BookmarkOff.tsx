@@ -6,25 +6,25 @@ const SvgBookmarkOff = (
   ref: Ref<SVGSVGElement>,
 ) => (
   <svg
-    width={10}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
     height={14}
     viewBox="0 0 10 14"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+    width={10}
     ref={ref}
     {...props}
   >
     <path
-      fillRule="evenodd"
       clipRule="evenodd"
       d="M5 11l5 2.5V3a2 2 0 00-2-2H2a2 2 0 00-2 2v10.5L5 11zm-4 .882l4-2 4 2V3a1 1 0 00-1-1H2a1 1 0 00-1 1v8.882z"
       fill="currentColor"
+      fillRule="evenodd"
     />
     <path
-      fillRule="evenodd"
       clipRule="evenodd"
       d="M1 11.882l4-2 4 2V3a1 1 0 00-1-1H2a1 1 0 00-1 1v8.882z"
       fill="#fff"
+      fillRule="evenodd"
     />
     <path
       d="M9 11.882V3a1 1 0 00-1-1H2a1 1 0 00-1 1v8.882l4-2 4 2z"

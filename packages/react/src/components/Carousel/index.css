@@ -14,9 +14,18 @@
   position: relative;
 
   /* フォーカスリングは scroller ではなく viewport に描く。scroller に置くと
-     hasGradient の mask（mask-clip: border-box）で外側の box-shadow ごと消えるため。 */
+     hasGradient の mask（mask-clip: border-box）で外側の box-shadow ごと消えるため。
+     inset はスライドに覆われるので focus-1 も外側に描く。 */
   &[data-focus-visible] {
-    box-shadow: 0 0 0 4px rgba(0, 150, 250, 0.32);
+    box-shadow:
+      0 0 0 var(--charcoal-border-width-focus-1)
+        var(--charcoal-color-border-focus-1),
+      0 0 0
+        calc(
+          var(--charcoal-border-width-focus-1) +
+            var(--charcoal-border-width-focus-2)
+        )
+        var(--charcoal-color-border-focus-2);
   }
 }
 
@@ -36,6 +45,12 @@
   &::-webkit-scrollbar {
     display: none;
   }
+}
+
+/* loop では物理端の rubber-band を無効化する。緊急テレポートの壁クランプ検出が
+   弾性 overscroll 中の座標（範囲外の scrollLeft）と衝突しないための前提。 */
+.charcoal-carousel[data-loop='true'] .charcoal-carousel__scroller {
+  overscroll-behavior-x: none;
 }
 
 /* スクロールスナップ type は prop（scrollSnap.type）で scroller に出し分ける。
@@ -290,6 +305,11 @@
     &:target-current {
       background-color: var(--charcoal-color-text-default);
     }
+  }
+
+  /* loop の複製スライドには marker を生成しない（content が none なら marker 自体が作られない） */
+  .charcoal-carousel__item[data-clone]::scroll-marker {
+    content: none;
   }
 
   .charcoal-carousel__indicator {

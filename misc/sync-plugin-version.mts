@@ -1,45 +1,53 @@
 #!/usr/bin/env node
-// Copies the version in lerna.json into every plugins/*/.claude-plugin/plugin.json
-// so plugins carry the same version as the published @charcoal-ui packages.
-// The publish workflow runs it right after `lerna version`. `--check` only
-// reports drift (used in CI, where node_modules is absent, so prettier is
-// imported lazily).
 import { glob, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 
-type PluginManifest = { version?: string } & Record<string, unknown>
+type Versioned = { version?: string }
+type Marketplace = {
+  metadata: Versioned
+  plugins: (Versioned & { source?: string })[]
+}
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url))
-process.chdir(path.join(__dirname, '..'))
+process.chdir(path.join(import.meta.dirname, '..'))
 
 const check = process.argv.includes('--check')
 const { version } = JSON.parse(await readFile('lerna.json', 'utf8')) as {
   version: string
 }
-const manifests = await Array.fromAsync(
-  glob('plugins/*/.claude-plugin/plugin.json'),
+let drifted = false
+
+async function syncManifest<T extends object>(
+  file: string,
+  entries: (manifest: T) => Versioned[],
+) {
+  const manifest = JSON.parse(await readFile(file, 'utf8')) as T
+  const stale = entries(manifest).filter((entry) => entry.version !== version)
+  if (stale.length === 0) return
+
+  drifted = true
+  console.log(`${file}: version must match lerna.json (${version})`)
+  if (check) return
+
+  for (const entry of stale) entry.version = version
+  const prettier = await import('prettier')
+  const options = await prettier.resolveConfig(file)
+  const formatted = await prettier.format(JSON.stringify(manifest), {
+    ...options,
+    filepath: file,
+  })
+  await writeFile(file, formatted)
+}
+
+await syncManifest<Marketplace>(
+  '.claude-plugin/marketplace.json',
+  (manifest) => [
+    manifest.metadata,
+    ...manifest.plugins.filter((plugin) => plugin.source === './'),
+  ],
 )
 
-const drifted: string[] = []
-for (const manifest of manifests) {
-  const json = JSON.parse(await readFile(manifest, 'utf8')) as PluginManifest
-  if (json.version === version) continue
-  drifted.push(manifest)
-  console.log(`${manifest}: ${json.version} -> ${version}`)
-  if (check) continue
-  const prettier = await import('prettier')
-  const options = await prettier.resolveConfig(manifest)
-  const formatted = await prettier.format(
-    JSON.stringify({ ...json, version }),
-    { ...options, filepath: manifest },
-  )
-  await writeFile(manifest, formatted)
+for await (const file of glob('plugins/*/.claude-plugin/plugin.json')) {
+  await syncManifest<Versioned>(file, (manifest) => [manifest])
 }
 
-if (check && drifted.length > 0) {
-  console.error(
-    `plugin.json version must match lerna.json (${version}). Run: node misc/sync-plugin-version.mts`,
-  )
-  process.exit(1)
-}
+if (check && drifted) process.exitCode = 1

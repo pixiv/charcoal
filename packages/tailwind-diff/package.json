@@ -1,6 +1,6 @@
 {
   "name": "@charcoal-ui/tailwind-diff",
-  "version": "6.1.1-beta.2",
+  "version": "6.4.1",
   "type": "commonjs",
   "bin": "bin/tailwind-diff.js",
   "scripts": {
@@ -13,7 +13,7 @@
     "postcss-selector-parser": "catalog:"
   },
   "devDependencies": {
-    "@types/tailwindcss": "^2.2.4"
+    "@types/tailwindcss": "2.2.4"
   },
   "publishConfig": {
     "access": "public"

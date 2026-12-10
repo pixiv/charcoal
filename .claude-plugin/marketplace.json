@@ -5,20 +5,30 @@
     "url": "https://github.com/pixiv/charcoal"
   },
   "metadata": {
-    "description": "Claude Code plugins and agent skills for the pixiv charcoal design system (@charcoal-ui)"
+    "description": "Agent skills for adopting the pixiv charcoal design system (@charcoal-ui)",
+    "version": "6.4.1"
   },
   "plugins": [
     {
       "name": "charcoal",
-      "source": "./plugins/charcoal",
-      "description": "Agent skills for adopting @charcoal-ui in an application",
+      "source": "./",
+      "description": "Set up @charcoal-ui in an app, choose the right token for a color, text style, spacing, radius or border, and turn a Figma link into files a teammate can build from without any Figma access of their own. Covers Design Token 2.0 opt-in, theme switching, and the gotchas that silently produce an unstyled or Token 1.0 app.",
+      "version": "6.4.1",
       "author": {
         "name": "pixiv"
       },
-      "homepage": "https://github.com/pixiv/charcoal/tree/main/plugins/charcoal",
-      "repository": "https://github.com/pixiv/charcoal",
       "license": "Apache-2.0",
-      "keywords": ["charcoal", "pixiv", "design-system", "react"],
+      "keywords": [
+        "charcoal",
+        "pixiv",
+        "design-system",
+        "design-tokens",
+        "css-variables",
+        "tailwind",
+        "styled-components",
+        "react",
+        "figma"
+      ],
       "category": "web-development"
     }
   ]

@@ -23,6 +23,7 @@
     "**/*.config.ts",
     "misc/*.mjs",
     "misc/*.mts",
+    "skills/**/*.mjs",
     "**/.*.cjs",
     "**/.*.js",
     "__mocks__/*.ts",
