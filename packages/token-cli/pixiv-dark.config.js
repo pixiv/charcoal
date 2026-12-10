@@ -4,10 +4,12 @@ const { nameTransformer } = require('./src/transformer')
 /** @type { import('style-dictionary').Config } */
 module.exports = {
   source: ['tokens/base.json', 'tokens/pixiv-dark.json'],
-  transform: {
-    'charcoal/kebab': {
-      type: 'name',
-      transformer: nameTransformer,
+  hooks: {
+    transforms: {
+      'charcoal/kebab': {
+        type: 'name',
+        transform: nameTransformer,
+      },
     },
   },
   platforms: {
