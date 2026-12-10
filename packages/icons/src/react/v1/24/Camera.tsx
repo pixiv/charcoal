@@ -11,10 +11,13 @@ const SvgCamera = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
     ref={ref}
     {...props}
   >
-    <path d="M8.5 13.5a3.5 3.5 0 117 0 3.5 3.5 0 01-7 0z" fill="currentColor" />
+    <path
+      d="M8.5 13.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"
+      fill="currentColor"
+    />
     <path
       clipRule="evenodd"
-      d="M9.295 3.557A2 2 0 0110.68 3h2.742a2 2 0 011.414.586L17.25 6H20a2 2 0 012 2v11a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2h2.75l2.545-2.443zM12 8a5.5 5.5 0 100 11 5.5 5.5 0 000-11z"
+      d="M9.295 3.557A2 2 0 0 1 10.68 3h2.742a2 2 0 0 1 1.414.586L17.25 6H20a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.75zM12 8a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11"
       fill="currentColor"
       fillRule="evenodd"
     />

@@ -12,7 +12,7 @@ const SvgDown = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
     {...props}
   >
     <path
-      d="M5.496 3a1 1 0 011-1h3.002a1 1 0 011 1v4.5H13.5a.5.5 0 01.347.86L7.999 14 2.154 8.36A.5.5 0 012.5 7.5h2.995V3z"
+      d="M5.496 3a1 1 0 0 1 1-1h3.002a1 1 0 0 1 1 1v4.5H13.5a.5.5 0 0 1 .347.86L7.999 14 2.154 8.36A.5.5 0 0 1 2.5 7.5h2.995z"
       fill="currentColor"
     />
   </svg>

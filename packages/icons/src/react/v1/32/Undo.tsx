@@ -13,7 +13,7 @@ const SvgUndo = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
   >
     <path
       clipRule="evenodd"
-      d="M11.155 4.27a1 1 0 010 1.413L8.838 8H18a9 9 0 010 18h-4a1 1 0 110-2h4a7 7 0 100-14H8.86l2.295 2.295a1 1 0 01-1.415 1.414l-4.72-4.72 4.72-4.72a1 1 0 011.415 0z"
+      d="M11.155 4.27a1 1 0 0 1 0 1.413L8.838 8H18a9 9 0 0 1 0 18h-4a1 1 0 1 1 0-2h4a7 7 0 1 0 0-14H8.86l2.295 2.295a1 1 0 0 1-1.415 1.414l-4.72-4.72 4.72-4.72a1 1 0 0 1 1.415 0"
       fill="currentColor"
       fillRule="evenodd"
     />

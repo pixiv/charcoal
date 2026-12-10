@@ -13,7 +13,7 @@ const SvgNext = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
   >
     <path
       clipRule="evenodd"
-      d="M22.828 16l-7.414-7.414a2 2 0 10-2.828 2.828L17.172 16l-4.586 4.586a2 2 0 102.828 2.828L22.828 16z"
+      d="m22.828 16-7.414-7.414a2 2 0 1 0-2.828 2.828L17.172 16l-4.586 4.586a2 2 0 1 0 2.828 2.828z"
       fill="currentColor"
       fillRule="evenodd"
     />

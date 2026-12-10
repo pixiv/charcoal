@@ -14,10 +14,10 @@ const SvgContest = (
     ref={ref}
     {...props}
   >
-    <path d="M12 15a5 5 0 100-10 5 5 0 000 10z" fill="currentColor" />
+    <path d="M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10" fill="currentColor" />
     <path
       clipRule="evenodd"
-      d="M12 2a8 8 0 00-6 13.292V22l6-2 6 2v-6.708A8 8 0 0012 2zm0 14a6 6 0 100-12 6 6 0 000 12z"
+      d="M12 2a8 8 0 0 0-6 13.292V22l6-2 6 2v-6.708A8 8 0 0 0 12 2m0 14a6 6 0 1 0 0-12 6 6 0 0 0 0 12"
       fill="currentColor"
       fillRule="evenodd"
     />

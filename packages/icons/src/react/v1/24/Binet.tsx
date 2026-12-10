@@ -13,7 +13,7 @@ const SvgBinet = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
   >
     <path
       clipRule="evenodd"
-      d="M4 3a1 1 0 00-1 1v16a1 1 0 001 1h16a1 1 0 001-1V4a1 1 0 00-1-1H4zm8 15a6 6 0 100-12 6 6 0 000 12z"
+      d="M4 3a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1zm8 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12"
       fill="currentColor"
       fillRule="evenodd"
     />

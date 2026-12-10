@@ -13,7 +13,7 @@ const SvgPrev = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
   >
     <path
       clipRule="evenodd"
-      d="M14.657 16l4.586 4.586a2 2 0 11-2.829 2.828L9 16l7.414-7.414a2 2 0 112.829 2.828L14.657 16z"
+      d="m14.657 16 4.586 4.586a2 2 0 1 1-2.829 2.828L9 16l7.414-7.414a2 2 0 1 1 2.829 2.828z"
       fill="currentColor"
       fillRule="evenodd"
     />

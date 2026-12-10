@@ -12,11 +12,11 @@ const SvgImages = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
     {...props}
   >
     <path
-      d="M0 2a1 1 0 011-1h5a1 1 0 011 1v5a1 1 0 01-1 1H1a1 1 0 01-1-1V2z"
+      d="M0 2a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1z"
       fill="currentColor"
     />
     <path
-      d="M3 10a1 1 0 01-1-1h4a2 2 0 002-2V3a1 1 0 011 1v5a1 1 0 01-1 1H3z"
+      d="M3 10a1 1 0 0 1-1-1h4a2 2 0 0 0 2-2V3a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1z"
       fill="currentColor"
     />
   </svg>
