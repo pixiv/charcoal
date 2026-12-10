@@ -96,12 +96,17 @@ jobs:
 
       - name: Set package version
         id: version
-        run: |
-          pnpm lerna version "$RELEASE_VERSION" --no-push --force-publish --yes
-          release_tag="$(git describe --exact-match --tags HEAD)"
-          printf 'tag_ref=refs/tags/%s\n' "$release_tag" >> "$GITHUB_OUTPUT"
         env:
           RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          pnpm version --recursive --filter '@charcoal-ui/*' -- "$RELEASE_VERSION"
+          pnpm install --lockfile-only --ignore-scripts --no-frozen-lockfile
+          version="$(node -p 'require("./packages/foundation/package.json").version')"
+          release_tag="v$version"
+          git add -- 'packages/*/package.json' pnpm-lock.yaml
+          git commit -m 'chore: publish [skip ci]'
+          git tag -a "$release_tag" -m "$release_tag"
+          printf 'tag_ref=refs/tags/%s\n' "$release_tag" >> "$GITHUB_OUTPUT"
 
       - name: Build & Publish to npmjs
         shell: bash

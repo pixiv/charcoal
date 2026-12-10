@@ -1,6 +1,6 @@
 {
   "name": "@charcoal-ui/theme",
-  "version": "6.5.0-beta.0",
+  "version": "6.5.0-beta.1",
   "license": "Apache-2.0",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -46,9 +46,8 @@
     "bench": "vitest bench --passWithNoTests"
   },
   "devDependencies": {
-    "@types/css": "^0.0.38",
-    "css": "^3.0.0",
-    "polished": "^4.1.4"
+    "polished": "4.3.1",
+    "postcss": "catalog:"
   },
   "dependencies": {
     "@charcoal-ui/foundation": "workspace:*",
