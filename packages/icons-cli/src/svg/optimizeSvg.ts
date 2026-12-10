@@ -5,9 +5,15 @@ import { optimize, type Config } from 'svgo'
 
 export const DEFAULT_CURRENT_COLOR_TARGET = '#858585'
 
-const optimizationConfig: Config = {
+const optimizeConfig: Config = {
   plugins: [
+    // NOTICE: SVGO は「svg 内のすべての fill を currentColor に変える」機能しかない
+    // icons-cli に必要なのは「特定の黒っぽい色だけ currentColor に変える」機能
+    // なので、convertColors plugin は使わない
     'preset-default',
+    'convertStyleToAttrs',
+    'removeTitle',
+    { name: 'removeDesc', params: { removeAny: true } },
     {
       name: 'removeAttrs',
       params: { attrs: ['stroke-opacity', 'fill-opacity'] },
@@ -15,8 +21,12 @@ const optimizationConfig: Config = {
   ],
 }
 
+const pathDataConfig: Config = {
+  plugins: ['convertPathData'],
+}
+
 export async function normalizeSvgPathData(input: string) {
-  return optimize(input, { plugins: ['convertPathData'] }).data
+  return optimize(input, pathDataConfig).data
 }
 
 /**
@@ -48,7 +58,7 @@ export async function optimizeSvg(input: string, options: Options) {
     return svg.outerHTML
   }
 
-  const { data } = optimize(svg.outerHTML, optimizationConfig)
+  const { data } = optimize(svg.outerHTML, optimizeConfig)
   // mergePaths can create new opportunities for convertPathData.
   return options.normalizePathData ? normalizeSvgPathData(data) : data
 }
