@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { addons } from 'storybook/preview-api'
 
-const DARK_MODE_EVENT_NAME = 'DARK_MODE'
+const GLOBALS_UPDATED = 'globalsUpdated'
 
 const parseBoolean = (value: unknown): boolean | undefined => {
   if (typeof value === 'boolean') {
@@ -36,32 +36,21 @@ export const resolveIsDarkMode = (
   return false
 }
 
-// https://github.com/storybookjs/storybook/issues/28758
 export const useDarkMode = (globals?: Record<string, unknown>): boolean => {
-  const [isDark, setIsDark] = useState(() => {
-    const fromGlobals = resolveIsDarkMode(globals)
-    if (fromGlobals) {
-      return true
-    }
-    // vitest 用に optional chaining を追加
-    return addons.getChannel().last(DARK_MODE_EVENT_NAME)?.at(0) ?? false
-  })
+  const channel = addons.getChannel()
+  const [updatedGlobals, setUpdatedGlobals] = useState<
+    Record<string, unknown> | undefined
+  >(() => channel.last(GLOBALS_UPDATED)?.[0]?.globals)
 
   useEffect(() => {
-    setIsDark(resolveIsDarkMode(globals))
-  }, [globals])
-
-  useEffect(() => {
-    const chan = addons.getChannel()
-    const handler = (isDark: boolean) => {
-      setIsDark(isDark)
+    const onGlobalsUpdated = (event: { globals: Record<string, unknown> }) => {
+      setUpdatedGlobals(event.globals)
     }
-
-    chan.on(DARK_MODE_EVENT_NAME, handler)
+    channel.on(GLOBALS_UPDATED, onGlobalsUpdated)
     return () => {
-      chan.off(DARK_MODE_EVENT_NAME, handler)
+      channel.off(GLOBALS_UPDATED, onGlobalsUpdated)
     }
-  }, [])
+  }, [channel])
 
-  return isDark
+  return resolveIsDarkMode(globals ?? updatedGlobals)
 }
