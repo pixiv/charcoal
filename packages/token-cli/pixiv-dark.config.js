@@ -22,6 +22,7 @@ module.exports = {
           options: {
             selector: ":root[data-theme='dark']",
             outputReferences: true,
+            showFileHeader: false,
           },
         },
       ],
