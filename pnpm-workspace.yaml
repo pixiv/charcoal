@@ -17,8 +17,8 @@ catalog:
   '@testing-library/user-event': '14.6.14'
   'react-compiler-runtime': '1.0.0'
   '@react-spring/web': '^10'
-  postcss: '8.5.19'
-  postcss-selector-parser: '7.1.6'
+  postcss: '8.5.34'
+  postcss-selector-parser: '7.2.1'
   react-aria: '3.48.0'
   react-stately: '3.46.0'
 

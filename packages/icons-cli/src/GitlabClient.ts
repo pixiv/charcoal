@@ -1,5 +1,4 @@
-import type { CommitAction } from '@gitbeaker/core/dist/types/services/Commits'
-import { Gitlab } from '@gitbeaker/node'
+import { Gitlab, type CommitAction } from '@gitbeaker/rest'
 import path from 'path'
 import { getChangedFiles } from './getChangedFiles.ts'
 
@@ -88,7 +87,7 @@ export class GitlabClient {
       this.message,
       diff,
       {
-        start_branch: this.defaultBranch,
+        startBranch: this.defaultBranch,
       },
     )
   }
