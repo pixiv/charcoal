@@ -97,15 +97,16 @@ const main = async (): Promise<void> => {
         options: {
           color: { type: 'string', default: DEFAULT_CURRENT_COLOR_TARGET },
           ignoreFile: { type: 'string' },
+          normalizePathData: { type: 'boolean' },
         },
       })
 
       mustBeDefined(OUTPUT_ROOT_DIR, 'OUTPUT_ROOT_DIR')
-      await optimizeSvgInDirectory(
-        OUTPUT_ROOT_DIR,
-        values.color ?? DEFAULT_CURRENT_COLOR_TARGET,
-        values.ignoreFile,
-      )
+      await optimizeSvgInDirectory(OUTPUT_ROOT_DIR, {
+        convertedColor: values.color ?? DEFAULT_CURRENT_COLOR_TARGET,
+        ignoreFile: values.ignoreFile,
+        normalizePathData: values.normalizePathData,
+      })
       return
     }
     case 'files:generate':

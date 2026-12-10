@@ -6,11 +6,11 @@ const SvgSpeaker = (
   ref: Ref<SVGSVGElement>,
 ) => (
   <svg
-    width={16}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
     height={16}
     viewBox="0 0 16 16"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+    width={16}
     ref={ref}
     {...props}
   >

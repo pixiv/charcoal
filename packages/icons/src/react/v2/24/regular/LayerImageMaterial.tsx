@@ -6,11 +6,11 @@ const SvgLayerimageMaterial = (
   ref: Ref<SVGSVGElement>,
 ) => (
   <svg
-    width={24}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
     height={24}
     viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+    width={24}
     ref={ref}
     {...props}
   >
@@ -19,10 +19,10 @@ const SvgLayerimageMaterial = (
       fill="currentColor"
     />
     <path
-      fillRule="evenodd"
       clipRule="evenodd"
       d="M15.75 13A2.75 2.75 0 0013 15.75v4.5c0 .048.001.095.004.142l2.03-2.03a2.489 2.489 0 013.52 0l3.734 3.735A2.74 2.74 0 0023 20.25v-4.5A2.75 2.75 0 0020.25 13h-4.5zM21 16a1 1 0 11-2 0 1 1 0 012 0z"
       fill="currentColor"
+      fillRule="evenodd"
     />
     <path
       d="M20.974 22.904l-3.481-3.481a.99.99 0 00-1.399 0l-2.515 2.515A2.745 2.745 0 0015.749 23h4.5c.251 0 .494-.034.725-.096z"

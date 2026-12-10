@@ -9,7 +9,9 @@ on:
 
 jobs:
   storybook:
-    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    runs-on: ubuntu-26.04
 
     steps:
       - uses: actions/checkout@v7
