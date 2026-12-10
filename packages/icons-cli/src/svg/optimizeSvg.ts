@@ -7,6 +7,9 @@ export const DEFAULT_CURRENT_COLOR_TARGET = '#858585'
 
 const optimizeConfig: Config = {
   plugins: [
+    // NOTICE: SVGO は「svg 内のすべての fill を currentColor に変える」機能しかない
+    // icons-cli に必要なのは「特定の黒っぽい色だけ currentColor に変える」機能
+    // なので、convertColors plugin は使わない
     'preset-default',
     'convertStyleToAttrs',
     'removeTitle',
