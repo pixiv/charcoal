@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{J as t,Z as n}from"./iframe-BFBuk3jQ.js";var r;function i(){return(i=e((()=>{t(),r=e=>{let t={};return e.handler({addBase:()=>{},addUtilities:e=>{t={...t,...e}}}),n(t,(e,t)=>[e.startsWith(`.`)?e.slice(1):e,t])}})))()}export{i as n,r as t};
