@@ -46,8 +46,8 @@
     "bench": "vitest bench --passWithNoTests"
   },
   "devDependencies": {
-    "postcss": "catalog:",
-    "polished": "^4.1.4"
+    "polished": "4.3.1",
+    "postcss": "catalog:"
   },
   "dependencies": {
     "@charcoal-ui/foundation": "workspace:*",
