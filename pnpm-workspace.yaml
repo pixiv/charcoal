@@ -38,4 +38,4 @@ minimumReleaseAgeExclude:
   - '@pixiv/eslint-config'
 overrides:
   # Storybook must use the same Playwright version as the root browser installer.
-  playwright: '$@playwright/test'
+  playwright: '$playwright'
