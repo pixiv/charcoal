@@ -1,0 +1,104 @@
+name: Prune security overrides
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'package.json'
+      - '**/package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - '.github/workflows/prune-security-overrides.yml'
+      - 'misc/dependency-compat/*security-overrides*'
+  schedule:
+    - cron: '23 1 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prune-security-overrides
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.repository == 'pixiv/charcoal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    outputs:
+      base: ${{ steps.candidate.outputs.base }}
+      changed: ${{ steps.candidate.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          version: '11.1.3'
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: '.node-version'
+          cache: pnpm
+      - name: Find removable security overrides
+        id: candidate
+        run: |
+          echo "base=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          node misc/dependency-compat/prune-security-overrides.mjs
+          if git diff --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Verify the candidate
+        if: steps.candidate.outputs.changed == 'true'
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm lint:deps
+          pnpm build
+          pnpm lint:eslint
+          pnpm --filter @charcoal-ui/icons-cli --filter @charcoal-ui/token-cli test
+          pnpm storybook:build --quiet
+      - name: Save the validated patch
+        if: steps.candidate.outputs.changed == 'true'
+        run: |
+          git diff --check
+          git diff --exit-code -- . ':!pnpm-workspace.yaml' ':!pnpm-lock.yaml'
+          git diff --binary -- pnpm-workspace.yaml pnpm-lock.yaml > "$RUNNER_TEMP/security-overrides.patch"
+      - uses: actions/upload-artifact@v7
+        if: steps.candidate.outputs.changed == 'true'
+        with:
+          name: security-overrides-patch
+          path: ${{ runner.temp }}/security-overrides.patch
+          retention-days: 1
+
+  publish:
+    needs: validate
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.validate.outputs.base }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        if: needs.validate.outputs.changed == 'true'
+        with:
+          name: security-overrides-patch
+          path: ${{ runner.temp }}
+      - name: Create GitHub App token
+        id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
+        with:
+          app-id: ${{ secrets.CHARCOAL_BOT_APP_ID }}
+          private-key: ${{ secrets.CHARCOAL_BOT_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Sync the cleanup pull request
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+          BASE_SHA: ${{ needs.validate.outputs.base }}
+          HAS_CHANGES: ${{ needs.validate.outputs.changed }}
+        run: bash misc/dependency-compat/publish-security-overrides.sh
