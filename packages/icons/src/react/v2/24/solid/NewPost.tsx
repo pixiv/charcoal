@@ -6,11 +6,11 @@ const SvgNewPost = (
   ref: Ref<SVGSVGElement>,
 ) => (
   <svg
-    width={24}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
     height={24}
     viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+    width={24}
     ref={ref}
     {...props}
   >
@@ -19,10 +19,10 @@ const SvgNewPost = (
       fill="currentColor"
     />
     <path
-      fillRule="evenodd"
       clipRule="evenodd"
       d="M11.134 4.642L12.76 4H6.75A3.75 3.75 0 003 7.75v10a3.75 3.75 0 003.75 3.75h9.5A3.75 3.75 0 0020 17.75v-6.51l-.641 1.626c-.845 2.14-3.874 2.14-4.718 0l-.992-2.515-2.515-.992c-2.14-.844-2.14-3.873 0-4.717zM6.25 13a.75.75 0 01.75-.75h4a.75.75 0 010 1.5H7a.75.75 0 01-.75-.75zm0 4a.75.75 0 01.75-.75h6a.75.75 0 010 1.5H7a.75.75 0 01-.75-.75z"
       fill="currentColor"
+      fillRule="evenodd"
     />
   </svg>
 )

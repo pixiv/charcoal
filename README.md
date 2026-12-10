@@ -11,7 +11,7 @@ See our [documentation](https://charcoal-web.pixiv.design/), or README of each p
 
 ## Agent skills / Claude Code plugin
 
-Skills that teach coding agents how to adopt `@charcoal-ui` live under `plugins/`. See [plugins/charcoal/README.md](./plugins/charcoal/README.md) for `/plugin install charcoal@charcoal` and `npx skills add pixiv/charcoal`.
+Skills that teach coding agents how to adopt `@charcoal-ui` live under `skills/`. See [plugins/charcoal/README.md](./plugins/charcoal/README.md) for `/plugin install charcoal@charcoal` and `npx skills add pixiv/charcoal`.
 
 ## NPM Packages
 
@@ -53,6 +53,12 @@ pnpm storybook
 # clean up artifacts for rebuilding
 pnpm clean
 ```
+
+### Dependency versions
+
+- Pin external dev dependencies to exact versions. Use `pnpm add --save-dev --save-exact` when adding one, and put versions shared across workspaces in the catalog in `pnpm-workspace.yaml`.
+- Use compatible ranges for published dependencies. Declare the versions we support in `peerDependencies` and verify those versions in CI before changing the range.
+- Commit manifest and lockfile changes together. Update related tools together through the existing Dependabot groups.
 
 ### Commit
 

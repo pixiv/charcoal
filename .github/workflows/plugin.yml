@@ -7,11 +7,17 @@ on:
     paths:
       - '.claude-plugin/**'
       - 'plugins/**'
+      - 'skills/**'
+      - 'lerna.json'
+      - 'misc/sync-plugin-version.mts'
       - '.github/workflows/plugin.yml'
   pull_request:
     paths:
       - '.claude-plugin/**'
       - 'plugins/**'
+      - 'skills/**'
+      - 'lerna.json'
+      - 'misc/sync-plugin-version.mts'
       - '.github/workflows/plugin.yml'
 
 permissions:
@@ -35,8 +41,10 @@ jobs:
       - name: Validate marketplace
         run: claude plugin validate --strict .
 
-      - name: Validate plugins
+      - name: Validate additional plugins
         run: |
-          for plugin in plugins/*/; do
+          for manifest in plugins/*/.claude-plugin/plugin.json; do
+            [ -f "$manifest" ] || continue
+            plugin="${manifest%/.claude-plugin/plugin.json}"
             claude plugin validate --strict "$plugin"
           done

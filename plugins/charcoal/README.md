@@ -56,57 +56,13 @@ For Claude Code, `/plugin marketplace add /tmp/charcoal` then `/plugin install c
 
 ## Layout
 
-```
-charcoal/
-├── .claude-plugin/
-│   └── marketplace.json          # marketplace "charcoal"; plugins[].source = ./plugins/<name>
-└── plugins/
-    └── charcoal/
-        ├── .claude-plugin/
-        │   └── plugin.json       # plugin "charcoal"
-        ├── README.md
-        └── skills/
-            └── <skill-name>/
-                └── SKILL.md      # auto-discovered; no listing in plugin.json
-```
-
-Both installers read the same files. Claude Code copies `plugins/charcoal/` into its plugin cache. `npx skills` follows `plugins[].source` in `marketplace.json` down to `plugins/charcoal/skills/`.
-
-## Add a skill
-
-1. Create `plugins/charcoal/skills/<skill-name>/SKILL.md` with `name` and `description` in the frontmatter. `name` must match the directory name.
-2. Run the checks below.
+The marketplace entry uses the repository root so Claude Code and `npx skills` discover the same files in [`skills/`](../../skills/README.md).
 
 ## Versioning
 
-The plugin version is the `@charcoal-ui` version. Do not edit `version` in `plugin.json` by hand.
-
-- The `Publish to npmjs` workflow runs `lerna version`, then `misc/sync-plugin-version.mts`, which copies the new version into every `plugins/*/.claude-plugin/plugin.json` and commits it right after the `chore: publish` commit.
-- `marketplace.json` entries carry no `version`; `plugin.json` is the single source of truth. Claude Code only offers `/plugin update` when that version changes, so a skill fix reaches installed users at the next charcoal release (beta releases included). `npx skills update` copies the files directly and does not wait.
-
-## Add a plugin
-
-1. Create `plugins/<plugin-name>/.claude-plugin/plugin.json` with `version` set to the current `lerna.json` version.
-2. Append an entry to `plugins[]` in `.claude-plugin/marketplace.json` with `"source": "./plugins/<plugin-name>"` and no `version`.
-
-## Checks
-
-The `plugin` workflow runs these on every change under `plugins/` or `.claude-plugin/`.
+The npm publishing workflow runs `misc/sync-plugin-version.mts` after `lerna version`. The script updates the marketplace metadata and the root plugin entry, along with any standalone plugin manifests under `plugins/`.
 
 ```bash
 node misc/sync-plugin-version.mts --check
 claude plugin validate --strict .
-claude plugin validate --strict plugins/charcoal
 ```
-
-To confirm `npx skills` discovery from a local checkout:
-
-```bash
-cd "$(mktemp -d)" && npx skills add /path/to/charcoal -a codex -y && npx skills list
-```
-
-## If a skill does not show up
-
-- **Wrong directory.** Older `skills` CLI releases wrote to `~/.agents/skills/`, which Claude Code does not read. Use `-a claude-code`, or install the plugin instead.
-- **Stale CLI.** Manifest-aware discovery needs `skills` 1.5.16 or newer. Run `npx skills@latest add pixiv/charcoal`.
-- **Restart the agent.** Skills are read at startup.
