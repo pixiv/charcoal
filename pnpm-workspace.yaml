@@ -28,3 +28,5 @@ minimumReleaseAgeExclude:
 overrides:
   # Storybook must use the same Playwright version as the root browser installer.
   playwright: '$@playwright/test'
+  # Keep the shared jsdom 26 WebSocket dependency on a patched release.
+  'jsdom@26.1.0>ws': ^8.23.1
