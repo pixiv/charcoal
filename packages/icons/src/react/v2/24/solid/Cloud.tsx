@@ -3,16 +3,16 @@ import type { SVGProps } from 'react'
 import { Ref, forwardRef } from 'react'
 const SvgCloud = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
   <svg
-    width={24}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
     height={24}
     viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+    width={24}
     ref={ref}
     {...props}
   >
     <path
-      d="M6.628 19.056A4.527 4.527 0 015.3 10.17 6.9 6.9 0 0117.98 8.412a5.415 5.415 0 01-1.263 10.644H6.628z"
+      d="M6.628 19.056A4.527 4.527 0 015.3 10.17a6.9 6.9 0 0112.68-1.758 5.415 5.415 0 01-1.263 10.644H6.628z"
       fill="currentColor"
     />
   </svg>

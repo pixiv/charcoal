@@ -3,11 +3,11 @@ import type { SVGProps } from 'react'
 import { Ref, forwardRef } from 'react'
 const SvgSave = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
   <svg
-    width={24}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
     height={24}
     viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+    width={24}
     ref={ref}
     {...props}
   >
@@ -16,7 +16,7 @@ const SvgSave = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
       fill="currentColor"
     />
     <path
-      d="M8.25 20.998h8V15.75c0-.69-.56-1.25-1.25-1.25H9.5c-.69 0-1.25.56-1.25 1.25v5.248zM8.25 3.002V6c0 .69.56 1.25 1.25 1.25H12c.69 0 1.25-.56 1.25-1.25V3.002h-5z"
+      d="M8.25 20.998h8V15.75c0-.69-.56-1.25-1.25-1.25H9.5c-.69 0-1.25.56-1.25 1.25v5.248zm0-17.996V6c0 .69.56 1.25 1.25 1.25H12c.69 0 1.25-.56 1.25-1.25V3.002h-5z"
       fill="currentColor"
     />
   </svg>
