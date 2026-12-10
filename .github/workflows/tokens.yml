@@ -5,13 +5,16 @@ on:
 
 jobs:
   token:
+    if: github.repository == 'pixiv/charcoal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-26.04
+    environment: figma-tokens
     permissions:
       contents: read
-    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.base_ref }}
+          ref: ${{ github.sha }}
+          persist-credentials: false
 
       - name: setup pnpm
         uses: pnpm/action-setup@v6
@@ -71,17 +74,21 @@ jobs:
 
       - name: Generate github token
         id: generate_token
-        uses: tibdex/github-app-token@v2
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
-          app_id: ${{ secrets.CHARCOAL_BOT_APP_ID }}
-          private_key: ${{ secrets.CHARCOAL_BOT_PRIVATE_KEY }}
+          app-id: ${{ secrets.CHARCOAL_BOT_APP_ID }}
+          private-key: ${{ secrets.CHARCOAL_BOT_PRIVATE_KEY }}
+          owner: pixiv
+          repositories: charcoal
+          permission-contents: write
+          permission-pull-requests: write
 
       - name: Create Pull Request
         env:
           GITHUB_ACCESS_TOKEN: ${{ steps.generate_token.outputs.token }}
           GITHUB_REPO_OWNER: pixiv
           GITHUB_REPO_NAME: charcoal
-          GITHUB_DEFAULT_BRANCH: ${{ github.ref_name }}
+          GITHUB_DEFAULT_BRANCH: main
           TARGET_DIR: packages/theme
         run: pnpm pullrequest-cli github:pr -c theme -t 'Update theme'
 
