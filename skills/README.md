@@ -1,6 +1,9 @@
 # charcoal agent skills
 
-Skills that teach coding agents how to adopt `@charcoal-ui` in an application.
+Skills that teach coding agents how to adopt `@charcoal-ui` in an application, and how to
+choose its tokens once it is in.
+
+### Setting it up
 
 | Skill                               | Use it for                                                                     |
 | ----------------------------------- | ------------------------------------------------------------------------------ |
@@ -9,6 +12,32 @@ Skills that teach coding agents how to adopt `@charcoal-ui` in an application.
 | `setting-up-charcoal-tailwind`      | Adding the Tailwind preset                                                     |
 | `setting-up-charcoal-styled`        | Existing styled-components codebases, and migrating off them                   |
 | `avoiding-deprecated-charcoal-apis` | Keeping deprecated packages and APIs out of new code; what each package is for |
+
+### Writing the UI
+
+| Skill                      | Use it for                                                      |
+| -------------------------- | --------------------------------------------------------------- |
+| `choosing-charcoal-tokens` | Which color, text style, spacing, radius or border token to use |
+| `prepare-figma-design`     | Turning a Figma link into files a teammate can build from       |
+| `implement-figma-design`   | Building a screen from those files, and checking it matches     |
+
+The Figma pair is split because the two jobs need different things, and only one of them
+needs Figma. `prepare-figma-design` ships `bin/fetch-design.mjs`, which turns a figma.com
+link into the design's structure, each node's materials named as charcoal tokens, the
+text of every node and the bitmaps it uses — no Dev Mode seat, only a read-only personal
+access token. Whoever has that token runs it once and commits the three files it writes.
+
+`implement-figma-design` starts from those files and needs no Figma access, no token and
+no seat. Its `bin/check-design.mjs` renders what you built and names where it departs
+from the design, which is the only way to catch the failure the source cannot show you:
+every component imported, every value written as a token, and none of them applied.
+
+Neither script has any dependencies.
+
+`choosing-charcoal-tokens` is a short decision guide over the design team's guidelines
+under `references/`, which are authored in Japanese and are the source of truth for which
+token goes where. The guide only routes to them: it is a table of pointers, and is worth
+nothing shipped without the pages it points at.
 
 They exist because charcoal's own documentation is not machine-readable: the docs site is a Storybook SPA that returns no content to a fetcher, npm package pages return 403, and the `pages/` docsify site has been stale since 2023. Agents that try to look charcoal up on the web reconstruct it from package internals — slowly — or invent it.
 
@@ -20,6 +49,12 @@ As a plugin, from this repository:
 /plugin marketplace add pixiv/charcoal
 /plugin install charcoal@charcoal
 ```
+
+### The deprecated-package hook
+
+The Claude Code plugin also ships a hook (`hooks/hooks.json`). When the agent reads existing code that imports `@charcoal-ui/react-sandbox` or `@charcoal-ui/tailwind-diff`, the hook tells it the package is deprecated and that migrating is the user's call. Until the agent has asked with AskUserQuestion, its writes to code files are blocked. Without the hook, agents read such code and built on it without asking, even with the skill installed and an instruction to ask in the skill.
+
+In a headless run where nobody can answer (`claude -p` in CI, say), set `CHARCOAL_DEPRECATED_GATE=0` to keep the note and drop the block. `npx skills` installs skills only, so this hook is Claude Code plugin only.
 
 ## Install for Codex, Cursor, and others
 
@@ -70,14 +105,26 @@ Then ask the agent something the skills cover — "charcoal のボタンに色�
 charcoal/
 ├── .claude-plugin/
 │   └── marketplace.json   # Claude Code plugin entry
+├── hooks/
+│   └── hooks.json         # the deprecated-package hook, plugin only
 └── skills/
     ├── choosing-charcoal-styling/SKILL.md
     ├── setting-up-charcoal-css-variables/SKILL.md
     ├── setting-up-charcoal-tailwind/SKILL.md
     ├── setting-up-charcoal-styled/SKILL.md
-    └── avoiding-deprecated-charcoal-apis/
+    ├── avoiding-deprecated-charcoal-apis/
+    │   ├── SKILL.md
+    │   ├── references/packages.md
+    │   └── bin/deprecated-hook.mjs   # what hooks/hooks.json runs
+    ├── choosing-charcoal-tokens/
+    │   ├── SKILL.md
+    │   └── references/        # the design team's guidelines
+    ├── prepare-figma-design/
+    │   ├── SKILL.md
+    │   └── bin/               # fetch-design.mjs and its modules
+    └── implement-figma-design/
         ├── SKILL.md
-        └── references/packages.md
+        └── bin/               # check-design.mjs
 ```
 
 Both installers read the same `skills/` directory — `npx skills` scans it directly, and also honours the `.claude-plugin/` manifest. There is one copy of every fact.

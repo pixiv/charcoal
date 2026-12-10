@@ -6,11 +6,11 @@ const SvgBookmarkOn = (
   ref: Ref<SVGSVGElement>,
 ) => (
   <svg
-    width={10}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
     height={14}
     viewBox="0 0 10 14"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+    width={10}
     ref={ref}
     {...props}
   >
