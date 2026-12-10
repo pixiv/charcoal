@@ -11,6 +11,8 @@ env:
 
 jobs:
   icons:
+    permissions:
+      contents: read
     runs-on: ubuntu-26.04
 
     steps:

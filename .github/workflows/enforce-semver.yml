@@ -11,6 +11,8 @@ env:
 
 jobs:
   enforce-semver:
+    permissions:
+      issues: read
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/github-script@v9
