@@ -39,7 +39,6 @@ catalogs:
 
 overrides:
   playwright: 1.65.2
-  jsdom@26.1.0>ws: ^8.23.1
 
 importers:
 
