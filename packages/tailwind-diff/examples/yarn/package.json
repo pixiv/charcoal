@@ -1,6 +1,7 @@
 {
   "name": "example-yarn",
   "version": "0.0.0",
+  "packageManager": "yarn@3.8.7",
   "description": "",
   "main": "index.js",
   "scripts": {
@@ -12,5 +13,8 @@
     "autoprefixer": "^10.3.4",
     "postcss": "^8.3.6",
     "tailwindcss": "2.0.0"
+  },
+  "resolutions": {
+    "tailwindcss/postcss-functions": "4.0.2"
   }
 }
