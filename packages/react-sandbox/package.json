@@ -1,6 +1,6 @@
 {
   "name": "@charcoal-ui/react-sandbox",
-  "version": "6.4.1",
+  "version": "6.5.0-beta.1",
   "license": "Apache-2.0",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -30,7 +30,6 @@
     "@types/babel__core": "7.20.5",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "@types/react-router-dom": "5.3.3",
     "@types/styled-components": "catalog:",
     "@types/warning": "catalog:",
     "@vitejs/plugin-react": "4.3.4",
@@ -38,7 +37,6 @@
     "jsdom": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "react-router-dom": "6.30.0",
     "styled-components": "catalog:",
     "use-resize-observer": "9.1.0"
   },

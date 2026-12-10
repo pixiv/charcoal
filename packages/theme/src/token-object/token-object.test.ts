@@ -8,7 +8,7 @@ import deepmerge from 'deepmerge'
 import { Tokens } from './types'
 import { readFile } from 'fs/promises'
 import { join } from 'node:path'
-import { parse } from 'css'
+import { parse } from 'postcss'
 
 const isObject = (value: unknown): value is Record<string, unknown> => {
   if (value instanceof RegExp) return false
@@ -67,26 +67,23 @@ describe.each([
       expect(theme).toMatchSnapshot()
     })
 
-    const cssVariables = new Map<string, string>()
-    for (const rule of parse(css).stylesheet?.rules ?? []) {
-      if (rule.type !== 'rule') continue
-
-      for (const declaration of rule.declarations ?? []) {
+    const rules = parse(css).nodes.filter((node) => node.type === 'rule')
+    const cssVariables = new Set<string>()
+    for (const rule of rules) {
+      for (const declaration of rule.nodes) {
         if (
-          declaration.type !== 'declaration' ||
-          declaration.property?.startsWith('--charcoal') !== true
-        )
-          continue
-        cssVariables.set(declaration.property, declaration.value ?? '')
+          declaration.type === 'decl' &&
+          declaration.prop.startsWith('--charcoal')
+        ) {
+          cssVariables.add(declaration.prop)
+        }
       }
     }
 
     it.each(['default', 'compact', 'cozy'] as const)(
       'allows the %s text density to override token values on the same element',
       (density) => {
-        const selectors = (parse(css).stylesheet?.rules ?? []).flatMap(
-          (rule) => (rule.type === 'rule' ? (rule.selectors ?? []) : []),
-        )
+        const selectors = rules.flatMap((rule) => rule.selectors)
 
         expect(selectors).toContain(`:root.ch-token-v2.ch-text-dn-${density}`)
         expect(selectors).toContain(`:root .ch-token-v2.ch-text-dn-${density}`)
