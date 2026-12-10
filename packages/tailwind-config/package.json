@@ -25,7 +25,7 @@
   },
   "devDependencies": {
     "@types/react": "18",
-    "jsdom": "^24.1.0",
+    "jsdom": "^26.1.0",
     "postcss": "catalog:",
     "postcss-selector-parser": "catalog:",
     "react": "^18.3.1",
