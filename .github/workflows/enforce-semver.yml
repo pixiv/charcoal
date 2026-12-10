@@ -3,14 +3,27 @@ name: Check if SemVer label is set
 on:
   pull_request:
     # cf: https://github.com/yogevbd/enforce-label-action#enforce-pr-labels
-    types: [labeled, unlabeled, opened, edited, synchronize]
+    types: [labeled, unlabeled, opened, edited, synchronize, reopened]
 
 env:
   # see: https://github.com/pixiv/charcoal/issues/labels
   SEMVER_LABELS: '["major", "minor", "patch", "beta"]'
 
 jobs:
+  dependabot-labels:
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'pixiv/charcoal'
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    uses: ./.github/workflows/dependabot-helper.yml
+    with:
+      labels-only: true
+
   enforce-semver:
+    # Wait for label writes because GITHUB_TOKEN does not trigger another check.
+    needs: dependabot-labels
+    if: ${{ !cancelled() }}
     permissions:
       issues: read
     runs-on: ubuntu-26.04
