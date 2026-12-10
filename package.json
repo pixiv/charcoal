@@ -46,7 +46,7 @@
     "@octokit/rest": "^18.12.0",
     "@originjs/vite-plugin-commonjs": "^1.0.3",
     "@pixiv/eslint-config": "2.0.2",
-    "@playwright/test": "^1.65.0",
+    "@playwright/test": "1.65.2",
     "@prettier/plugin-xml": "3.4.2",
     "@rollup/plugin-babel": "7.1.0",
     "@storybook/addon-a11y": "10.6.2",

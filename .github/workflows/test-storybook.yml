@@ -49,22 +49,9 @@ jobs:
           path: |
             /home/runner/.cache/ms-playwright/
           key: ubuntu-26.04-playwright-${{ hashFiles('**/pnpm-lock.yaml') }}
-      - name: Install Storybook's Playwright browsers
+      - name: Install Playwright
         if: steps.cache-image-snapshots.outputs.cache-hit != 'true'
-        run: &install-storybook-browsers |
-          node --input-type=module <<'NODE'
-          import { execFileSync } from 'node:child_process'
-          import { createRequire } from 'node:module'
-          import { dirname, join } from 'node:path'
-
-          const require = createRequire(import.meta.url)
-          const requireFromRunner = createRequire(require.resolve('@storybook/test-runner'))
-          const manifestPath = requireFromRunner.resolve('playwright/package.json')
-          const { bin } = require(manifestPath)
-          const cliPath = join(dirname(manifestPath), bin.playwright)
-
-          execFileSync(process.execPath, [cliPath, 'install', '--with-deps'], { stdio: 'inherit' })
-          NODE
+        run: pnpm playwright install --with-deps
       - name: Build Storybook
         if: steps.cache-image-snapshots.outputs.cache-hit != 'true'
         run: |
@@ -108,8 +95,8 @@ jobs:
           path: |
             /home/runner/.cache/ms-playwright/
           key: ubuntu-26.04-playwright-${{ hashFiles('**/pnpm-lock.yaml') }}
-      - name: Install Storybook's Playwright browsers
-        run: *install-storybook-browsers
+      - name: Install Playwright
+        run: pnpm playwright install --with-deps
       - name: Build Storybook
         run: |
           pnpm build
