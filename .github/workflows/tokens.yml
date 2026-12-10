@@ -44,12 +44,6 @@ jobs:
           FIGMA_FILE_ID: ${{ secrets.FIGMA_NODE_ID_APPLIEDS }}
         run: pnpm --filter @charcoal-ui/token-cli cli:tokens fetch -o ./out/raw_applieds.json
 
-      - name: Fetch text density variables
-        env:
-          FIGMA_TOKEN: ${{ secrets.FIGMA_PAT_FOR_VARIABLES }}
-          FIGMA_FILE_ID: ${{ secrets.FIGMA_NODE_ID_TEXT_DENSITY }}
-        run: pnpm --filter @charcoal-ui/token-cli cli:tokens fetch -o ./out/raw_text_density.json
-
       - name: Transform primitive token
         run: pnpm --filter @charcoal-ui/token-cli cli:tokens transform --source ./out/raw_primitives.json --output ./tokens/base.json
 
@@ -62,7 +56,7 @@ jobs:
         run: |
           for mode in default compact cozy; do
             pnpm --filter @charcoal-ui/token-cli cli:tokens transform \
-              --source ./out/raw_text_density.json --output "./tokens/text-density/$mode.json" \
+              --source ./out/raw_applieds.json --output "./tokens/text-density/$mode.json" \
               --variable-collection-names text --mode-name "$mode" --strict
           done
 
