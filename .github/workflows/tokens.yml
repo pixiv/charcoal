@@ -56,6 +56,11 @@ jobs:
         run: |
           pnpm --filter @charcoal-ui/token-cli exec style-dictionary build -c pixiv-light.config.js
           pnpm --filter @charcoal-ui/token-cli exec style-dictionary build -c pixiv-dark.config.js
+          for theme in light dark; do
+            theme_css="packages/token-cli/build/css/v2/$theme.css"
+            test -s "$theme_css"
+            cat packages/token-cli/text-density.css >> "$theme_css"
+          done
 
       - name: Copy to theme package
         working-directory: packages/token-cli
