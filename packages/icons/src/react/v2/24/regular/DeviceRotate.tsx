@@ -6,11 +6,11 @@ const SvgDevicerotate = (
   ref: Ref<SVGSVGElement>,
 ) => (
   <svg
-    width={24}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
     height={24}
     viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+    width={24}
     ref={ref}
     {...props}
   >
@@ -19,10 +19,10 @@ const SvgDevicerotate = (
       fill="currentColor"
     />
     <path
-      fillRule="evenodd"
       clipRule="evenodd"
       d="M5.75 3A2.75 2.75 0 003 5.75v7.5A2.75 2.75 0 005.75 16h3.504a2.75 2.75 0 002.75-2.75v-7.5A2.75 2.75 0 009.255 3H5.75zM4.5 5.75c0-.69.56-1.25 1.25-1.25h3.504c.69 0 1.25.56 1.25 1.25v7.5c0 .69-.56 1.25-1.25 1.25H5.75c-.69 0-1.25-.56-1.25-1.25v-7.5z"
       fill="currentColor"
+      fillRule="evenodd"
     />
     <path
       d="M8 18.25v-.75h1.254c.083 0 .165-.002.246-.007v.757c0 .69.56 1.25 1.25 1.25h7.5c.69 0 1.25-.56 1.25-1.25v-3.5c0-.69-.56-1.25-1.25-1.25h-4.753c.005-.083.008-.166.008-.25V12h4.745A2.75 2.75 0 0121 14.75v3.5A2.75 2.75 0 0118.25 21h-7.5A2.75 2.75 0 018 18.25z"

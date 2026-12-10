@@ -5,7 +5,9 @@ on:
 
 jobs:
   token:
-    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
         with:

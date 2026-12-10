@@ -470,7 +470,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > AllControls 1`] = `
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -479,7 +479,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > AllControls 1`] = `
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -488,7 +488,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > AllControls 1`] = `
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -497,7 +497,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > AllControls 1`] = `
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -506,7 +506,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > AllControls 1`] = `
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -515,7 +515,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > AllControls 1`] = `
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -990,7 +990,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > DefaultScrollCenter
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -999,7 +999,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > DefaultScrollCenter
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -1008,7 +1008,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > DefaultScrollCenter
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -1017,7 +1017,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > DefaultScrollCenter
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -1026,7 +1026,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > DefaultScrollCenter
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -1035,7 +1035,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > DefaultScrollCenter
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -1510,7 +1510,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > FullWidth 1`] = `
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -1519,7 +1519,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > FullWidth 1`] = `
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -1528,7 +1528,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > FullWidth 1`] = `
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -1537,7 +1537,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > FullWidth 1`] = `
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -1546,7 +1546,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > FullWidth 1`] = `
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -1555,7 +1555,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > FullWidth 1`] = `
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -1890,7 +1890,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > IndicatorOnSizeM 1`
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -1899,7 +1899,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > IndicatorOnSizeM 1`
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -1908,7 +1908,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > IndicatorOnSizeM 1`
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -1917,7 +1917,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > IndicatorOnSizeM 1`
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -1926,7 +1926,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > IndicatorOnSizeM 1`
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -1935,7 +1935,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > IndicatorOnSizeM 1`
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -2052,7 +2052,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > LoopAutoplay 1`] = 
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 100%; height: 100%;"
             />
           </div>
@@ -2061,7 +2061,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > LoopAutoplay 1`] = 
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 100%; height: 100%;"
             />
           </div>
@@ -2070,7 +2070,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > LoopAutoplay 1`] = 
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 100%; height: 100%;"
             />
           </div>
@@ -2079,7 +2079,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > LoopAutoplay 1`] = 
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 100%; height: 100%;"
             />
           </div>
@@ -2088,7 +2088,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > LoopAutoplay 1`] = 
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 100%; height: 100%;"
             />
           </div>
@@ -2097,7 +2097,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > LoopAutoplay 1`] = 
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 100%; height: 100%;"
             />
           </div>
@@ -2882,7 +2882,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > LoopSizeS 1`] = `
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 100%; height: 100%;"
             />
           </div>
@@ -2891,7 +2891,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > LoopSizeS 1`] = `
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 100%; height: 100%;"
             />
           </div>
@@ -2900,7 +2900,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > LoopSizeS 1`] = `
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 100%; height: 100%;"
             />
           </div>
@@ -2909,7 +2909,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > LoopSizeS 1`] = `
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 100%; height: 100%;"
             />
           </div>
@@ -2918,7 +2918,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > LoopSizeS 1`] = `
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 100%; height: 100%;"
             />
           </div>
@@ -2927,7 +2927,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > LoopSizeS 1`] = `
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 100%; height: 100%;"
             />
           </div>
@@ -3402,7 +3402,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > NavigationButtonsOn
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 100%; height: 100%;"
             />
           </div>
@@ -3411,7 +3411,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > NavigationButtonsOn
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 100%; height: 100%;"
             />
           </div>
@@ -3420,7 +3420,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > NavigationButtonsOn
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 100%; height: 100%;"
             />
           </div>
@@ -3429,7 +3429,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > NavigationButtonsOn
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 100%; height: 100%;"
             />
           </div>
@@ -3438,7 +3438,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > NavigationButtonsOn
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 100%; height: 100%;"
             />
           </div>
@@ -3447,7 +3447,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > NavigationButtonsOn
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 100%; height: 100%;"
             />
           </div>
@@ -4280,7 +4280,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > SizeM 1`] = `
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -4289,7 +4289,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > SizeM 1`] = `
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -4298,7 +4298,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > SizeM 1`] = `
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -4307,7 +4307,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > SizeM 1`] = `
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -4316,7 +4316,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > SizeM 1`] = `
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -4325,7 +4325,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > SizeM 1`] = `
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -4442,7 +4442,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > SizeS 1`] = `
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 100%; height: 100%;"
             />
           </div>
@@ -4451,7 +4451,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > SizeS 1`] = `
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 100%; height: 100%;"
             />
           </div>
@@ -4460,7 +4460,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > SizeS 1`] = `
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 100%; height: 100%;"
             />
           </div>
@@ -4469,7 +4469,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > SizeS 1`] = `
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 100%; height: 100%;"
             />
           </div>
@@ -4478,7 +4478,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > SizeS 1`] = `
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 100%; height: 100%;"
             />
           </div>
@@ -4487,7 +4487,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > SizeS 1`] = `
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 100%; height: 100%;"
             />
           </div>
@@ -4604,7 +4604,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > WithGradient 1`] = 
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -4613,7 +4613,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > WithGradient 1`] = 
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -4622,7 +4622,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > WithGradient 1`] = 
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -4631,7 +4631,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > WithGradient 1`] = 
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -4640,7 +4640,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > WithGradient 1`] = 
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -4649,7 +4649,7 @@ exports[`Storybook Tests > react/Carousel > react/Carousel > WithGradient 1`] = 
           >
             <img
               alt="サンプル画像"
-              src="/carousel-sample.png"
+              src="./carousel-sample.png"
               style="object-fit: cover; display: block; width: 280px; height: 210px;"
             />
           </div>
@@ -6911,8 +6911,10 @@ exports[`Storybook Tests > react/Modal > react/Modal > BackgroundScroll 1`] = `
         style="z-index: 10;"
       >
         <div
+          aria-labelledby="test-id"
           class="charcoal-modal-dialog"
           data-bottom-sheet="false"
+          data-scroll="outside"
           data-size="M"
           role="dialog"
           tabindex="-1"
@@ -6923,6 +6925,7 @@ exports[`Storybook Tests > react/Modal > react/Modal > BackgroundScroll 1`] = `
           >
             <div
               class="charcoal-modal-header-title"
+              id="test-id"
             >
               react/Title
             </div>
@@ -7148,8 +7151,10 @@ exports[`Storybook Tests > react/Modal > react/Modal > BottomSheet 1`] = `
         style="z-index: 10;"
       >
         <div
+          aria-labelledby="test-id"
           class="charcoal-modal-dialog"
           data-bottom-sheet="true"
+          data-scroll="outside"
           data-size="M"
           role="dialog"
           tabindex="-1"
@@ -7160,6 +7165,7 @@ exports[`Storybook Tests > react/Modal > react/Modal > BottomSheet 1`] = `
           >
             <div
               class="charcoal-modal-header-title"
+              id="test-id"
             >
               react/Title
             </div>
@@ -7250,8 +7256,10 @@ exports[`Storybook Tests > react/Modal > react/Modal > Default 1`] = `
         style="z-index: 10;"
       >
         <div
+          aria-labelledby="test-id"
           class="charcoal-modal-dialog"
           data-bottom-sheet="false"
+          data-scroll="outside"
           data-size="M"
           role="dialog"
           tabindex="-1"
@@ -7262,6 +7270,7 @@ exports[`Storybook Tests > react/Modal > react/Modal > Default 1`] = `
           >
             <div
               class="charcoal-modal-header-title"
+              id="test-id"
             >
               react/Title
             </div>
@@ -7487,8 +7496,10 @@ exports[`Storybook Tests > react/Modal > react/Modal > FullBottomSheet 1`] = `
         style="z-index: 10;"
       >
         <div
+          aria-labelledby="test-id"
           class="charcoal-modal-dialog"
           data-bottom-sheet="full"
+          data-scroll="outside"
           data-size="M"
           role="dialog"
           tabindex="-1"
@@ -7499,6 +7510,7 @@ exports[`Storybook Tests > react/Modal > react/Modal > FullBottomSheet 1`] = `
           >
             <div
               class="charcoal-modal-header-title"
+              id="test-id"
             >
               react/Title
             </div>
@@ -7659,8 +7671,10 @@ exports[`Storybook Tests > react/Modal > react/Modal > NotDismmissableStory 1`] 
         style="z-index: 10;"
       >
         <div
+          aria-labelledby="test-id"
           class="charcoal-modal-dialog"
           data-bottom-sheet="false"
+          data-scroll="outside"
           data-size="M"
           role="dialog"
           tabindex="-1"
@@ -7671,6 +7685,7 @@ exports[`Storybook Tests > react/Modal > react/Modal > NotDismmissableStory 1`] 
           >
             <div
               class="charcoal-modal-header-title"
+              id="test-id"
             >
               react/Title
             </div>
@@ -7706,6 +7721,162 @@ exports[`Storybook Tests > react/Modal > react/Modal > NotDismmissableStory 1`] 
 </div>
 `;
 
+exports[`Storybook Tests > react/Modal > react/Modal > ScrollInside 1`] = `
+<div>
+  <div
+    data-dark="false"
+  >
+    <div
+      data-overlay-container="true"
+    >
+      <button
+        aria-hidden="true"
+        class="charcoal-button"
+      >
+        Open Modal
+      </button>
+      <div
+        class="charcoal-modal-background"
+        data-bottom-sheet="false"
+        style="z-index: 10;"
+      >
+        <div
+          aria-labelledby="test-id"
+          class="charcoal-modal-dialog"
+          data-bottom-sheet="false"
+          data-scroll="inside"
+          data-size="M"
+          role="dialog"
+          tabindex="-1"
+        >
+          <div
+            class="charcoal-modal-header-root"
+            data-bottom-sheet="false"
+          >
+            <div
+              class="charcoal-modal-header-title"
+              id="test-id"
+            >
+              react/Title
+            </div>
+          </div>
+          <div
+            class="charcoal-modal-body"
+          >
+            <div
+              style="display: grid; gap: 24px;"
+            >
+              <div
+                style="font-size: 14px; line-height: 22px; padding: 0px 16px; color: var(--charcoal-text2);"
+              >
+                1
+                . Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod placeat tenetur, necessitatibus laudantium cumque exercitationem provident. Quaerat iure enim, eveniet dolores earum odio quo possimus fugiat aspernatur, numquam, commodi repellat.
+              </div>
+              <div
+                style="font-size: 14px; line-height: 22px; padding: 0px 16px; color: var(--charcoal-text2);"
+              >
+                2
+                . Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod placeat tenetur, necessitatibus laudantium cumque exercitationem provident. Quaerat iure enim, eveniet dolores earum odio quo possimus fugiat aspernatur, numquam, commodi repellat.
+              </div>
+              <div
+                style="font-size: 14px; line-height: 22px; padding: 0px 16px; color: var(--charcoal-text2);"
+              >
+                3
+                . Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod placeat tenetur, necessitatibus laudantium cumque exercitationem provident. Quaerat iure enim, eveniet dolores earum odio quo possimus fugiat aspernatur, numquam, commodi repellat.
+              </div>
+              <div
+                style="font-size: 14px; line-height: 22px; padding: 0px 16px; color: var(--charcoal-text2);"
+              >
+                4
+                . Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod placeat tenetur, necessitatibus laudantium cumque exercitationem provident. Quaerat iure enim, eveniet dolores earum odio quo possimus fugiat aspernatur, numquam, commodi repellat.
+              </div>
+              <div
+                style="font-size: 14px; line-height: 22px; padding: 0px 16px; color: var(--charcoal-text2);"
+              >
+                5
+                . Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod placeat tenetur, necessitatibus laudantium cumque exercitationem provident. Quaerat iure enim, eveniet dolores earum odio quo possimus fugiat aspernatur, numquam, commodi repellat.
+              </div>
+              <div
+                style="font-size: 14px; line-height: 22px; padding: 0px 16px; color: var(--charcoal-text2);"
+              >
+                6
+                . Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod placeat tenetur, necessitatibus laudantium cumque exercitationem provident. Quaerat iure enim, eveniet dolores earum odio quo possimus fugiat aspernatur, numquam, commodi repellat.
+              </div>
+              <div
+                style="font-size: 14px; line-height: 22px; padding: 0px 16px; color: var(--charcoal-text2);"
+              >
+                7
+                . Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod placeat tenetur, necessitatibus laudantium cumque exercitationem provident. Quaerat iure enim, eveniet dolores earum odio quo possimus fugiat aspernatur, numquam, commodi repellat.
+              </div>
+              <div
+                style="font-size: 14px; line-height: 22px; padding: 0px 16px; color: var(--charcoal-text2);"
+              >
+                8
+                . Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod placeat tenetur, necessitatibus laudantium cumque exercitationem provident. Quaerat iure enim, eveniet dolores earum odio quo possimus fugiat aspernatur, numquam, commodi repellat.
+              </div>
+              <div
+                style="font-size: 14px; line-height: 22px; padding: 0px 16px; color: var(--charcoal-text2);"
+              >
+                9
+                . Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod placeat tenetur, necessitatibus laudantium cumque exercitationem provident. Quaerat iure enim, eveniet dolores earum odio quo possimus fugiat aspernatur, numquam, commodi repellat.
+              </div>
+              <div
+                style="font-size: 14px; line-height: 22px; padding: 0px 16px; color: var(--charcoal-text2);"
+              >
+                10
+                . Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod placeat tenetur, necessitatibus laudantium cumque exercitationem provident. Quaerat iure enim, eveniet dolores earum odio quo possimus fugiat aspernatur, numquam, commodi repellat.
+              </div>
+              <div
+                style="font-size: 14px; line-height: 22px; padding: 0px 16px; color: var(--charcoal-text2);"
+              >
+                11
+                . Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod placeat tenetur, necessitatibus laudantium cumque exercitationem provident. Quaerat iure enim, eveniet dolores earum odio quo possimus fugiat aspernatur, numquam, commodi repellat.
+              </div>
+              <div
+                style="font-size: 14px; line-height: 22px; padding: 0px 16px; color: var(--charcoal-text2);"
+              >
+                12
+                . Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod placeat tenetur, necessitatibus laudantium cumque exercitationem provident. Quaerat iure enim, eveniet dolores earum odio quo possimus fugiat aspernatur, numquam, commodi repellat.
+              </div>
+            </div>
+          </div>
+          <div
+            class="charcoal-modal-buttons"
+          >
+            <button
+              class="charcoal-button"
+              data-full-width="true"
+              data-variant="Primary"
+            >
+              Apply
+            </button>
+            <button
+              class="charcoal-button"
+              data-full-width="true"
+            >
+              Cancel
+            </button>
+          </div>
+          <button
+            aria-label="Close"
+            class="charcoal-icon-button charcoal-modal-close-button"
+            data-active="false"
+            data-size="S"
+            data-variant="Default"
+            type="button"
+          >
+            <pixiv-icon
+              name="24/Close"
+              style="--charcoal-icon-size: 24px;"
+            />
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
 exports[`Storybook Tests > react/Modal > react/Modal > TokenV2 1`] = `
 <div>
   <div
@@ -7726,8 +7897,10 @@ exports[`Storybook Tests > react/Modal > react/Modal > TokenV2 1`] = `
         style="z-index: 10;"
       >
         <div
+          aria-labelledby="test-id"
           class="charcoal-modal-dialog"
           data-bottom-sheet="false"
+          data-scroll="outside"
           data-size="M"
           role="dialog"
           tabindex="-1"
@@ -7738,6 +7911,7 @@ exports[`Storybook Tests > react/Modal > react/Modal > TokenV2 1`] = `
           >
             <div
               class="charcoal-modal-header-title"
+              id="test-id"
             >
               react/Title
             </div>
@@ -13244,6 +13418,234 @@ exports[`Storybook Tests > react/TextField > react/TextField > AssistiveText 1`]
 </div>
 `;
 
+exports[`Storybook Tests > react/TextField > react/TextField > AssistiveTextWithLink 1`] = `
+<div>
+  <div
+    data-dark="false"
+  >
+    <div
+      style="display: grid; gap: 24px; width: 320px;"
+    >
+      <div
+        aria-disabled="false"
+        class="charcoal-text-field-root"
+      >
+        <div
+          class="charcoal-field-label-root"
+          style="border: 0px; clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+        >
+          <label
+            class="charcoal-field-label"
+            for="test-id"
+            id="test-id"
+          >
+            通常
+          </label>
+          <div
+            class="charcoal-field-label-sub-label"
+          >
+            <span />
+          </div>
+        </div>
+        <div
+          class="charcoal-text-field-container"
+          data-invalid="false"
+        >
+          <div
+            class="charcoal-text-field-input-root"
+          >
+            <input
+              aria-describedby="test-id"
+              aria-labelledby="test-id"
+              class="charcoal-text-field-input"
+              data-invalid="false"
+              id="test-id"
+              type="text"
+              value=""
+            />
+          </div>
+        </div>
+        <div
+          class="charcoal-text-field-assistive-text"
+          data-invalid="false"
+          id="test-id"
+        >
+          パスワードは8文字以上で入力してください。
+          <a
+            class="charcoal-clickable"
+            href="https://www.pixiv.net/"
+          >
+            パスワードの要件を確認する
+          </a>
+        </div>
+      </div>
+      <div
+        aria-disabled="false"
+        class="charcoal-text-field-root"
+      >
+        <div
+          class="charcoal-field-label-root"
+          style="border: 0px; clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+        >
+          <label
+            class="charcoal-field-label"
+            for="test-id"
+            id="test-id"
+          >
+            Invalid
+          </label>
+          <div
+            class="charcoal-field-label-sub-label"
+          >
+            <span />
+          </div>
+        </div>
+        <div
+          class="charcoal-text-field-container"
+          data-invalid="true"
+        >
+          <div
+            class="charcoal-text-field-input-root"
+          >
+            <input
+              aria-describedby="test-id"
+              aria-invalid="true"
+              aria-labelledby="test-id"
+              class="charcoal-text-field-input"
+              data-invalid="true"
+              id="test-id"
+              type="text"
+              value=""
+            />
+          </div>
+        </div>
+        <div
+          class="charcoal-text-field-assistive-text"
+          data-invalid="true"
+          id="test-id"
+        >
+          メールアドレスの形式が正しくありません。
+          <a
+            class="charcoal-clickable"
+            href="https://www.pixiv.net/"
+          >
+            メールアドレスの入力規則を確認する
+          </a>
+        </div>
+      </div>
+      <div
+        aria-disabled="true"
+        class="charcoal-text-field-root"
+      >
+        <div
+          class="charcoal-field-label-root"
+          style="border: 0px; clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+        >
+          <label
+            class="charcoal-field-label"
+            for="test-id"
+            id="test-id"
+          >
+            Disabled
+          </label>
+          <div
+            class="charcoal-field-label-sub-label"
+          >
+            <span />
+          </div>
+        </div>
+        <div
+          aria-disabled="true"
+          class="charcoal-text-field-container"
+          data-invalid="false"
+        >
+          <div
+            class="charcoal-text-field-input-root"
+          >
+            <input
+              aria-describedby="test-id"
+              aria-labelledby="test-id"
+              class="charcoal-text-field-input"
+              data-invalid="false"
+              disabled=""
+              id="test-id"
+              type="text"
+              value=""
+            />
+          </div>
+        </div>
+        <div
+          class="charcoal-text-field-assistive-text"
+          data-invalid="false"
+          id="test-id"
+        >
+          この項目は現在変更できません。
+          <a
+            class="charcoal-clickable"
+            href="https://www.pixiv.net/"
+          >
+            アカウント設定の変更方法を確認する
+          </a>
+        </div>
+      </div>
+      <div
+        aria-disabled="false"
+        class="charcoal-text-field-root"
+      >
+        <div
+          class="charcoal-field-label-root"
+          style="border: 0px; clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+        >
+          <label
+            class="charcoal-field-label"
+            for="test-id"
+            id="test-id"
+          >
+            長文と横overflow
+          </label>
+          <div
+            class="charcoal-field-label-sub-label"
+          >
+            <span />
+          </div>
+        </div>
+        <div
+          class="charcoal-text-field-container"
+          data-invalid="false"
+        >
+          <div
+            class="charcoal-text-field-input-root"
+          >
+            <input
+              aria-describedby="test-id"
+              aria-labelledby="test-id"
+              class="charcoal-text-field-input"
+              data-invalid="false"
+              id="test-id"
+              type="text"
+              value=""
+            />
+          </div>
+        </div>
+        <div
+          class="charcoal-text-field-assistive-text"
+          data-invalid="false"
+          id="test-id"
+        >
+          長文の折り返しと横方向のoverflowを確認できます。 長文の折り返しと横方向のoverflowを確認できます。 長文の折り返しと横方向のoverflowを確認できます。
+          <a
+            class="charcoal-clickable"
+            href="https://pixiv.net"
+          >
+            パスワード再設定の詳細ガイドを確認する
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
 exports[`Storybook Tests > react/TextField > react/TextField > Default 1`] = `
 <div>
   <div
@@ -13492,6 +13894,58 @@ exports[`Storybook Tests > react/TextField > react/TextField > Number 1`] = `
             id="test-id"
             type="number"
             value="0"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Storybook Tests > react/TextField > react/TextField > OptionalText 1`] = `
+<div>
+  <div
+    data-dark="false"
+  >
+    <div
+      aria-disabled="false"
+      class="charcoal-text-field-root"
+    >
+      <div
+        class="charcoal-field-label-root"
+      >
+        <label
+          class="charcoal-field-label"
+          for="test-id"
+          id="test-id"
+        >
+          Label
+        </label>
+        <div
+          class="charcoal-field-label-required-text"
+        >
+          任意
+        </div>
+        <div
+          class="charcoal-field-label-sub-label"
+        >
+          <span />
+        </div>
+      </div>
+      <div
+        class="charcoal-text-field-container"
+        data-invalid="false"
+      >
+        <div
+          class="charcoal-text-field-input-root"
+        >
+          <input
+            aria-labelledby="test-id"
+            class="charcoal-text-field-input"
+            data-invalid="false"
+            id="test-id"
+            type="text"
+            value=""
           />
         </div>
       </div>

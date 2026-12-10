@@ -3,11 +3,11 @@ import type { SVGProps } from 'react'
 import { Ref, forwardRef } from 'react'
 const SvgDevice = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
   <svg
-    width={24}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
     height={24}
     viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
+    width={24}
     ref={ref}
     {...props}
   >
@@ -16,10 +16,10 @@ const SvgDevice = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
       fill="currentColor"
     />
     <path
-      fillRule="evenodd"
       clipRule="evenodd"
       d="M8 2.002a2.75 2.75 0 00-2.75 2.75V19.25A2.75 2.75 0 008 21.998h8a2.75 2.75 0 002.75-2.75V4.752A2.75 2.75 0 0016 2.002H8zm-1.25 2.75c0-.69.56-1.25 1.25-1.25h8c.69 0 1.25.56 1.25 1.25V19.25c0 .69-.56 1.25-1.25 1.25H8c-.69 0-1.25-.56-1.25-1.25V4.752z"
       fill="currentColor"
+      fillRule="evenodd"
     />
   </svg>
 )
