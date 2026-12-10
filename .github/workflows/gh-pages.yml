@@ -9,6 +9,8 @@ on:
 
 jobs:
   storybook:
+    permissions:
+      contents: write
     runs-on: ubuntu-26.04
 
     steps:

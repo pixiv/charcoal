@@ -6,6 +6,15 @@ const workspace = JSON.parse(
   }),
 )
 const publishable = workspace.filter((project) => !project.private)
+const expectedVersion = process.argv[2]
+
+for (const { name, version } of publishable) {
+  if (version !== expectedVersion) {
+    throw new Error(
+      `${name}@${version} does not match the release version ${expectedVersion}.`,
+    )
+  }
+}
 
 await Promise.all(
   publishable.map(async ({ name, version }) => {

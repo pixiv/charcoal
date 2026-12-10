@@ -147,15 +147,20 @@ jobs:
           VERSION_ARG: ${{ needs.validate-inputs.outputs.version_arg }}
           PREID: ${{ needs.validate-inputs.outputs.preid }}
         run: |
-          options=(--no-push --force-publish --yes)
+          options=(--recursive --filter '@charcoal-ui/*')
           if [[ -n "$PREID" ]]; then
             options+=(--preid "$PREID")
           fi
 
-          pnpm lerna version "$VERSION_ARG" "${options[@]}"
-          release_tag="$(git describe --exact-match --tags HEAD)"
+          pnpm version "${options[@]}" -- "$VERSION_ARG"
+          pnpm install --lockfile-only --ignore-scripts --no-frozen-lockfile
+          version="$(node -p 'require("./packages/foundation/package.json").version')"
+          release_tag="v$version"
+          git add -- 'packages/*/package.json' pnpm-lock.yaml
+          git commit -m 'chore: publish [skip ci]'
+          git tag -a "$release_tag" -m "$release_tag"
           printf 'tag_ref=refs/tags/%s\n' "$release_tag" >> "$GITHUB_OUTPUT"
-          echo "Release version: $(node -p "require('./lerna.json').version")"
+          echo "Release version: $version"
 
       - name: Build & Publish to npmjs
         shell: bash
@@ -174,7 +179,7 @@ jobs:
             exit 1
           fi
 
-          node misc/check-npm-release.mjs
+          node misc/check-npm-release.mjs "${RELEASE_TAG_REF#refs/tags/v}"
           pnpm release --tag "$RELEASE_TAG"
         env:
           RELEASE_TAG: ${{ inputs.release_tag }}
