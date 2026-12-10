@@ -9,10 +9,7 @@ on:
         type: boolean
         default: false
 
-permissions:
-  contents: read
-  issues: write
-  pull-requests: write
+permissions: {}
 
 jobs:
   label:
@@ -46,6 +43,9 @@ jobs:
             }
 
   metadata:
+    permissions:
+      contents: read
+      pull-requests: read
     if: |
       !inputs.labels-only &&
       github.event.pull_request.user.login == 'dependabot[bot]' &&
@@ -64,17 +64,24 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
   comment:
+    permissions:
+      issues: write
     needs: metadata
     runs-on: ubuntu-26.04
     steps:
       - name: Post release notes comment
         uses: actions/github-script@v9
+        env:
+          DEPENDENCY_NAMES: ${{ needs.metadata.outputs.dependency-names }}
+          UPDATE_TYPE: ${{ needs.metadata.outputs.update-type }}
+          DEPENDENCY_TYPE: ${{ needs.metadata.outputs.dependency-type }}
+          PACKAGE_ECOSYSTEM: ${{ needs.metadata.outputs.package-ecosystem }}
         with:
           script: |
-            const depNames = '${{ needs.metadata.outputs.dependency-names }}';
-            const updateType = '${{ needs.metadata.outputs.update-type }}';
-            const depType = '${{ needs.metadata.outputs.dependency-type }}';
-            const ecosystem = '${{ needs.metadata.outputs.package-ecosystem }}';
+            const depNames = process.env.DEPENDENCY_NAMES;
+            const updateType = process.env.UPDATE_TYPE;
+            const depType = process.env.DEPENDENCY_TYPE;
+            const ecosystem = process.env.PACKAGE_ECOSYSTEM;
 
             const deps = depNames.split(', ');
             const npmLinks = deps
@@ -100,6 +107,8 @@ jobs:
             });
 
   auto-approve:
+    permissions:
+      pull-requests: write
     needs: metadata
     if: |
       needs.metadata.outputs.dependency-type == 'direct:development' &&

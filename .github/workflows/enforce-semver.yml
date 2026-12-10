@@ -9,6 +9,9 @@ env:
   # see: https://github.com/pixiv/charcoal/issues/labels
   SEMVER_LABELS: '["major", "minor", "patch", "beta"]'
 
+permissions:
+  pull-requests: read
+
 jobs:
   dependabot-labels:
     if: github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'pixiv/charcoal'
@@ -33,8 +36,8 @@ jobs:
           script: |
             const { issue, repo } = context
 
-            const { data: pull } = await github.rest.issues.get({
-              issue_number: issue.number,
+            const { data: pull } = await github.rest.pulls.get({
+              pull_number: issue.number,
               owner: repo.owner,
               repo: repo.repo,
             })
