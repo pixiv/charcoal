@@ -41,3 +41,18 @@ describe('normalizePathData', () => {
     expect(output).toContain('<path d="M12 5h2v2h-2z"></path>')
   })
 })
+
+describe('optimizeSvg', () => {
+  it('inlines stylesheet selectors while keeping the generated viewBox', async () => {
+    const styledSvg =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24">' +
+      '<style>.primary{fill:red}</style>' +
+      '<path class="primary" d="M2 2h6v6H2z"/><path d="M12 12h6v6h-6z"/></svg>'
+
+    const output = await optimizeSvg(styledSvg, { convertedColor })
+
+    expect(output).toContain('viewBox="0 0 24 24"')
+    expect(output).toContain('fill="red"')
+    expect(output).not.toContain('<style')
+  })
+})
