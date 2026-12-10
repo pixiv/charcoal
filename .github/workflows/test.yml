@@ -120,6 +120,6 @@ jobs:
           pnpm build
           pnpm storybook:build --quiet
 
-      - name: a11y test by Run TestRunner
+      - name: Run Storybook accessibility tests
         run: |
           pnpm test:a11y

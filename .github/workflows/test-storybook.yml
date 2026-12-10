@@ -62,7 +62,7 @@ jobs:
 
       - name: Serve Storybook and run tests
         if: steps.cache-image-snapshots.outputs.cache-hit != 'true'
-        run: pnpm test:image-snapshot --updateSnapshot
+        run: pnpm test:image-snapshot -u
 
       - name: Upload base branch snapshots
         uses: actions/upload-artifact@v7
@@ -141,7 +141,7 @@ jobs:
         run: pnpm test:image-snapshot
       - name: Serve Storybook and take new image snapshots
         if: steps.label-checking.outputs.result == 'true'
-        run: pnpm test:image-snapshot --updateSnapshot
+        run: pnpm test:image-snapshot -u
       - name: Archive image snapshot diffs
         uses: actions/upload-artifact@v7
         if: failure() && steps.label-checking.outputs.result != 'true'
