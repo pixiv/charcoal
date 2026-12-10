@@ -31,8 +31,8 @@ jobs:
           RELEASE_VERSION: ${{ inputs.version }}
           RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
-          if [[ "$GITHUB_REF" != refs/heads/main && ! "$GITHUB_REF" =~ ^refs/heads/release/[^/]+$ ]]; then
-            echo "::error::Select main or a release/* branch."
+          if [[ "$GITHUB_REF_TYPE" != branch ]]; then
+            echo "::error::Select a branch to publish from."
             exit 1
           fi
 
