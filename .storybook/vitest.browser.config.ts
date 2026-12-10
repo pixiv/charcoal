@@ -32,6 +32,10 @@ export default defineConfig({
       api,
       headless: true,
       provider: playwright(),
+      commands: {
+        resizeStorybookViewport: ({ page }, width: number, height: number) =>
+          page.setViewportSize({ width, height }),
+      },
       instances: [{ browser: 'chromium' }],
       viewport: { width: 1280, height: 720 },
       expect: {

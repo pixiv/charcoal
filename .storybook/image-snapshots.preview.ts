@@ -1,9 +1,17 @@
 import type { Preview } from '@storybook/react-vite'
 import { expect } from 'vitest'
-import { page } from 'vitest/browser'
+import { commands, page } from 'vitest/browser'
+
+declare module 'vitest/browser' {
+  interface BrowserCommands {
+    resizeStorybookViewport(width: number, height: number): Promise<void>
+  }
+}
 
 export const beforeEach: Preview['beforeEach'] = async ({ parameters }) => {
   const viewport = parameters.vrt?.viewport ?? { width: 1280, height: 720 }
+  // Keep the runner from scaling a large story frame to fit a smaller browser window.
+  await commands.resizeStorybookViewport(viewport.width, viewport.height)
   await page.viewport(viewport.width, viewport.height)
 }
 
