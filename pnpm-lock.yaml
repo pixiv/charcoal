@@ -39,9 +39,6 @@ catalogs:
 
 overrides:
   playwright: 1.65.2
-  '@bundled-es-modules/glob@13.0.6>glob': ^13.0.7
-  url@0.11.4>qs: ^6.17.1
-  minimatch@10.2.5>brace-expansion: ^5.0.12
 
 importers:
 
