@@ -8,16 +8,18 @@
   border-radius: 24px;
 }
 
-.charcoal-modal-dialog[data-size='S'] {
-  width: 336px;
-}
+@media (min-width: 744px) {
+  .charcoal-modal-dialog[data-size='S'] {
+    width: 336px;
+  }
 
-.charcoal-modal-dialog[data-size='M'] {
-  width: 440px;
-}
+  .charcoal-modal-dialog[data-size='M'] {
+    width: 440px;
+  }
 
-.charcoal-modal-dialog[data-size='L'] {
-  width: 648px;
+  .charcoal-modal-dialog[data-size='L'] {
+    width: 648px;
+  }
 }
 
 @media (max-width: 743px) {
@@ -41,4 +43,18 @@
 
 .charcoal-modal-dialog:focus {
   outline: none;
+}
+
+/* 子は縮ませず、ModalBody だけが縮んでスクロールする（子の並び順に依存しない）。
+   ModalHeader は height 指定なので、flex-shrink: 0 がないと中身の高さまで潰れる */
+.charcoal-modal-dialog[data-scroll='inside'] {
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+  padding-bottom: 40px;
+  box-sizing: border-box;
+}
+
+.charcoal-modal-dialog[data-scroll='inside'] > * {
+  flex-shrink: 0;
 }

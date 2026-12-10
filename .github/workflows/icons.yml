@@ -2,7 +2,7 @@ name: icons
 
 on:
   schedule:
-    - cron: '0 1 * * 1'
+    - cron: '0 2 * * 1'
 
   workflow_dispatch:
 
@@ -11,17 +11,19 @@ env:
 
 jobs:
   icons:
-    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    runs-on: ubuntu-26.04
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ env.TARGET_BRANCH }}
       - uses: pnpm/action-setup@v6
         with:
           version: '11.1.3'
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version-file: '.node-version'
           cache: pnpm
@@ -43,7 +45,12 @@ jobs:
       - name: Optimize icons 1.0
         env:
           OUTPUT_ROOT_DIR: ../icon-files/
-        run: pnpm --filter @charcoal-ui/icons-cli cli:icons svg:optimize --ignoreFile ../../misc/icons-cli-denylist
+        run: >-
+          pnpm --filter @charcoal-ui/icons-cli cli:icons svg:optimize
+          --ignoreFile ../../misc/icons-cli-denylist --normalizePathData
+
+      - name: Format icon 1.0 SVGs
+        run: pnpm fmt:icons-svg 'packages/icon-files/svg/**/*.svg'
 
       - name: Generate icon 1.0 files
         env:
@@ -69,7 +76,12 @@ jobs:
       - name: Optimize icons 2.0
         env:
           OUTPUT_ROOT_DIR: ../icon-files/v2
-        run: pnpm --filter @charcoal-ui/icons-cli cli:icons svg:optimize --ignoreFile ../../misc/icons-cli-denylist --color "#1F1F1F"
+        run: >-
+          pnpm --filter @charcoal-ui/icons-cli cli:icons svg:optimize
+          --ignoreFile ../../misc/icons-cli-denylist --color "#1F1F1F" --normalizePathData
+
+      - name: Format icon 2.0 SVGs
+        run: pnpm fmt:icons-svg 'packages/icon-files/v2/svg/**/*.svg'
 
       - name: Generate icon 2.0 files
         env:
