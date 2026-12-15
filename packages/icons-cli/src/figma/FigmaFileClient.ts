@@ -173,19 +173,26 @@ export class FigmaFileClient {
   private async loadImageUrls() {
     console.log('Getting export urls')
 
-    const url = new URL(
-      `https://api.figma.com/v1/images/${encodeURIComponent(this.fileId)}`,
-    )
-    url.search = new URLSearchParams({
-      format: this.exportFormat,
-      ids: Object.keys(this.components).join(','),
-      scale: '1',
-      ...(this.exportFormat === 'pdf' ? { use_absolute_bounds: 'true' } : {}),
-    }).toString()
-    const { images } = await this.request<GetImagesResponse>(url)
+    const ids = Object.keys(this.components)
+    // Keep the encoded ids query short enough to avoid HTTP 414.
+    const batchSize = 200
 
-    for (const component of Object.values(this.components)) {
-      component.image = images[component.id] ?? undefined
+    for (let offset = 0; offset < ids.length; offset += batchSize) {
+      const batch = ids.slice(offset, offset + batchSize)
+      const url = new URL(
+        `https://api.figma.com/v1/images/${encodeURIComponent(this.fileId)}`,
+      )
+      url.search = new URLSearchParams({
+        format: this.exportFormat,
+        ids: batch.join(','),
+        scale: '1',
+        ...(this.exportFormat === 'pdf' ? { use_absolute_bounds: 'true' } : {}),
+      }).toString()
+      const { images } = await this.request<GetImagesResponse>(url)
+
+      for (const id of batch) {
+        this.components[id].image = images[id] ?? undefined
+      }
     }
   }
 
