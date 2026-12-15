@@ -19,7 +19,6 @@ exports[`changeCaseKeys snapshot test: dark theme > camelcaseKeys snapshot test 
     },
     "border": {
       "default": "rgba(255, 255, 255, 0.36)",
-      "defaultText3": "rgba(255, 255, 255, 0.36)",
       "disable": "rgba(255, 255, 255, 0.045)",
       "focus": {
         "1": "rgba(114, 181, 245, 1)",
@@ -27,11 +26,9 @@ exports[`changeCaseKeys snapshot test: dark theme > camelcaseKeys snapshot test 
         "legacy": "rgba(0, 150, 250, 0.32)",
       },
       "hover": "rgba(255, 255, 255, 0.44)",
-      "hoverText3": "rgba(255, 255, 255, 0.44)",
       "hud": "rgba(31, 31, 31, 1)",
       "negative": "rgba(136, 54, 46, 1)",
       "press": "rgba(255, 255, 255, 0.535)",
-      "pressText3": "rgba(255, 255, 255, 0.535)",
       "secondary": "rgba(255, 255, 255, 0.09)",
       "selected": "rgba(8, 114, 190, 1)",
     },
@@ -48,8 +45,11 @@ exports[`changeCaseKeys snapshot test: dark theme > camelcaseKeys snapshot test 
       "hoverA": "rgba(255, 255, 255, 0.045)",
       "hud": {
         "default": "rgba(228, 228, 228, 1)",
+        "defaultSurface8": "rgba(228, 228, 228, 1)",
         "hover": "rgba(202, 202, 202, 1)",
+        "hoverSurface8": "rgba(202, 202, 202, 1)",
         "press": "rgba(188, 188, 188, 1)",
+        "pressSurface8": "rgba(188, 188, 188, 1)",
       },
       "negative": {
         "default": "rgba(197, 60, 51, 1)",
@@ -309,6 +309,7 @@ exports[`changeCaseKeys snapshot test: dark theme > camelcaseKeys snapshot test 
       "caption": {
         "m": "14px",
         "s": "12px",
+        "s_10": "12px",
       },
       "heading": {
         "l": "28px",
@@ -332,6 +333,7 @@ exports[`changeCaseKeys snapshot test: dark theme > camelcaseKeys snapshot test 
       "caption": {
         "m": "20px",
         "s": "18px",
+        "s_10": "18px",
       },
       "heading": {
         "l": "36px",
@@ -369,7 +371,6 @@ exports[`changeCaseKeys snapshot test: light theme > camelcaseKeys snapshot test
     },
     "border": {
       "default": "rgba(0, 0, 0, 0.42)",
-      "defaultText3": "rgba(0, 0, 0, 0.42)",
       "disable": "rgba(0, 0, 0, 0.09)",
       "focus": {
         "1": "rgba(31, 117, 188, 1)",
@@ -377,11 +378,9 @@ exports[`changeCaseKeys snapshot test: light theme > camelcaseKeys snapshot test
         "legacy": "rgba(0, 150, 250, 0.32)",
       },
       "hover": "rgba(0, 0, 0, 0.555)",
-      "hoverText3": "rgba(0, 0, 0, 0.555)",
       "hud": "rgba(255, 255, 255, 1)",
       "negative": "rgba(253, 206, 199, 1)",
       "press": "rgba(0, 0, 0, 0.683)",
-      "pressText3": "rgba(0, 0, 0, 0.683)",
       "secondary": "rgba(0, 0, 0, 0.09)",
       "selected": "rgba(0, 150, 250, 1)",
     },
@@ -398,8 +397,11 @@ exports[`changeCaseKeys snapshot test: light theme > camelcaseKeys snapshot test
       "hoverA": "rgba(0, 0, 0, 0.047)",
       "hud": {
         "default": "rgba(56, 56, 56, 1)",
+        "defaultSurface8": "rgba(56, 56, 56, 1)",
         "hover": "rgba(81, 81, 81, 1)",
+        "hoverSurface8": "rgba(81, 81, 81, 1)",
         "press": "rgba(113, 113, 113, 1)",
+        "pressSurface8": "rgba(113, 113, 113, 1)",
       },
       "negative": {
         "default": "rgba(253, 91, 78, 1)",
@@ -659,6 +661,7 @@ exports[`changeCaseKeys snapshot test: light theme > camelcaseKeys snapshot test
       "caption": {
         "m": "14px",
         "s": "12px",
+        "s_10": "12px",
       },
       "heading": {
         "l": "28px",
@@ -682,6 +685,7 @@ exports[`changeCaseKeys snapshot test: light theme > camelcaseKeys snapshot test
       "caption": {
         "m": "20px",
         "s": "18px",
+        "s_10": "18px",
       },
       "heading": {
         "l": "36px",

@@ -12,6 +12,10 @@ export default defineConfig({
       'skills/vitest.config.ts',
       'packages/react/vitest.browser.config.ts',
       '.storybook/vitest.config.ts',
+      // Storybook's test widget starts Vitest from the root config.
+      ...(process.env.VITEST_STORYBOOK === 'true'
+        ? ['.storybook/vitest.browser.config.ts']
+        : []),
     ],
     snapshotFormat: {
       printShadowRoot: false,

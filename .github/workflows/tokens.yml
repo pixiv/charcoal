@@ -52,18 +52,33 @@ jobs:
           pnpm --filter @charcoal-ui/token-cli cli:tokens transform --source ./out/raw_applieds.json --output ./tokens/pixiv-light.json --variable-collection-names color space radius text border-width paragraph-width --mode-name "pixiv/light"
           pnpm --filter @charcoal-ui/token-cli cli:tokens transform --source ./out/raw_applieds.json --output ./tokens/pixiv-dark.json --variable-collection-names color space radius text border-width paragraph-width --mode-name "pixiv/dark"
 
+      - name: Transform text density tokens
+        run: |
+          for mode in default compact cozy; do
+            pnpm --filter @charcoal-ui/token-cli cli:tokens transform \
+              --source ./out/raw_applieds.json --output "./tokens/text-density/$mode.json" \
+              --variable-collection-names text --mode-name "$mode" --strict
+          done
+
       - name: Generate CSS variables
         run: |
           pnpm --filter @charcoal-ui/token-cli exec style-dictionary build -c pixiv-light.config.js
           pnpm --filter @charcoal-ui/token-cli exec style-dictionary build -c pixiv-dark.config.js
+          for mode in default compact cozy; do
+            TEXT_DENSITY_MODE="$mode" pnpm --filter @charcoal-ui/token-cli exec style-dictionary build -c text-density.config.js
+          done
+          for theme in light dark; do
+            theme_css="packages/token-cli/build/css/v2/$theme.css"
+            test -s "$theme_css"
+            cat packages/token-cli/build/text-density/{default,compact,cozy}.css >> "$theme_css"
+          done
 
       - name: Copy to theme package
         working-directory: packages/token-cli
         run: |
           rm -rf ../theme/src/json/*.json
-          rm -rf ../theme/src/unstable-css/*.css
           cp -r ./tokens/*.json ../theme/src/json/
-          cp -r ./build/css/*.css ../theme/src/unstable-css/
+          cp ./build/css/v2/light.css ./build/css/v2/dark.css ../theme/src/css/v2/
           find ../theme/src
 
       - name: Run prettier

@@ -15,18 +15,8 @@ export const parameters = {
       date: /Date$/,
     },
   },
-  options: {
-    storySort: {
-      order: [
-        'README',
-        'react',
-        ['*', 'internals'],
-        '*',
-        ['README', 'Custom', 'SSR Guide', '*'],
-      ],
-    },
-  },
   viewMode: 'docs',
+  a11y: { test: import.meta.env.CHARCOAL_A11Y_MODE ?? 'todo', context: 'body' },
   docs: {
     container: DocsContainer,
     codePanel: true,
@@ -34,4 +24,19 @@ export const parameters = {
 }
 
 export const decorators = [themeDecorator]
+export const initialGlobals = { theme: 'light' }
+
+export const globalTypes = {
+  theme: {
+    description: 'Charcoal color scheme',
+    toolbar: {
+      icon: 'circlehollow',
+      items: [
+        { value: 'light', title: 'Light' },
+        { value: 'dark', title: 'Dark' },
+      ],
+    },
+  },
+}
+
 export const tags = ['autodocs']

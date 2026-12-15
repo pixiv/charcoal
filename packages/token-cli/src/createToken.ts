@@ -21,13 +21,18 @@ const createVariableCollectionMap = (res: FigmaResponse) => {
   return map
 }
 
-// if specify "mode-name", return that mode id
-// if not specified, return collection.defaultModeId
-const getModeId = (collection: VariableCollection, modeName?: string) =>
-  modeName != undefined
-    ? (collection.modes.find((it) => it.name == modeName)?.modeId ??
-      collection.defaultModeId)
-    : collection.defaultModeId
+const getModeId = (
+  collection: VariableCollection,
+  modeName: string | undefined,
+  strict: boolean,
+) => {
+  if (modeName === undefined) return collection.defaultModeId
+  const mode = collection.modes.find((it) => it.name === modeName)
+  if (strict && !mode) {
+    throw new Error(`Collection "${collection.name}" has no mode "${modeName}"`)
+  }
+  return mode?.modeId ?? collection.defaultModeId
+}
 
 // if specify "variable-collection-name", only filter that variable collection
 // if not specified, only filter not remotes
@@ -47,22 +52,41 @@ export const createToken = (
   res: FigmaResponse,
   variableCollectionNames: string[] | (string | number)[],
   modeName?: string,
+  strict = false,
 ) => {
   const variableMap = createVariableMap(res)
   const variableCollectionMap = createVariableCollectionMap(res)
+  const collections = Object.values(res.meta.variableCollections).filter((it) =>
+    isTargetCollection(it, variableCollectionNames),
+  )
 
-  return Object.entries(res.meta.variableCollections)
-    .filter(([_, it]) => isTargetCollection(it, variableCollectionNames))
-    .map(([_, collection]) => {
-      const modeId = getModeId(collection, modeName)
+  if (strict) {
+    const missing = variableCollectionNames.filter(
+      (name) => !collections.some((collection) => collection.name === name),
+    )
+    if (missing.length > 0) {
+      throw new Error(
+        `Missing Figma variable collections: ${missing.join(', ')}`,
+      )
+    }
+  }
+
+  return collections
+    .map((collection) => {
+      const modeId = getModeId(collection, modeName, strict)
       const variables = collection.variableIds
-        .filter((it) => variableMap.get(it))
+        .filter((it) => strict || variableMap.has(it))
         .map((it) => {
           const v = variableMap.get(it)
 
           if (!v) throw new Error(`can't find variable: ${it}`)
 
           try {
+            if (strict && v.valuesByMode[modeId] == null) {
+              throw new Error(
+                `Variable "${v.name}" has no value for mode "${modeName ?? modeId}"`,
+              )
+            }
             const value = resolveValue(
               variableCollectionMap,
               variableMap,
@@ -76,6 +100,7 @@ export const createToken = (
               },
             }
           } catch (e) {
+            if (strict) throw e
             if (e instanceof Error) {
               // eslint-disable-next-line no-console
               console.warn(`[warn]: ${e.message}`)
