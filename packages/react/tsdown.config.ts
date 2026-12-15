@@ -30,6 +30,9 @@ export default defineConfig({
           {
             compilationMode: 'annotation',
             target: '18',
+            // postcss-load-config sets NODE_ENV=development mid-build, which would
+            // nondeterministically enable this HMR-only guard.
+            environment: { enableResetCacheOnSourceFileChanges: false },
           },
         ],
       ],
