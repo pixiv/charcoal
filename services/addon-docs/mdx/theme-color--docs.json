@@ -1,0 +1,18 @@
+{
+  "components": {
+    "theme-color--docs": {
+      "id": "theme-color--docs",
+      "name": "theme-color--docs",
+      "docs": {
+        "theme-color--docs": {
+          "id": "theme-color--docs",
+          "name": "Docs",
+          "path": "./packages/theme/src/docs/Color.mdx",
+          "title": "theme/Color",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks'\nimport { ThemeColors } from './ThemeColors'\n\n<Meta title=\"theme/Color\" />\n\n# Colors\n\nこのドキュメントサイトのテーマに従ってカラーコードが表示されています。\n\n<ThemeColors />\n",
+          "summary": "# Colors このドキュメントサイトのテーマに従ってカラーコードが表示されています。"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "components": {
+    "react-loadingspinner": {
+      "id": "react-loadingspinner",
+      "name": "LoadingSpinner",
+      "path": "./packages/react/src/components/LoadingSpinner/index.story.tsx",
+      "import": "import { LoadingSpinner } from '@charcoal-ui/react';",
+      "stories": {
+        "react-loadingspinner--default": {
+          "id": "react-loadingspinner--default",
+          "name": "Default",
+          "snippet": "const Default = (props) => <LoadingSpinner {...props} />;",
+          "template": [
+            "const Default = (props) => <LoadingSpinner {...props} />;"
+          ]
+        },
+        "react-loadingspinner--transparent": {
+          "id": "react-loadingspinner--transparent",
+          "name": "Transparent",
+          "snippet": "const Transparent = () => <LoadingSpinner transparent />;",
+          "template": [
+            "const Transparent = () => <LoadingSpinner transparent />;"
+          ]
+        },
+        "react-loadingspinner--size": {
+          "id": "react-loadingspinner--size",
+          "name": "Size",
+          "snippet": "const Size = () => <LoadingSpinner size={128} />;",
+          "template": [
+            "const Size = () => <LoadingSpinner size={128} />;"
+          ]
+        },
+        "react-loadingspinner--padding": {
+          "id": "react-loadingspinner--padding",
+          "name": "Padding",
+          "snippet": "const Padding = () => <LoadingSpinner padding={24} />;",
+          "template": [
+            "const Padding = () => <LoadingSpinner padding={24} />;"
+          ]
+        },
+        "react-loadingspinner--token-v-2": {
+          "id": "react-loadingspinner--token-v-2",
+          "name": "Token V 2",
+          "snippet": "const TokenV2 = () => (\n  <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>\n    <LoadingSpinner />\n    <LoadingSpinner transparent />\n    <LoadingSpinner size={48} />\n  </div>\n);",
+          "template": [
+            "const TokenV2 = () => (\n  <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>\n    <LoadingSpinner />\n    <LoadingSpinner transparent />\n    <LoadingSpinner size={48} />\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

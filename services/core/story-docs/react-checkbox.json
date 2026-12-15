@@ -1,0 +1,69 @@
+{
+  "components": {
+    "react-checkbox": {
+      "id": "react-checkbox",
+      "name": "Checkbox",
+      "path": "./packages/react/src/components/Checkbox/index.story.tsx",
+      "import": "import { Checkbox } from '@charcoal-ui/react';",
+      "stories": {
+        "react-checkbox--default": {
+          "id": "react-checkbox--default",
+          "name": "Default",
+          "snippet": "const Default = function Render(props) {\n  const [checked, setChecked] = useState(props.checked)\n  const handleChange = useCallback((isSelected: boolean) => {\n    setChecked(isSelected)\n  }, [])\n\n  return (\n    <Checkbox\n      {...props}\n      checked={props.checked ?? checked}\n      onChange={handleChange}\n    />\n  )\n};",
+          "template": [
+            "const Default = function Render(props) {\n  const [checked, setChecked] = useState(props.checked)\n  const handleChange = useCallback((isSelected: boolean) => {\n    setChecked(isSelected)\n  }, [])\n\n  return (\n    <Checkbox\n      {...props}\n      checked={props.checked ?? checked}\n      onChange={handleChange}\n    />\n  )\n};"
+          ]
+        },
+        "react-checkbox--label": {
+          "id": "react-checkbox--label",
+          "name": "Label",
+          "snippet": "const Label = () => {\n  return <Checkbox>Checkbox</Checkbox>\n};",
+          "template": [
+            "const Label = () => {\n  return <Checkbox>Checkbox</Checkbox>\n};"
+          ]
+        },
+        "react-checkbox--checked": {
+          "id": "react-checkbox--checked",
+          "name": "Checked",
+          "snippet": "const Checked = () => {\n  return <Checkbox checked>Checked</Checkbox>\n};",
+          "template": [
+            "const Checked = () => {\n  return <Checkbox checked>Checked</Checkbox>\n};"
+          ]
+        },
+        "react-checkbox--disabled": {
+          "id": "react-checkbox--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  return <Checkbox disabled>Disabled</Checkbox>\n};",
+          "template": [
+            "const Disabled = () => {\n  return <Checkbox disabled>Disabled</Checkbox>\n};"
+          ]
+        },
+        "react-checkbox--read-only": {
+          "id": "react-checkbox--read-only",
+          "name": "Read Only",
+          "snippet": "const ReadOnly = () => {\n  return (\n    <Checkbox checked name=\"labelled\" readOnly>\n      ReadOnly\n    </Checkbox>\n  )\n};",
+          "template": [
+            "const ReadOnly = () => {\n  return (\n    <Checkbox checked name=\"labelled\" readOnly>\n      ReadOnly\n    </Checkbox>\n  )\n};"
+          ]
+        },
+        "react-checkbox--invalid": {
+          "id": "react-checkbox--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => {\n  return (\n    <Checkbox name=\"labelled\" invalid>\n      Invalid\n    </Checkbox>\n  )\n};",
+          "template": [
+            "const Invalid = () => {\n  return (\n    <Checkbox name=\"labelled\" invalid>\n      Invalid\n    </Checkbox>\n  )\n};"
+          ]
+        },
+        "react-checkbox--token-v-2": {
+          "id": "react-checkbox--token-v-2",
+          "name": "Token V 2",
+          "snippet": "const TokenV2 = () => {\n  return (\n    <div style={{ display: 'grid', gap: 16 }}>\n      <Checkbox>Default</Checkbox>\n      <Checkbox checked>Checked</Checkbox>\n      <Checkbox invalid>Invalid</Checkbox>\n      <Checkbox checked disabled>\n        Disabled\n      </Checkbox>\n    </div>\n  )\n};",
+          "template": [
+            "const TokenV2 = () => {\n  return (\n    <div style={{ display: 'grid', gap: 16 }}>\n      <Checkbox>Default</Checkbox>\n      <Checkbox checked>Checked</Checkbox>\n      <Checkbox invalid>Invalid</Checkbox>\n      <Checkbox checked disabled>\n        Disabled\n      </Checkbox>\n    </div>\n  )\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

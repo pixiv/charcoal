@@ -1,0 +1,289 @@
+{
+  "components": {
+    "react-multiselect": {
+      "id": "react-multiselect",
+      "path": "./packages/react/src/components/MultiSelect/index.story.tsx",
+      "name": "MultiSelect",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "MultiSelect",
+        "exportName": "default",
+        "filePath": "packages/react/src/components/MultiSelect/index.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PropsWithChildren",
+              "fileName": "node_modules/.pnpm/@types+react@18.3.20/node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@types+react@18.3.20/node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "key": {
+            "name": "key",
+            "required": false,
+            "type": {
+              "name": "Key | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Attributes",
+              "fileName": "node_modules/.pnpm/@types+react@18.3.20/node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Attributes",
+                "fileName": "node_modules/.pnpm/@types+react@18.3.20/node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "packages/react/src/components/MultiSelect/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/MultiSelect/index.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "packages/react/src/components/MultiSelect/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/MultiSelect/index.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"overlay\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"overlay\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'default'"
+            },
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "packages/react/src/components/MultiSelect/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/MultiSelect/index.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "packages/react/src/components/MultiSelect/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/MultiSelect/index.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(payload: { value: string; selected: boolean; }) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultiSelectProps",
+              "fileName": "packages/react/src/components/MultiSelect/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/MultiSelect/index.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "((instance: HTMLInputElement | null) => void) | RefObject<HTMLInputElement> | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PropsWithRef",
+              "fileName": "node_modules/.pnpm/@types+react@18.3.20/node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@types+react@18.3.20/node_modules/@types/react/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"overlay\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "overlay"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"overlay\""
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(payload: { value: string; selected: boolean; }) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(payload: { value: string; selected: boolean; }) => void"
+            }
+          }
+        },
+        "ref": {
+          "name": "ref",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "((instance: HTMLInputElement | null) => void) | RefObject<HTMLInputElement> | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "((instance: HTMLInputElement | null) => void) | RefObject<HTMLInputElement> | null | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

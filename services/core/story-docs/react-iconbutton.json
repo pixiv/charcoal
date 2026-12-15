@@ -1,0 +1,45 @@
+{
+  "components": {
+    "react-iconbutton": {
+      "id": "react-iconbutton",
+      "name": "IconButton",
+      "path": "./packages/react/src/components/IconButton/index.story.tsx",
+      "import": "import { IconButton } from '@charcoal-ui/react';",
+      "stories": {
+        "react-iconbutton--default": {
+          "id": "react-iconbutton--default",
+          "name": "Default",
+          "snippet": "const Default = (props) => {\n  const title = props.icon.split('/').at(1)?.toLocaleLowerCase()\n\n  return <IconButton title={title} {...props} />\n};",
+          "template": [
+            "const Default = (props) => {\n  const title = props.icon.split('/').at(1)?.toLocaleLowerCase()\n\n  return <IconButton title={title} {...props} />\n};"
+          ]
+        },
+        "react-iconbutton--is-active": {
+          "id": "react-iconbutton--is-active",
+          "name": "Is Active",
+          "snippet": "const IsActive = () => {\n  return <IconButton icon=\"16/Add\" isActive />\n};",
+          "template": [
+            "const IsActive = () => {\n  return <IconButton icon=\"16/Add\" isActive />\n};"
+          ]
+        },
+        "react-iconbutton--overlay": {
+          "id": "react-iconbutton--overlay",
+          "name": "Overlay",
+          "snippet": "const Overlay = () => {\n  return <IconButton icon=\"16/Add\" variant=\"Overlay\" />\n};",
+          "template": [
+            "const Overlay = () => {\n  return <IconButton icon=\"16/Add\" variant=\"Overlay\" />\n};"
+          ]
+        },
+        "react-iconbutton--token-v-2": {
+          "id": "react-iconbutton--token-v-2",
+          "name": "Token V 2",
+          "snippet": "const TokenV2 = () => {\n  return (\n    <div style={{ display: 'flex', gap: 8 }}>\n      <IconButton icon=\"16/Add\" title=\"add\" />\n      <IconButton icon=\"16/Add\" title=\"active\" isActive />\n      <IconButton icon=\"16/Add\" title=\"overlay\" variant=\"Overlay\" />\n    </div>\n  )\n};",
+          "template": [
+            "const TokenV2 = () => {\n  return (\n    <div style={{ display: 'flex', gap: 8 }}>\n      <IconButton icon=\"16/Add\" title=\"add\" />\n      <IconButton icon=\"16/Add\" title=\"active\" isActive />\n      <IconButton icon=\"16/Add\" title=\"overlay\" variant=\"Overlay\" />\n    </div>\n  )\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,45 @@
+{
+  "components": {
+    "react-icon": {
+      "id": "react-icon",
+      "name": "Icon",
+      "path": "./packages/react/src/components/Icon/index.story.tsx",
+      "import": "import { Icon } from '@charcoal-ui/react';\nimport { KNOWN_ICON_FILES } from '@charcoal-ui/icons';",
+      "stories": {
+        "react-icon--default": {
+          "id": "react-icon--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Icon name={KNOWN_ICON_FILES[0]} scale={1} />;",
+          "template": [
+            "const Default = () => <Icon",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name={KNOWN_ICON_FILES[0]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "scale",
+              "text": " scale={1}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "scale"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

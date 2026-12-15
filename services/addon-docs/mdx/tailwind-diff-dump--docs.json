@@ -1,0 +1,18 @@
+{
+  "components": {
+    "tailwind-diff-dump--docs": {
+      "id": "tailwind-diff-dump--docs",
+      "name": "tailwind-diff-dump--docs",
+      "docs": {
+        "tailwind-diff-dump--docs": {
+          "id": "tailwind-diff-dump--docs",
+          "name": "Docs",
+          "path": "./packages/tailwind-diff/src/Dump.mdx",
+          "title": "tailwind-diff/Dump",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks'\n\n<Meta title=\"tailwind-diff/Dump\" />\n\n# tailwind-diff dump\n\n```bash\nnpx @charcoal-ui/tailwind-diff dump -c ./path/to/tailwind.config.js -o dump.css\n```\n\n## 概要\n\n指定したコンフィグファイルをもとに CSS を出力します。\nできることは Tailwind CSS などの `build` と同じです。\n\n**[check](/docs/tailwind-diff-check--docs)コマンドとは内部的に`dump`が利用されています。**\n内部分の利用以外でこのコマンドを直接利用するケースは（デバッグなどを除いて）あまりないと言って良いでしょう。\n\n## オプション\n\n| name   | description                                                                                                               | alias              | type   | required |\n| ------ | ------------------------------------------------------------------------------------------------------------------------- | ------------------ | ------ | -------- |\n| config | ビルド時に使用する Tailwind CSS の設定ファイル。省略した場合は `tailwind.config.js`が使われれる（現在のパスからの相対）。 | -c または --config | string | YES      |\n| output | ビルド結果の CSS を出力するファイル。省略した場合は標準出力に出る。                                                       | -o または --output | string | YES      |\n\n```bash\n$ npx @charcoal-ui/tailwind-diff dump --help\ntailwind-diff dump\n\ndump Tailwind CSS with config\n\nOptions:\n      --version  Show version number                                   [boolean]\n      --help     Show help                                             [boolean]\n  -o, --output   output file                                            [string]\n  -c, --config   tailwind config file                                   [string]\n```\n",
+          "summary": "# tailwind-diff dump ```bash npx @charcoal-ui/tailwind-diff dump -c ./path/to/tailwind.con..."
+        }
+      }
+    }
+  }
+}

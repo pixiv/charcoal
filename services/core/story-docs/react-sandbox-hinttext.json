@@ -1,0 +1,29 @@
+{
+  "components": {
+    "react-sandbox-hinttext": {
+      "id": "react-sandbox-hinttext",
+      "name": "HintText",
+      "path": "./packages/react-sandbox/src/components/HintText/index.story.tsx",
+      "import": "import { HintText } from '@charcoal-ui/react-sandbox';",
+      "stories": {
+        "react-sandbox-hinttext--default": {
+          "id": "react-sandbox-hinttext--default",
+          "name": "Default",
+          "snippet": "const Default = (props) => <HintText {...props} />;",
+          "template": [
+            "const Default = (props) => <HintText {...props} />;"
+          ]
+        },
+        "react-sandbox-hinttext--narrow-width": {
+          "id": "react-sandbox-hinttext--narrow-width",
+          "name": "Narrow Width",
+          "snippet": "const NarrowWidth = (props) => (\n  <div style={{ width: 200 }}>\n    <HintText {...props} />\n  </div>\n);",
+          "template": [
+            "const NarrowWidth = (props) => (\n  <div style={{ width: 200 }}>\n    <HintText {...props} />\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

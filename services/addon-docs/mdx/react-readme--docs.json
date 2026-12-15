@@ -1,0 +1,18 @@
+{
+  "components": {
+    "react-readme--docs": {
+      "id": "react-readme--docs",
+      "name": "react-readme--docs",
+      "docs": {
+        "react-readme--docs": {
+          "id": "react-readme--docs",
+          "name": "Docs",
+          "path": "./packages/react/src/README.mdx",
+          "title": "react/README",
+          "content": "import { Meta, Story, Canvas } from '@storybook/addon-docs/blocks'\n\n<Meta title=\"react/README\" />\n\n# Quickstart\n\n[![npmバッジ](https://img.shields.io/npm/v/@charcoal-ui/react?label=%40charcoal-ui%2Freact&style=flat-square&logo=npm)](https://www.npmjs.com/package/@charcoal-ui/react)\n\n## インストール\n\n以下のいずれかのパッケージマネージャーを使用してインストールしてください\n\n### npm\n\n```bash\nnpm install @charcoal-ui/react\n```\n\n### yarn\n\n```bash\nyarn add @charcoal-ui/react\n```\n\n### pnpm\n\n```bash\npnpm add @charcoal-ui/react\n```\n\n### bun\n\n```bash\nbun add @charcoal-ui/react\n```\n\n## Usage\n\n`@charcoal-ui/styled`と合わせて使用してください。\n`ThemeProvider`、`TokenInjector`を使用してください。詳しくは `@charcoal-ui/styled`のクイックスタートを参照してください。\n\n必要に応じて`SSRProvider`や`OverlayProvider`も使用してください。\n\nまた、`ThemeProvider`、`TokenInjector`、`SSRProvider`、`OverlayProvider`を内包した CharcoalProvider を使用することもできます。\n\n```tsx\nimport { CharcoalProvider } from '@charcoal-ui/react'\nimport { prefersColorScheme, themeSelector } from '@charcoal-ui/styled'\nimport { dark, light } from '@charcoal-ui/theme'\nimport { FC, ReactNode } from 'react'\n\nexport const CharcoalProviderExample: FC<{ children: ReactNode }> = ({\n  children,\n}) => {\n  return (\n    <CharcoalProvider\n      themeMap={{\n        ':root': light,\n        [themeSelector('light')]: light,\n        [themeSelector('dark')]: dark,\n        [prefersColorScheme('dark')]: dark,\n      }}\n    >\n      {children}\n    </CharcoalProvider>\n  )\n}\n```\n",
+          "summary": "# Quickstart [![npmバッジ](https://img.shields.io/npm/v/@charcoal-ui/react?label=%40charcoal-..."
+        }
+      }
+    }
+  }
+}

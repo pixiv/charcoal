@@ -1,0 +1,235 @@
+{
+  "components": {
+    "react-textfield": {
+      "id": "react-textfield",
+      "name": "TextField",
+      "path": "./packages/react/src/components/TextField/TextField.story.tsx",
+      "import": "import { Clickable, TextField } from '@charcoal-ui/react';",
+      "stories": {
+        "react-textfield--default": {
+          "id": "react-textfield--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  return <TextField\n    showLabel={false}\n    assistiveText=\"\"\n    disabled={false}\n    required={false}\n    invalid={false}\n    readOnly={false}\n    label=\"Label\"\n    requiredText=\"*必須\"\n    subLabel={<Clickable>Text Link</Clickable>}\n    placeholder=\"TextField\"\n  />\n};",
+          "template": [
+            "const Default = () => {\n  return <TextField",
+            {
+              "kind": "attr",
+              "arg": "showLabel",
+              "text": "\n    showLabel={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "assistiveText",
+              "text": "\n    assistiveText=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "required",
+              "text": "\n    required={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "invalid",
+              "text": "\n    invalid={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "readOnly",
+              "text": "\n    readOnly={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Label\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "requiredText",
+              "text": "\n    requiredText=\"*必須\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "subLabel",
+              "text": "\n    subLabel={<Clickable>Text Link</Clickable>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"TextField\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "showLabel",
+                "assistiveText",
+                "disabled",
+                "required",
+                "invalid",
+                "readOnly",
+                "label",
+                "requiredText",
+                "subLabel",
+                "placeholder"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n};"
+          ]
+        },
+        "react-textfield--label": {
+          "id": "react-textfield--label",
+          "name": "Label",
+          "snippet": "const Label = () => {\n  return <TextField showLabel label=\"Label\" />\n};",
+          "template": [
+            "const Label = () => {\n  return <TextField showLabel label=\"Label\" />\n};"
+          ]
+        },
+        "react-textfield--placeholder": {
+          "id": "react-textfield--placeholder",
+          "name": "Placeholder",
+          "snippet": "const Placeholder = () => {\n  return <TextField label=\"Label\" placeholder=\"Placeholder\" />\n};",
+          "template": [
+            "const Placeholder = () => {\n  return <TextField label=\"Label\" placeholder=\"Placeholder\" />\n};"
+          ]
+        },
+        "react-textfield--required-text": {
+          "id": "react-textfield--required-text",
+          "name": "Required Text",
+          "snippet": "const RequiredText = () => {\n  return <TextField label=\"Label\" showLabel required requiredText=\"*必須\" />\n};",
+          "template": [
+            "const RequiredText = () => {\n  return <TextField label=\"Label\" showLabel required requiredText=\"*必須\" />\n};"
+          ]
+        },
+        "react-textfield--optional-text": {
+          "id": "react-textfield--optional-text",
+          "name": "Optional Text",
+          "snippet": "const OptionalText = () => {\n  return <TextField label=\"Label\" showLabel optionalText=\"任意\" />\n};",
+          "template": [
+            "const OptionalText = () => {\n  return <TextField label=\"Label\" showLabel optionalText=\"任意\" />\n};"
+          ]
+        },
+        "react-textfield--assistive-text": {
+          "id": "react-textfield--assistive-text",
+          "name": "Assistive Text",
+          "snippet": "const AssistiveText = () => {\n  return <TextField label=\"Label\" assistiveText=\"説明が入ります\" />\n};",
+          "template": [
+            "const AssistiveText = () => {\n  return <TextField label=\"Label\" assistiveText=\"説明が入ります\" />\n};"
+          ]
+        },
+        "react-textfield--assistive-text-with-link": {
+          "id": "react-textfield--assistive-text-with-link",
+          "name": "Assistive Text With Link",
+          "snippet": "const AssistiveTextWithLink = () => {\n  return (\n    <div style={{ display: 'grid', gap: 24, width: 320 }}>\n      <TextField\n        label=\"通常\"\n        assistiveText={\n          <>\n            パスワードは8文字以上で入力してください。\n            <Clickable component=\"a\" href=\"https://www.pixiv.net/\">\n              パスワードの要件を確認する\n            </Clickable>\n          </>\n        }\n      />\n      <TextField\n        label=\"Invalid\"\n        invalid\n        assistiveText={\n          <>\n            メールアドレスの形式が正しくありません。\n            <Clickable component=\"a\" href=\"https://www.pixiv.net/\">\n              メールアドレスの入力規則を確認する\n            </Clickable>\n          </>\n        }\n      />\n      <TextField\n        label=\"Disabled\"\n        disabled\n        assistiveText={\n          <>\n            この項目は現在変更できません。\n            <Clickable component=\"a\" href=\"https://www.pixiv.net/\">\n              アカウント設定の変更方法を確認する\n            </Clickable>\n          </>\n        }\n      />\n      <TextField\n        label=\"長文と横overflow\"\n        assistiveText={\n          <>\n            長文の折り返しと横方向のoverflowを確認できます。\n            長文の折り返しと横方向のoverflowを確認できます。\n            長文の折り返しと横方向のoverflowを確認できます。\n            <Clickable component=\"a\" href=\"https://pixiv.net\">\n              パスワード再設定の詳細ガイドを確認する\n            </Clickable>\n          </>\n        }\n      />\n    </div>\n  )\n};",
+          "template": [
+            "const AssistiveTextWithLink = () => {\n  return (\n    <div style={{ display: 'grid', gap: 24, width: 320 }}>\n      <TextField\n        label=\"通常\"\n        assistiveText={\n          <>\n            パスワードは8文字以上で入力してください。\n            <Clickable component=\"a\" href=\"https://www.pixiv.net/\">\n              パスワードの要件を確認する\n            </Clickable>\n          </>\n        }\n      />\n      <TextField\n        label=\"Invalid\"\n        invalid\n        assistiveText={\n          <>\n            メールアドレスの形式が正しくありません。\n            <Clickable component=\"a\" href=\"https://www.pixiv.net/\">\n              メールアドレスの入力規則を確認する\n            </Clickable>\n          </>\n        }\n      />\n      <TextField\n        label=\"Disabled\"\n        disabled\n        assistiveText={\n          <>\n            この項目は現在変更できません。\n            <Clickable component=\"a\" href=\"https://www.pixiv.net/\">\n              アカウント設定の変更方法を確認する\n            </Clickable>\n          </>\n        }\n      />\n      <TextField\n        label=\"長文と横overflow\"\n        assistiveText={\n          <>\n            長文の折り返しと横方向のoverflowを確認できます。\n            長文の折り返しと横方向のoverflowを確認できます。\n            長文の折り返しと横方向のoverflowを確認できます。\n            <Clickable component=\"a\" href=\"https://pixiv.net\">\n              パスワード再設定の詳細ガイドを確認する\n            </Clickable>\n          </>\n        }\n      />\n    </div>\n  )\n};"
+          ]
+        },
+        "react-textfield--sub-label": {
+          "id": "react-textfield--sub-label",
+          "name": "Sub Label",
+          "snippet": "const SubLabel = () => {\n  return (\n    <TextField label=\"Label\" subLabel={<Clickable>Text Link</Clickable>} />\n  )\n};",
+          "template": [
+            "const SubLabel = () => {\n  return (\n    <TextField label=\"Label\" subLabel={<Clickable>Text Link</Clickable>} />\n  )\n};"
+          ]
+        },
+        "react-textfield--show-count": {
+          "id": "react-textfield--show-count",
+          "name": "Show Count",
+          "snippet": "const ShowCount = () => {\n  return <TextField label=\"Label\" showCount maxLength={100} />\n};",
+          "template": [
+            "const ShowCount = () => {\n  return <TextField label=\"Label\" showCount maxLength={100} />\n};"
+          ]
+        },
+        "react-textfield--disabled": {
+          "id": "react-textfield--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  return <TextField label=\"Label\" disabled />\n};",
+          "template": [
+            "const Disabled = () => {\n  return <TextField label=\"Label\" disabled />\n};"
+          ]
+        },
+        "react-textfield--invalid": {
+          "id": "react-textfield--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => {\n  return <TextField label=\"Label\" invalid assistiveText=\"エラーメッセージ\" />\n};",
+          "template": [
+            "const Invalid = () => {\n  return <TextField label=\"Label\" invalid assistiveText=\"エラーメッセージ\" />\n};"
+          ]
+        },
+        "react-textfield--token-v-2": {
+          "id": "react-textfield--token-v-2",
+          "name": "Token V 2",
+          "snippet": "const TokenV2 = () => {\n  return (\n    <div style={{ display: 'grid', gap: 24, width: 320 }}>\n      <TextField\n        label=\"Label\"\n        showLabel\n        required\n        requiredText=\"*必須\"\n        subLabel={<Clickable>Text Link</Clickable>}\n        placeholder=\"Placeholder\"\n        assistiveText=\"説明が入ります\"\n        showCount\n        maxLength={100}\n      />\n      <TextField\n        label=\"Invalid\"\n        invalid\n        placeholder=\"Placeholder\"\n        assistiveText=\"エラーメッセージ\"\n      />\n      <TextField label=\"Disabled\" disabled value=\"Disabled value\" />\n    </div>\n  )\n};",
+          "template": [
+            "const TokenV2 = () => {\n  return (\n    <div style={{ display: 'grid', gap: 24, width: 320 }}>\n      <TextField\n        label=\"Label\"\n        showLabel\n        required\n        requiredText=\"*必須\"\n        subLabel={<Clickable>Text Link</Clickable>}\n        placeholder=\"Placeholder\"\n        assistiveText=\"説明が入ります\"\n        showCount\n        maxLength={100}\n      />\n      <TextField\n        label=\"Invalid\"\n        invalid\n        placeholder=\"Placeholder\"\n        assistiveText=\"エラーメッセージ\"\n      />\n      <TextField label=\"Disabled\" disabled value=\"Disabled value\" />\n    </div>\n  )\n};"
+          ]
+        },
+        "react-textfield--read-only": {
+          "id": "react-textfield--read-only",
+          "name": "Read Only",
+          "snippet": "const ReadOnly = () => {\n  return <TextField label=\"Label\" readOnly value=\"読み取り専用\" />\n};",
+          "template": [
+            "const ReadOnly = () => {\n  return <TextField label=\"Label\" readOnly value=\"読み取り専用\" />\n};"
+          ]
+        },
+        "react-textfield--affix": {
+          "id": "react-textfield--affix",
+          "name": "Affix",
+          "snippet": "const Affix = () => {\n  return <TextField label=\"Label\" prefix=\"/home/john/\" suffix=\".png\" />\n};",
+          "template": [
+            "const Affix = () => {\n  return <TextField label=\"Label\" prefix=\"/home/john/\" suffix=\".png\" />\n};"
+          ]
+        },
+        "react-textfield--prefix": {
+          "id": "react-textfield--prefix",
+          "name": "Prefix",
+          "snippet": "const Prefix = () => {\n  return (\n    <TextField\n      label=\"Label\"\n      prefix={\n        <div\n          style={{\n            display: 'flex',\n            alignItems: 'center',\n            color: 'var(--charcoal-text3)',\n          }}\n        >\n          <pixiv-icon name=\"16/Search\" />\n        </div>\n      }\n    />\n  )\n};",
+          "template": [
+            "const Prefix = () => {\n  return (\n    <TextField\n      label=\"Label\"\n      prefix={\n        <div\n          style={{\n            display: 'flex',\n            alignItems: 'center',\n            color: 'var(--charcoal-text3)',\n          }}\n        >\n          <pixiv-icon name=\"16/Search\" />\n        </div>\n      }\n    />\n  )\n};"
+          ]
+        },
+        "react-textfield--number": {
+          "id": "react-textfield--number",
+          "name": "Number",
+          "snippet": "const Number = () => {\n  const [count, setCount] = useState(0)\n  return (\n    <TextField\n      type=\"number\"\n      value={count.toString()}\n      onChange={(value) => setCount(parseInt(value))}\n      onWheel={(e) => {\n        e.currentTarget.blur()\n        e.stopPropagation()\n      }}\n    />\n  )\n};",
+          "template": [
+            "const Number = () => {\n  const [count, setCount] = useState(0)\n  return (\n    <TextField",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "type",
+                "value",
+                "onChange",
+                "onWheel"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      type=\"number\"\n      value={count.toString()}\n      onChange={(value) => setCount(parseInt(value))}\n      onWheel={(e) => {\n        e.currentTarget.blur()\n        e.stopPropagation()\n      }}\n    />\n  )\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

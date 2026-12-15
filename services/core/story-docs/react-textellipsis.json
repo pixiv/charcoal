@@ -1,0 +1,446 @@
+{
+  "components": {
+    "react-textellipsis": {
+      "id": "react-textellipsis",
+      "name": "TextEllipsis",
+      "path": "./packages/react/src/components/TextEllipsis/TextEllipsis.story.tsx",
+      "import": "import { TextEllipsis } from '@charcoal-ui/react';",
+      "stories": {
+        "react-textellipsis--default": {
+          "id": "react-textellipsis--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  return (\n    <div style={{ width: 200 }}>\n      <TextEllipsis lineHeight={24} lineLimit={1}>これは非常に長いテキストです。1行で収まらない場合に省略記号（...）で表示が切り詰められます。ホバーすると全文がツールチップで表示されます。</TextEllipsis>\n    </div>\n  )\n};",
+          "template": [
+            "const Default = () => {\n  return (\n    <div style={{ width: 200 }}>\n      <TextEllipsis",
+            {
+              "kind": "attr",
+              "arg": "lineHeight",
+              "text": " lineHeight={24}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "lineLimit",
+              "text": " lineLimit={1}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lineHeight",
+                "lineLimit",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "これは非常に長いテキストです。1行で収まらない場合に省略記号（...）で表示が切り詰められます。ホバーすると全文がツールチップで表示されます。"
+            },
+            "</TextEllipsis>\n    </div>\n  )\n};"
+          ]
+        },
+        "react-textellipsis--single-line": {
+          "id": "react-textellipsis--single-line",
+          "name": "Single Line",
+          "snippet": "const SingleLine = () => {\n  return (\n    <div style={{ width: 200 }}>\n      <TextEllipsis lineHeight={24} lineLimit={1}>Single line ellipsis. This long text will be truncated with an ellipsis at the end.</TextEllipsis>\n    </div>\n  )\n};",
+          "template": [
+            "const SingleLine = () => {\n  return (\n    <div style={{ width: 200 }}>\n      <TextEllipsis",
+            {
+              "kind": "attr",
+              "arg": "lineHeight",
+              "text": " lineHeight={24}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "lineLimit",
+              "text": " lineLimit={1}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lineHeight",
+                "lineLimit",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Single line ellipsis. This long text will be truncated with an ellipsis at the end."
+            },
+            "</TextEllipsis>\n    </div>\n  )\n};"
+          ]
+        },
+        "react-textellipsis--multi-line": {
+          "id": "react-textellipsis--multi-line",
+          "name": "Multi Line",
+          "snippet": "const MultiLine = () => {\n  return (\n    <div style={{ width: 200 }}>\n      <TextEllipsis lineHeight={24} lineLimit={2}>複数行の省略表示です。lineLimit で指定した行数まで表示し、それ以降は...で省略されます。</TextEllipsis>\n    </div>\n  )\n};",
+          "template": [
+            "const MultiLine = () => {\n  return (\n    <div style={{ width: 200 }}>\n      <TextEllipsis",
+            {
+              "kind": "attr",
+              "arg": "lineHeight",
+              "text": " lineHeight={24}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "lineLimit",
+              "text": " lineLimit={2}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lineHeight",
+                "lineLimit",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "複数行の省略表示です。lineLimit で指定した行数まで表示し、それ以降は...で省略されます。"
+            },
+            "</TextEllipsis>\n    </div>\n  )\n};"
+          ]
+        },
+        "react-textellipsis--custom-title": {
+          "id": "react-textellipsis--custom-title",
+          "name": "Custom Title",
+          "snippet": "const CustomTitle = () => {\n  return (\n    <div style={{ width: 200 }}>\n      <TextEllipsis lineHeight={24} lineLimit={1} title=\"カスタムのツールチップ文言\">title を渡すとツールチップはその文言になります。</TextEllipsis>\n    </div>\n  )\n};",
+          "template": [
+            "const CustomTitle = () => {\n  return (\n    <div style={{ width: 200 }}>\n      <TextEllipsis",
+            {
+              "kind": "attr",
+              "arg": "lineHeight",
+              "text": " lineHeight={24}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "lineLimit",
+              "text": " lineLimit={1}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"カスタムのツールチップ文言\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lineHeight",
+                "lineLimit",
+                "title",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "title を渡すとツールチップはその文言になります。"
+            },
+            "</TextEllipsis>\n    </div>\n  )\n};"
+          ]
+        },
+        "react-textellipsis--empty-title": {
+          "id": "react-textellipsis--empty-title",
+          "name": "Empty Title",
+          "snippet": "const EmptyTitle = () => {\n  return (\n    <div style={{ width: 200 }}>\n      <TextEllipsis lineHeight={24} lineLimit={1} title=\"\">title=\"\" を渡すとツールチップは表示されません。ホバーしても何も出ません。</TextEllipsis>\n    </div>\n  )\n};",
+          "template": [
+            "const EmptyTitle = () => {\n  return (\n    <div style={{ width: 200 }}>\n      <TextEllipsis",
+            {
+              "kind": "attr",
+              "arg": "lineHeight",
+              "text": " lineHeight={24}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "lineLimit",
+              "text": " lineLimit={1}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lineHeight",
+                "lineLimit",
+                "title",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "title=\"\" を渡すとツールチップは表示されません。ホバーしても何も出ません。"
+            },
+            "</TextEllipsis>\n    </div>\n  )\n};"
+          ]
+        },
+        "react-textellipsis--hyphens-auto": {
+          "id": "react-textellipsis--hyphens-auto",
+          "name": "Hyphens Auto",
+          "snippet": "const HyphensAuto = () => <div style={{ width: 80 }} lang=\"en\">\n  <TextEllipsis lineHeight={24} lineLimit={2} hyphens=\"auto\">internationalization</TextEllipsis>\n</div>;",
+          "template": [
+            "const HyphensAuto = () => <div style={{ width: 80 }} lang=\"en\">\n  <TextEllipsis",
+            {
+              "kind": "attr",
+              "arg": "lineHeight",
+              "text": " lineHeight={24}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "lineLimit",
+              "text": " lineLimit={2}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "hyphens",
+              "text": " hyphens=\"auto\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lineHeight",
+                "lineLimit",
+                "hyphens",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "internationalization"
+            },
+            "</TextEllipsis>\n</div>;"
+          ]
+        },
+        "react-textellipsis--hyphens-manual": {
+          "id": "react-textellipsis--hyphens-manual",
+          "name": "Hyphens Manual",
+          "snippet": "const HyphensManual = () => <div style={{ width: 80 }} lang=\"en\">\n  <TextEllipsis lineHeight={24} lineLimit={2} hyphens=\"manual\">inter­national­ization</TextEllipsis>\n</div>;",
+          "template": [
+            "const HyphensManual = () => <div style={{ width: 80 }} lang=\"en\">\n  <TextEllipsis",
+            {
+              "kind": "attr",
+              "arg": "lineHeight",
+              "text": " lineHeight={24}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "lineLimit",
+              "text": " lineLimit={2}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "hyphens",
+              "text": " hyphens=\"manual\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lineHeight",
+                "lineLimit",
+                "hyphens",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "inter­national­ization"
+            },
+            "</TextEllipsis>\n</div>;"
+          ]
+        },
+        "react-textellipsis--hyphens-none": {
+          "id": "react-textellipsis--hyphens-none",
+          "name": "Hyphens None",
+          "snippet": "const HyphensNone = () => <div style={{ width: 80 }} lang=\"en\">\n  <TextEllipsis lineHeight={24} lineLimit={2} hyphens=\"none\">internationalization</TextEllipsis>\n</div>;",
+          "template": [
+            "const HyphensNone = () => <div style={{ width: 80 }} lang=\"en\">\n  <TextEllipsis",
+            {
+              "kind": "attr",
+              "arg": "lineHeight",
+              "text": " lineHeight={24}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "lineLimit",
+              "text": " lineLimit={2}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "hyphens",
+              "text": " hyphens=\"none\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lineHeight",
+                "lineLimit",
+                "hyphens",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "internationalization"
+            },
+            "</TextEllipsis>\n</div>;"
+          ]
+        },
+        "react-textellipsis--line-height-inherit": {
+          "id": "react-textellipsis--line-height-inherit",
+          "name": "Line Height Inherit",
+          "snippet": "const LineHeightInherit = () => <div style={{ lineHeight: 1.8, width: 200 }}>\n  <TextEllipsis lineLimit={2}>lineHeight を指定しない場合、親の line-height を継承します。</TextEllipsis>\n</div>;",
+          "template": [
+            "const LineHeightInherit = () => <div style={{ lineHeight: 1.8, width: 200 }}>\n  <TextEllipsis",
+            {
+              "kind": "attr",
+              "arg": "lineLimit",
+              "text": " lineLimit={2}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lineLimit",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "lineHeight を指定しない場合、親の line-height を継承します。"
+            },
+            "</TextEllipsis>\n</div>;"
+          ]
+        },
+        "react-textellipsis--show-tooltip-false": {
+          "id": "react-textellipsis--show-tooltip-false",
+          "name": "Show Tooltip False",
+          "snippet": "const ShowTooltipFalse = () => {\n  return (\n    <div style={{ width: 200 }}>\n      <TextEllipsis lineHeight={24} lineLimit={1} showTooltip={false}>showTooltip=false の場合、ホバーしてもツールチップは表示されません。</TextEllipsis>\n    </div>\n  )\n};",
+          "template": [
+            "const ShowTooltipFalse = () => {\n  return (\n    <div style={{ width: 200 }}>\n      <TextEllipsis",
+            {
+              "kind": "attr",
+              "arg": "lineHeight",
+              "text": " lineHeight={24}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "lineLimit",
+              "text": " lineLimit={1}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showTooltip",
+              "text": " showTooltip={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lineHeight",
+                "lineLimit",
+                "showTooltip",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "showTooltip=false の場合、ホバーしてもツールチップは表示されません。"
+            },
+            "</TextEllipsis>\n    </div>\n  )\n};"
+          ]
+        },
+        "react-textellipsis--use-line-clamp": {
+          "id": "react-textellipsis--use-line-clamp",
+          "name": "Use Line Clamp",
+          "snippet": "const useLineClamp = () => {\n  return (\n    <div\n      style={{\n        width: 240,\n        borderInline: '2px solid var(--charcoal-border)',\n      }}\n    >\n      <div style={{ width: '100%', display: 'flex', gap: 8 }}>\n        <div>\n          <TextEllipsis>これは非常に長いテキストです。</TextEllipsis>\n        </div>\n        <div>{'useNowrap={false}'}</div>\n      </div>\n\n      <div style={{ width: '100%', display: 'flex', gap: 8 }}>\n        <div>\n          <TextEllipsis useNowrap>\n            これは非常に長いテキストです。\n          </TextEllipsis>\n        </div>\n        <div>{'useNowrap={true}'}</div>\n      </div>\n    </div>\n  )\n};",
+          "template": [
+            "const useLineClamp = () => {\n  return (\n    <div\n      style={{\n        width: 240,\n        borderInline: '2px solid var(--charcoal-border)',\n      }}\n    >\n      <div style={{ width: '100%', display: 'flex', gap: 8 }}>\n        <div>\n          <TextEllipsis>これは非常に長いテキストです。</TextEllipsis>\n        </div>\n        <div>{'useNowrap={false}'}</div>\n      </div>\n\n      <div style={{ width: '100%', display: 'flex', gap: 8 }}>\n        <div>\n          <TextEllipsis useNowrap>\n            これは非常に長いテキストです。\n          </TextEllipsis>\n        </div>\n        <div>{'useNowrap={true}'}</div>\n      </div>\n    </div>\n  )\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

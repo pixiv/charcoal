@@ -1,0 +1,18 @@
+{
+  "components": {
+    "tailwind-diff-readme--docs": {
+      "id": "tailwind-diff-readme--docs",
+      "name": "tailwind-diff-readme--docs",
+      "docs": {
+        "tailwind-diff-readme--docs": {
+          "id": "tailwind-diff-readme--docs",
+          "name": "Docs",
+          "path": "./packages/tailwind-diff/src/REAMDE.mdx",
+          "title": "tailwind-diff/README",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks'\n\n<Meta title=\"tailwind-diff/README\" />\n\n# @charcoal-ui/tailwind-diff クイックスタート\n\n[![npmバッジ](https://img.shields.io/npm/v/@charcoal-ui/tailwind-diff?label=%40charcoal-ui%2Ftailwind-diff&style=flat-square&logo=npm)](https://www.npmjs.com/package/@charcoal-ui/tailwind-diff)\n\n## インストール\n\n### npm\n\n```bash\nnpm install --save-dev @charcoal-ui/tailwind-diff\nnpx tailwind-diff --help\n```\n\n### yarn\n\n```bash\nyarn add -D @charcoal-ui/tailwind-diff\nyarn tailwind-diff --help\n```\n\n### pnpm\n\n```bash\npnpm add -D @charcoal-ui/tailwind-diff\npnpm tailwind-diff --help\n```\n\n### bun\n\n```bash\nbun add -d @charcoal-ui/tailwind-diff\nbunx tailwind-diff --help\n```\n\nあるいは、ローカルにインストールせずに実行するのも良いでしょう。\n\n```bash\nnpx @charcoal-ui/tailwind-diff --help\n```\n\n## 概要\n\n`@charcoal-ui/tailwind-diff` は、Tailwind CSS をアップデートした際、または設定をアップデートした際に吐き出されるクラスの差分を表示する CLI ツールです。  \n`@charcoal-ui/tailwind-config` をアップデートした際のみならず、`tailwind-diff` はそのままに、Tailwind CSS をアップデートした際に起こる変化を検出し、アップデートを補助します。\n\n## 使い方\n\n以下のコマンドが実行できます。[check](/docs/tailwind-diff-check--docs) と [dump](/docs/tailwind-diff-dump--docs) については各ページを参照してください。\n\n### check\n\nアップデートの結果生じるクラスの差分を出力する\n\n### dump\n\n現在の設定から生成される CSS を出力する\n\nまた、サブコマンド以下でも以下のオプションを利用できます\n\n### --version\n\nバージョン番号を出力する\n\n### --help\n\n使い方のヘルプを出力する\n\n```bash\n$ npx @charcoal-ui/tailwind-diff --help\n\ntailwind-diff <command>\n\nCommands:\n  tailwind-diff check  checks diffs due to package updates\n  tailwind-diff dump   dump Tailwind CSS with config\n\nOptions:\n  --version   Show version number                                      [boolean]\n  --help      Show help                                                [boolean]\n```\n",
+          "summary": "# @charcoal-ui/tailwind-diff クイックスタート [![npmバッジ](https://img.shields.io/npm/v/@charcoal-ui..."
+        }
+      }
+    }
+  }
+}

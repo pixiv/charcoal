@@ -1,0 +1,21 @@
+{
+  "components": {
+    "react-internals-popover": {
+      "id": "react-internals-popover",
+      "name": "Popover",
+      "path": "./packages/react/src/components/DropdownSelector/Popover/index.story.tsx",
+      "import": "import { Button, Popover } from '@charcoal-ui/react';",
+      "stories": {
+        "react-internals-popover--basic": {
+          "id": "react-internals-popover--basic",
+          "name": "Basic",
+          "snippet": "const Basic = () => (\n  <>\n    <Base\n      style={{\n        position: 'absolute',\n      }}\n    />\n    <Base\n      style={{\n        position: 'absolute',\n        right: 8,\n      }}\n    />\n    <Base\n      style={{\n        position: 'absolute',\n        bottom: 8,\n      }}\n    />\n    <Base\n      style={{\n        position: 'absolute',\n        right: 8,\n        bottom: 8,\n      }}\n    />\n  </>\n);",
+          "template": [
+            "const Basic = () => (\n  <>\n    <Base\n      style={{\n        position: 'absolute',\n      }}\n    />\n    <Base\n      style={{\n        position: 'absolute',\n        right: 8,\n      }}\n    />\n    <Base\n      style={{\n        position: 'absolute',\n        bottom: 8,\n      }}\n    />\n    <Base\n      style={{\n        position: 'absolute',\n        right: 8,\n        bottom: 8,\n      }}\n    />\n  </>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

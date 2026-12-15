@@ -1,0 +1,344 @@
+{
+  "components": {
+    "react-pagination": {
+      "id": "react-pagination",
+      "name": "Pagination",
+      "path": "./packages/react/src/components/Pagination/Pagination.story.tsx",
+      "import": "import { Pagination } from '@charcoal-ui/react';",
+      "stories": {
+        "react-pagination--default": {
+          "id": "react-pagination--default",
+          "name": "Default",
+          "snippet": "const Default = () => <PaginationWithState page={5} pageCount={10} />;",
+          "template": [
+            "const Default = () => <PaginationWithState",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": " page={5}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pageCount",
+              "text": " pageCount={10}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page",
+                "pageCount"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "react-pagination--first-page": {
+          "id": "react-pagination--first-page",
+          "name": "First Page",
+          "snippet": "const FirstPage = () => <PaginationWithState page={1} pageCount={10} />;",
+          "template": [
+            "const FirstPage = () => <PaginationWithState",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": " page={1}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pageCount",
+              "text": " pageCount={10}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page",
+                "pageCount"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "react-pagination--last-page": {
+          "id": "react-pagination--last-page",
+          "name": "Last Page",
+          "snippet": "const LastPage = () => <PaginationWithState page={10} pageCount={10} />;",
+          "template": [
+            "const LastPage = () => <PaginationWithState",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": " page={10}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pageCount",
+              "text": " pageCount={10}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page",
+                "pageCount"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "react-pagination--many-pages": {
+          "id": "react-pagination--many-pages",
+          "name": "Many Pages",
+          "snippet": "const ManyPages = () => <PaginationWithState page={50} pageCount={103} />;",
+          "template": [
+            "const ManyPages = () => <PaginationWithState",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": " page={50}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pageCount",
+              "text": " pageCount={103}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page",
+                "pageCount"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "react-pagination--size-s": {
+          "id": "react-pagination--size-s",
+          "name": "Size S",
+          "snippet": "const SizeS = () => <PaginationWithState page={5} pageCount={10} size=\"S\" />;",
+          "template": [
+            "const SizeS = () => <PaginationWithState",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": " page={5}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pageCount",
+              "text": " pageCount={10}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"S\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page",
+                "pageCount",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "react-pagination--page-range-5": {
+          "id": "react-pagination--page-range-5",
+          "name": "Page Range 5",
+          "snippet": "const PageRange5 = () => <PaginationWithState\n  page={5}\n  pageCount={10}\n  pageRangeDisplayed={5}\n  size=\"S\"\n/>;",
+          "template": [
+            "const PageRange5 = () => <PaginationWithState",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": "\n  page={5}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "pageCount",
+              "text": "\n  pageCount={10}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "pageRangeDisplayed",
+              "text": "\n  pageRangeDisplayed={5}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n  size=\"S\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page",
+                "pageCount",
+                "pageRangeDisplayed",
+                "size"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "react-pagination--token-v-2": {
+          "id": "react-pagination--token-v-2",
+          "name": "Token V 2",
+          "snippet": "const TokenV2 = () => <PaginationWithState\n  page={50}\n  pageCount={103}\n  pageRangeDisplayed={5}\n/>;",
+          "template": [
+            "const TokenV2 = () => <PaginationWithState",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": "\n  page={50}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "pageCount",
+              "text": "\n  pageCount={103}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "pageRangeDisplayed",
+              "text": "\n  pageRangeDisplayed={5}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page",
+                "pageCount",
+                "pageRangeDisplayed"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "react-pagination--link-pagination-story": {
+          "id": "react-pagination--link-pagination-story",
+          "name": "Link Pagination Story",
+          "snippet": "const LinkPaginationStory = () => <LinkPaginationWithState\n  page={5}\n  pageCount={10}\n/>;",
+          "template": [
+            "const LinkPaginationStory = () => <LinkPaginationWithState",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": "\n  page={5}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "pageCount",
+              "text": "\n  pageCount={10}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page",
+                "pageCount"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "react-pagination--link-pagination-with-link-props": {
+          "id": "react-pagination--link-pagination-with-link-props",
+          "name": "Link Pagination With Link Props",
+          "snippet": "const LinkPaginationWithLinkProps = () => <div>\n  <p style={{ marginBottom: 8, fontSize: 14, color: '#666' }}>\n    linkProps を渡した例（scroll: &apos;marker&apos; は Next.js Link 用）\n  </p>\n  <LinkPaginationWithState\n    page={5}\n    pageCount={10}\n    linkProps={{ scroll: 'marker' }}\n  />\n</div>;",
+          "template": [
+            "const LinkPaginationWithLinkProps = () => <div>\n  <p style={{ marginBottom: 8, fontSize: 14, color: '#666' }}>\n    linkProps を渡した例（scroll: &apos;marker&apos; は Next.js Link 用）\n  </p>\n  <LinkPaginationWithState",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": "\n    page={5}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "pageCount",
+              "text": "\n    pageCount={10}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "linkProps",
+              "text": "\n    linkProps={{ scroll: 'marker' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page",
+                "pageCount",
+                "linkProps"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n</div>;"
+          ]
+        },
+        "react-pagination--component-a-story": {
+          "id": "react-pagination--component-a-story",
+          "name": "Component A Story",
+          "snippet": "const ComponentAStory = () => {\n  return (\n    <Pagination\n      page={5}\n      pageCount={100}\n      component=\"a\"\n      makeUrl={(p) => `https://example.com?page=${p}`}\n    />\n  )\n};",
+          "template": [
+            "const ComponentAStory = () => {\n  return (\n    <Pagination\n      page={5}\n      pageCount={100}\n      component=\"a\"\n      makeUrl={(p) => `https://example.com?page=${p}`}\n    />\n  )\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

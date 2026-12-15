@@ -1,0 +1,66 @@
+{
+  "components": {
+    "react-switch": {
+      "id": "react-switch",
+      "name": "Switch",
+      "path": "./packages/react/src/components/Switch/index.story.tsx",
+      "import": "import { Switch } from '@charcoal-ui/react';",
+      "stories": {
+        "react-switch--default": {
+          "id": "react-switch--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => {\n  const [checked, setChecked] = useState(false)\n  return (\n    <div>\n      <Switch\n        name=\"name\"\n        onChange={(v) => {\n          setChecked(v)\n        }}\n        checked={args.checked ?? checked}\n      />\n    </div>\n  )\n};",
+          "template": [
+            "const Default = (args) => {\n  const [checked, setChecked] = useState(false)\n  return (\n    <div>\n      <Switch",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "onChange",
+                "checked"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        name=\"name\"\n        onChange={(v) => {\n          setChecked(v)\n        }}\n        checked={args.checked ?? checked}\n      />\n    </div>\n  )\n};"
+          ]
+        },
+        "react-switch--checked": {
+          "id": "react-switch--checked",
+          "name": "Checked",
+          "snippet": "const Checked = function Render() {\n  const [checked, setChecked] = useState(true)\n  return (\n    <div>\n      <Switch\n        name=\"name\"\n        label=\"checked\"\n        onChange={(v) => {\n          setChecked(v)\n        }}\n        checked={checked}\n      />\n    </div>\n  )\n};",
+          "template": [
+            "const Checked = function Render() {\n  const [checked, setChecked] = useState(true)\n  return (\n    <div>\n      <Switch\n        name=\"name\"\n        label=\"checked\"\n        onChange={(v) => {\n          setChecked(v)\n        }}\n        checked={checked}\n      />\n    </div>\n  )\n};"
+          ]
+        },
+        "react-switch--label": {
+          "id": "react-switch--label",
+          "name": "Label",
+          "snippet": "const Label = function Render() {\n  const [checked, setChecked] = useState(false)\n  return (\n    <div>\n      <Switch name=\"label\" checked={checked} onChange={setChecked}>\n        Label\n      </Switch>\n    </div>\n  )\n};",
+          "template": [
+            "const Label = function Render() {\n  const [checked, setChecked] = useState(false)\n  return (\n    <div>\n      <Switch name=\"label\" checked={checked} onChange={setChecked}>\n        Label\n      </Switch>\n    </div>\n  )\n};"
+          ]
+        },
+        "react-switch--disabled": {
+          "id": "react-switch--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = function Render() {\n  const [checked, setChecked] = useState(false)\n  return (\n    <div>\n      <Switch\n        name=\"disabled\"\n        checked={checked}\n        onChange={setChecked}\n        disabled\n      >\n        Label\n      </Switch>\n    </div>\n  )\n};",
+          "template": [
+            "const Disabled = function Render() {\n  const [checked, setChecked] = useState(false)\n  return (\n    <div>\n      <Switch\n        name=\"disabled\"\n        checked={checked}\n        onChange={setChecked}\n        disabled\n      >\n        Label\n      </Switch>\n    </div>\n  )\n};"
+          ]
+        },
+        "react-switch--token-v-2": {
+          "id": "react-switch--token-v-2",
+          "name": "Token V 2",
+          "snippet": "const TokenV2 = function Render() {\n  const [checked, setChecked] = useState(true)\n  return (\n    <div style={{ display: 'grid', gap: 16 }}>\n      <Switch name=\"token-v2-default\" checked={checked} onChange={setChecked}>\n        Label\n      </Switch>\n      <Switch name=\"token-v2-disabled\" checked disabled>\n        Disabled\n      </Switch>\n    </div>\n  )\n};",
+          "template": [
+            "const TokenV2 = function Render() {\n  const [checked, setChecked] = useState(true)\n  return (\n    <div style={{ display: 'grid', gap: 16 }}>\n      <Switch name=\"token-v2-default\" checked={checked} onChange={setChecked}>\n        Label\n      </Switch>\n      <Switch name=\"token-v2-disabled\" checked disabled>\n        Disabled\n      </Switch>\n    </div>\n  )\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,52 @@
+{
+  "components": {
+    "react-switch": {
+      "id": "react-switch",
+      "path": "./packages/react/src/components/Switch/index.story.tsx",
+      "name": "Switch",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Switch",
+        "exportName": "default",
+        "filePath": "packages/react/src/components/Switch/index.tsx",
+        "props": {
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(checked: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CharcoalSwitchProps",
+              "fileName": "packages/react/src/components/Switch/SwitchInput/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Switch/SwitchInput/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(checked: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(checked: boolean) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

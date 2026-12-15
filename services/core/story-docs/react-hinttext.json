@@ -1,0 +1,37 @@
+{
+  "components": {
+    "react-hinttext": {
+      "id": "react-hinttext",
+      "name": "HintText",
+      "path": "./packages/react/src/components/HintText/index.story.tsx",
+      "import": "import { HintText } from '@charcoal-ui/react';",
+      "stories": {
+        "react-hinttext--default": {
+          "id": "react-hinttext--default",
+          "name": "Default",
+          "snippet": "const Default = (props) => <HintText {...props} />;",
+          "template": [
+            "const Default = (props) => <HintText {...props} />;"
+          ]
+        },
+        "react-hinttext--narrow-width": {
+          "id": "react-hinttext--narrow-width",
+          "name": "Narrow Width",
+          "snippet": "const NarrowWidth = (props) => (\n  <div style={{ width: 200 }}>\n    <HintText {...props} />\n  </div>\n);",
+          "template": [
+            "const NarrowWidth = (props) => (\n  <div style={{ width: 200 }}>\n    <HintText {...props} />\n  </div>\n);"
+          ]
+        },
+        "react-hinttext--token-v-2": {
+          "id": "react-hinttext--token-v-2",
+          "name": "Token V 2",
+          "snippet": "const TokenV2 = () => (\n  <div style={{ display: 'grid', gap: 16, width: 320 }}>\n    <HintText context=\"section\">Section hint text</HintText>\n    <HintText context=\"page\">Page hint text</HintText>\n  </div>\n);",
+          "template": [
+            "const TokenV2 = () => (\n  <div style={{ display: 'grid', gap: 16, width: 320 }}>\n    <HintText context=\"section\">Section hint text</HintText>\n    <HintText context=\"page\">Page hint text</HintText>\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

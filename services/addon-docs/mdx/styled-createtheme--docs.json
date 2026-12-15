@@ -1,0 +1,18 @@
+{
+  "components": {
+    "styled-createtheme--docs": {
+      "id": "styled-createtheme--docs",
+      "name": "styled-createtheme--docs",
+      "docs": {
+        "styled-createtheme--docs": {
+          "id": "styled-createtheme--docs",
+          "name": "Docs",
+          "path": "./packages/styled/src/createTheme.mdx",
+          "title": "styled/createTheme",
+          "content": "import { Canvas, Meta } from '@storybook/addon-docs/blocks'\n\n<Meta title=\"styled/createTheme\" />\n\n# `createTheme`(`deprecated`)\n\nThe helper function for styled-components has a performance issue.\n\n```tsx\nimport styled from 'styled-components'\nimport { createTheme } from '@charcoal-ui/styled'\n\nexport const theme = createTheme(styled)\n\nexport const Preview = () => {\n  return (\n    <>\n      <Ex>brand</Ex>\n      <Ex2>hover or press me</Ex2>\n    </>\n  )\n}\nconst Ex = styled.p`\n  ${theme((o) => [o.bg.brand, o.font.text5, o.width.px(104), o.height.px(104)])}\n`\n\nconst Ex2 = styled.p`\n  ${theme((o) => [\n    o.bg.success.hover.press,\n    o.font.text5,\n    o.width.px(104),\n    o.height.px(104),\n  ])}\n`\n```\n",
+          "summary": "# `createTheme`(`deprecated`) The helper function for styled-components has a performance ..."
+        }
+      }
+    }
+  }
+}

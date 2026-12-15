@@ -1,0 +1,119 @@
+{
+  "components": {
+    "react-sandbox-textellipsis": {
+      "id": "react-sandbox-textellipsis",
+      "path": "./packages/react-sandbox/src/components/TextEllipsis/TextEllipsis.story.tsx",
+      "name": "TextEllipsis",
+      "description": "複数行のテキストに表示行数制限を設けて`...`で省略する",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TextEllipsis",
+        "exportName": "TextEllipsis",
+        "filePath": "packages/react-sandbox/src/components/TextEllipsis/index.tsx",
+        "props": {
+          "theme": {
+            "name": "theme",
+            "required": false,
+            "type": {
+              "name": "DefaultTheme"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WithOptionalTheme",
+              "fileName": "node_modules/.pnpm/@types+styled-components@5.1.34/node_modules/@types/styled-components/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@types+styled-components@5.1.34/node_modules/@types/styled-components/index.d.ts"
+              }
+            ]
+          },
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "string | ComponentClass<any, any> | FunctionComponent<any> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StyledComponentPropsWithAs",
+              "fileName": "node_modules/.pnpm/@types+styled-components@5.1.34/node_modules/@types/styled-components/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@types+styled-components@5.1.34/node_modules/@types/styled-components/index.d.ts"
+              }
+            ]
+          },
+          "forwardedAs": {
+            "name": "forwardedAs",
+            "required": false,
+            "type": {
+              "name": "string | ComponentClass<any, any> | FunctionComponent<any> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StyledComponentPropsWithAs",
+              "fileName": "node_modules/.pnpm/@types+styled-components@5.1.34/node_modules/@types/styled-components/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@types+styled-components@5.1.34/node_modules/@types/styled-components/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "theme": {
+          "name": "theme",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DefaultTheme"
+          },
+          "table": {
+            "type": {
+              "summary": "DefaultTheme"
+            }
+          }
+        },
+        "as": {
+          "name": "as",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | ComponentClass<any, any> | FunctionComponent<any> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | ComponentClass<any, any> | FunctionComponent<any> | undefined"
+            }
+          }
+        },
+        "forwardedAs": {
+          "name": "forwardedAs",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | ComponentClass<any, any> | FunctionComponent<any> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | ComponentClass<any, any> | FunctionComponent<any> | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

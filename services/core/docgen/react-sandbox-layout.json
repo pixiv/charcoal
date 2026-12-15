@@ -1,0 +1,224 @@
+{
+  "components": {
+    "react-sandbox-layout": {
+      "id": "react-sandbox-layout",
+      "path": "./packages/react-sandbox/src/components/Layout/index.story.tsx",
+      "name": "Layout",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Layout",
+        "exportName": "default",
+        "filePath": "packages/react-sandbox/src/components/Layout/index.tsx",
+        "props": {
+          "menu": {
+            "name": "menu",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/react-sandbox/src/components/Layout/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "packages/react-sandbox/src/components/Layout/index.tsx"
+              }
+            ]
+          },
+          "isHeaderTopMenu": {
+            "name": "isHeaderTopMenu",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/react-sandbox/src/components/Layout/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "packages/react-sandbox/src/components/Layout/index.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/react-sandbox/src/components/Layout/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "packages/react-sandbox/src/components/Layout/index.tsx"
+              }
+            ]
+          },
+          "header": {
+            "name": "header",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/react-sandbox/src/components/Layout/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "packages/react-sandbox/src/components/Layout/index.tsx"
+              }
+            ]
+          },
+          "wide": {
+            "name": "wide",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/react-sandbox/src/components/Layout/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "packages/react-sandbox/src/components/Layout/index.tsx"
+              }
+            ]
+          },
+          "center": {
+            "name": "center",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/react-sandbox/src/components/Layout/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "packages/react-sandbox/src/components/Layout/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "menu": {
+          "name": "menu",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "isHeaderTopMenu": {
+          "name": "isHeaderTopMenu",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "header": {
+          "name": "header",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "wide": {
+          "name": "wide",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "center": {
+          "name": "center",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

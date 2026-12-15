@@ -1,0 +1,545 @@
+{
+  "components": {
+    "react-dropdownselector": {
+      "id": "react-dropdownselector",
+      "path": "./packages/react/src/components/DropdownSelector/index.story.tsx",
+      "name": "DropdownSelector",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DropdownSelector",
+        "exportName": "default",
+        "filePath": "packages/react/src/components/DropdownSelector/index.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownSelectorProps",
+              "fileName": "packages/react/src/components/DropdownSelector/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/DropdownSelector/index.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownSelectorProps",
+              "fileName": "packages/react/src/components/DropdownSelector/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/DropdownSelector/index.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownSelectorProps",
+              "fileName": "packages/react/src/components/DropdownSelector/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/DropdownSelector/index.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownSelectorProps",
+              "fileName": "packages/react/src/components/DropdownSelector/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/DropdownSelector/index.tsx"
+              }
+            ]
+          },
+          "showLabel": {
+            "name": "showLabel",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DropdownSelectorProps",
+              "fileName": "packages/react/src/components/DropdownSelector/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/DropdownSelector/index.tsx"
+              }
+            ]
+          },
+          "invalid": {
+            "name": "invalid",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownSelectorProps",
+              "fileName": "packages/react/src/components/DropdownSelector/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/DropdownSelector/index.tsx"
+              }
+            ]
+          },
+          "assistiveText": {
+            "name": "assistiveText",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownSelectorProps",
+              "fileName": "packages/react/src/components/DropdownSelector/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/DropdownSelector/index.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownSelectorProps",
+              "fileName": "packages/react/src/components/DropdownSelector/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/DropdownSelector/index.tsx"
+              }
+            ]
+          },
+          "requiredText": {
+            "name": "requiredText",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownSelectorProps",
+              "fileName": "packages/react/src/components/DropdownSelector/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/DropdownSelector/index.tsx"
+              }
+            ]
+          },
+          "subLabel": {
+            "name": "subLabel",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownSelectorProps",
+              "fileName": "packages/react/src/components/DropdownSelector/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/DropdownSelector/index.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "the name of hidden `<select />`",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownSelectorProps",
+              "fileName": "packages/react/src/components/DropdownSelector/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/DropdownSelector/index.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "MenuListChildren"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownSelectorProps",
+              "fileName": "packages/react/src/components/DropdownSelector/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/DropdownSelector/index.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownSelectorProps",
+              "fileName": "packages/react/src/components/DropdownSelector/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/DropdownSelector/index.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownSelectorProps",
+              "fileName": "packages/react/src/components/DropdownSelector/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/DropdownSelector/index.tsx"
+              }
+            ]
+          },
+          "selectRef": {
+            "name": "selectRef",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLSelectElement> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownSelectorProps",
+              "fileName": "packages/react/src/components/DropdownSelector/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/DropdownSelector/index.tsx"
+              }
+            ]
+          },
+          "inertWorkaround": {
+            "name": "inertWorkaround",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "A tmp workaround for react-aria above 3.27.3 setting overlay element to inert and causing background to be clickable.\nThis may become default at next major.\nhttps://github.com/adobe/react-spectrum/pull/8796\nhttps://github.com/adobe/react-spectrum/issues/8784",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "packages/react/src/components/DropdownSelector/Popover/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/DropdownSelector/Popover/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "showLabel": {
+          "name": "showLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "invalid": {
+          "name": "invalid",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "assistiveText": {
+          "name": "assistiveText",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "requiredText": {
+          "name": "requiredText",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "subLabel": {
+          "name": "subLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "the name of hidden `<select />`",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "MenuListChildren"
+          },
+          "table": {
+            "type": {
+              "summary": "MenuListChildren"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "selectRef": {
+          "name": "selectRef",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLSelectElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLSelectElement> | undefined"
+            }
+          }
+        },
+        "inertWorkaround": {
+          "name": "inertWorkaround",
+          "description": "A tmp workaround for react-aria above 3.27.3 setting overlay element to inert and causing background to be clickable.\nThis may become default at next major.\nhttps://github.com/adobe/react-spectrum/pull/8796\nhttps://github.com/adobe/react-spectrum/issues/8784",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

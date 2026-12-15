@@ -1,0 +1,94 @@
+{
+  "components": {
+    "react-internals-listitem": {
+      "id": "react-internals-listitem",
+      "path": "./packages/react/src/components/DropdownSelector/ListItem/index.story.tsx",
+      "name": "ListItem",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ListItem",
+        "exportName": "default",
+        "filePath": "packages/react/src/components/DropdownSelector/ListItem/index.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ListItemProps",
+              "fileName": "packages/react/src/components/DropdownSelector/ListItem/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/DropdownSelector/ListItem/index.tsx"
+              }
+            ]
+          },
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"li\"",
+              "value": [
+                {
+                  "value": "\"li\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ListItemProps",
+              "fileName": "packages/react/src/components/DropdownSelector/ListItem/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/DropdownSelector/ListItem/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "as": {
+          "name": "as",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"li\"",
+            "name": "enum",
+            "value": [
+              "li"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"li\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

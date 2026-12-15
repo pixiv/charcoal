@@ -1,0 +1,21 @@
+{
+  "components": {
+    "react-internals-listitem": {
+      "id": "react-internals-listitem",
+      "name": "ListItem",
+      "path": "./packages/react/src/components/DropdownSelector/ListItem/index.story.tsx",
+      "import": "import { Icon, ListItem, Switch } from '@charcoal-ui/react';",
+      "stories": {
+        "react-internals-listitem--basic": {
+          "id": "react-internals-listitem--basic",
+          "name": "Basic",
+          "snippet": "const Basic = () => {\n  const [checked, setChecked] = useState(false)\n  const handleCheck = () => {\n    setChecked((v) => !v)\n  }\n  return (\n    <>\n      <ListItem>Item</ListItem>\n      <ListItem>\n        <Icon name=\"16/Add\" /> Add\n      </ListItem>\n      <ListItem as=\"a\" href=\"#\">\n        Normal Link\n      </ListItem>\n      <ListItem as={CustomLink} href=\"#\">\n        Custom Link\n      </ListItem>\n      <ListItem onClick={handleCheck}>\n        Switch\n        <div\n          style={{\n            marginLeft: 'auto',\n          }}\n        >\n          <Switch\n            label=\"hello\"\n            name=\"hello\"\n            onChange={handleCheck}\n            checked={checked}\n          />\n        </div>\n      </ListItem>\n    </>\n  )\n};",
+          "template": [
+            "const Basic = () => {\n  const [checked, setChecked] = useState(false)\n  const handleCheck = () => {\n    setChecked((v) => !v)\n  }\n  return (\n    <>\n      <ListItem>Item</ListItem>\n      <ListItem>\n        <Icon name=\"16/Add\" /> Add\n      </ListItem>\n      <ListItem as=\"a\" href=\"#\">\n        Normal Link\n      </ListItem>\n      <ListItem as={CustomLink} href=\"#\">\n        Custom Link\n      </ListItem>\n      <ListItem onClick={handleCheck}>\n        Switch\n        <div\n          style={{\n            marginLeft: 'auto',\n          }}\n        >\n          <Switch\n            label=\"hello\"\n            name=\"hello\"\n            onChange={handleCheck}\n            checked={checked}\n          />\n        </div>\n      </ListItem>\n    </>\n  )\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

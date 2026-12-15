@@ -1,0 +1,88 @@
+{
+  "components": {
+    "react-radio": {
+      "id": "react-radio",
+      "name": "Radio",
+      "path": "./packages/react/src/components/Radio/index.story.tsx",
+      "import": "import { Radio, RadioGroup } from '@charcoal-ui/react';",
+      "stories": {
+        "react-radio--default": {
+          "id": "react-radio--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const [value, setValue] = useState<Option>(options[0])\n\n  return (\n    <LayoutDiv>\n      <RadioGroup<Option>\n        name=\"default_story\"\n        label=\"default story\"\n        value={value}\n        onChange={setValue}\n      >\n        {options.map((option) => (\n          <Radio key={option} value={option}>\n            Value {option}\n          </Radio>\n        ))}\n      </RadioGroup>\n    </LayoutDiv>\n  )\n};",
+          "template": [
+            "const Default = () => {\n  const [value, setValue] = useState<Option>(options[0])\n\n  return (\n    <LayoutDiv>\n      <RadioGroup<Option>",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": "\n        name=\"default_story\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n        label=\"default story\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "label",
+                "value",
+                "onChange",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        value={value}\n        onChange={setValue}\n      >\n        {options.map((option) => (\n          <Radio key={option} value={option}>\n            Value {option}\n          </Radio>\n        ))}\n      </RadioGroup>\n    </LayoutDiv>\n  )\n};"
+          ]
+        },
+        "react-radio--disabled": {
+          "id": "react-radio--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = function Render() {\n  const [value, setValue] = useState<Option>(options[0])\n\n  return (\n    <LayoutDiv>\n      <RadioGroup<Option>\n        label=\"disabled_stroy\"\n        name=\"disabled story\"\n        value={value}\n        onChange={setValue}\n        disabled\n      >\n        {options.map((option) => (\n          <Radio key={option} value={option} disabled>\n            Value {option}\n          </Radio>\n        ))}\n      </RadioGroup>\n    </LayoutDiv>\n  )\n};",
+          "template": [
+            "const Disabled = function Render() {\n  const [value, setValue] = useState<Option>(options[0])\n\n  return (\n    <LayoutDiv>\n      <RadioGroup<Option>\n        label=\"disabled_stroy\"\n        name=\"disabled story\"\n        value={value}\n        onChange={setValue}\n        disabled\n      >\n        {options.map((option) => (\n          <Radio key={option} value={option} disabled>\n            Value {option}\n          </Radio>\n        ))}\n      </RadioGroup>\n    </LayoutDiv>\n  )\n};"
+          ]
+        },
+        "react-radio--partial-disabled": {
+          "id": "react-radio--partial-disabled",
+          "name": "Partial Disabled",
+          "snippet": "const PartialDisabled = function Render() {\n  const [value, setValue] = useState<Option>(options[0])\n\n  return (\n    <LayoutDiv>\n      <RadioGroup<Option>\n        name={'partial_disabled_story'}\n        label={'partial disabled story'}\n        value={value}\n        onChange={setValue}\n      >\n        {options.map((option) => (\n          <Radio key={option} value={option} disabled={option === '2'}>\n            Value {option}\n          </Radio>\n        ))}\n      </RadioGroup>\n    </LayoutDiv>\n  )\n};",
+          "template": [
+            "const PartialDisabled = function Render() {\n  const [value, setValue] = useState<Option>(options[0])\n\n  return (\n    <LayoutDiv>\n      <RadioGroup<Option>\n        name={'partial_disabled_story'}\n        label={'partial disabled story'}\n        value={value}\n        onChange={setValue}\n      >\n        {options.map((option) => (\n          <Radio key={option} value={option} disabled={option === '2'}>\n            Value {option}\n          </Radio>\n        ))}\n      </RadioGroup>\n    </LayoutDiv>\n  )\n};"
+          ]
+        },
+        "react-radio--readonly": {
+          "id": "react-radio--readonly",
+          "name": "Readonly",
+          "snippet": "const Readonly = function Render() {\n  const [value, setValue] = useState<Option>(options[0])\n\n  return (\n    <LayoutDiv>\n      <RadioGroup<Option>\n        name=\"readonly_story\"\n        label=\"readonly story\"\n        value={value}\n        onChange={setValue}\n        readonly\n      >\n        {options.map((option) => (\n          <Radio key={option} value={option}>\n            Value {option}\n          </Radio>\n        ))}\n      </RadioGroup>\n    </LayoutDiv>\n  )\n};",
+          "template": [
+            "const Readonly = function Render() {\n  const [value, setValue] = useState<Option>(options[0])\n\n  return (\n    <LayoutDiv>\n      <RadioGroup<Option>\n        name=\"readonly_story\"\n        label=\"readonly story\"\n        value={value}\n        onChange={setValue}\n        readonly\n      >\n        {options.map((option) => (\n          <Radio key={option} value={option}>\n            Value {option}\n          </Radio>\n        ))}\n      </RadioGroup>\n    </LayoutDiv>\n  )\n};"
+          ]
+        },
+        "react-radio--invalid": {
+          "id": "react-radio--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = function Render() {\n  const [value, setValue] = useState<Option>(options[0])\n\n  return (\n    <LayoutDiv>\n      <RadioGroup<Option>\n        name=\"invalid_story\"\n        label=\"invalid story\"\n        value={value}\n        onChange={setValue}\n        invalid\n      >\n        {options.map((option) => (\n          <Radio key={option} value={option}>\n            Value {option}\n          </Radio>\n        ))}\n      </RadioGroup>\n    </LayoutDiv>\n  )\n};",
+          "template": [
+            "const Invalid = function Render() {\n  const [value, setValue] = useState<Option>(options[0])\n\n  return (\n    <LayoutDiv>\n      <RadioGroup<Option>\n        name=\"invalid_story\"\n        label=\"invalid story\"\n        value={value}\n        onChange={setValue}\n        invalid\n      >\n        {options.map((option) => (\n          <Radio key={option} value={option}>\n            Value {option}\n          </Radio>\n        ))}\n      </RadioGroup>\n    </LayoutDiv>\n  )\n};"
+          ]
+        },
+        "react-radio--token-v-2": {
+          "id": "react-radio--token-v-2",
+          "name": "Token V 2",
+          "snippet": "const TokenV2 = function Render() {\n  const [defaultValue, setDefaultValue] = useState<Option>(options[0])\n  const [invalidValue, setInvalidValue] = useState<Option>(options[1])\n\n  return (\n    <LayoutDiv>\n      <RadioGroup<Option>\n        name=\"token_v2_default_story\"\n        label=\"default\"\n        value={defaultValue}\n        onChange={setDefaultValue}\n      >\n        {options.map((option) => (\n          <Radio key={option} value={option} disabled={option === '3'}>\n            Value {option}\n          </Radio>\n        ))}\n      </RadioGroup>\n      <RadioGroup<Option>\n        name=\"token_v2_invalid_story\"\n        label=\"invalid\"\n        value={invalidValue}\n        onChange={setInvalidValue}\n        invalid\n      >\n        {options.map((option) => (\n          <Radio key={option} value={option}>\n            Value {option}\n          </Radio>\n        ))}\n      </RadioGroup>\n    </LayoutDiv>\n  )\n};",
+          "template": [
+            "const TokenV2 = function Render() {\n  const [defaultValue, setDefaultValue] = useState<Option>(options[0])\n  const [invalidValue, setInvalidValue] = useState<Option>(options[1])\n\n  return (\n    <LayoutDiv>\n      <RadioGroup<Option>\n        name=\"token_v2_default_story\"\n        label=\"default\"\n        value={defaultValue}\n        onChange={setDefaultValue}\n      >\n        {options.map((option) => (\n          <Radio key={option} value={option} disabled={option === '3'}>\n            Value {option}\n          </Radio>\n        ))}\n      </RadioGroup>\n      <RadioGroup<Option>\n        name=\"token_v2_invalid_story\"\n        label=\"invalid\"\n        value={invalidValue}\n        onChange={setInvalidValue}\n        invalid\n      >\n        {options.map((option) => (\n          <Radio key={option} value={option}>\n            Value {option}\n          </Radio>\n        ))}\n      </RadioGroup>\n    </LayoutDiv>\n  )\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

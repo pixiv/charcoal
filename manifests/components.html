@@ -620,17 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">13/43 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">39/43 infos</a><span class="filter-pill ok" aria-disabled="true">224 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">11/224 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">31 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">8/43 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">40/43 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/43 without API description</a><span class="filter-pill ok" aria-disabled="true">224 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">11/224 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">31 docs ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
-    <div class="note err" style="margin-bottom: 16px;">
-              <strong>Performance warning:</strong> <code>react-docgen-typescript</code> took <strong>50.8s</strong> to generate the manifest. This delay applies every time the manifest is used by an agent. Consider switching to the faster <code>react-docgen</code> in your <code>main.ts</code>:
-              <pre><code>typescript: {
-  reactDocgen: 'react-docgen',
-}</code></pre>
-              <a href="https://storybook.js.org/docs/api/main-config/main-config-typescript#reactdocgen" target="_blank">Learn more</a>
+    <div class="note ok" style="margin-bottom: 16px;">
+              Using <code>react-component-meta</code>. Generation took <strong>0.0s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -678,13 +674,9 @@
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-  2 | import { MyTheme, myTheme } from &#39;./storyHelper&#39;
-  3 |
+packages/styled/src/addThemeUtils.story.tsx: (4:0)
 &gt; 4 | export default {
     | ^
-  5 |   title: &#39;styled/addThemeUtils&#39;,
-  6 | }
-  7 |
 
 ./packages/styled/src/addThemeUtils.story.tsx:
 import styled, { ThemeProvider } from &#39;styled-components&#39;
@@ -878,7 +870,7 @@ const StyledButton = styled.button`
 <article
   id="react-button"
   class="card 
-  has-error
+  no-error
   has-info
   no-story-error
   no-story-warning
@@ -888,9 +880,9 @@ const StyledButton = styled.button`
   aria-label="Button">
   <div class="head">
     <div class="title">
-      <h2><span class="status-dot dot-err"></span> Button</h2>
+      <h2><span class="status-dot dot-ok"></span> Button</h2>
       <div class="badges">
-        <label for="c-1-react-button-err" class="badge err as-toggle">API error</label>
+        <label for="c-1-react-button-props" class="badge ok as-toggle">6 prop types</label>
         <label for="c-1-react-button-info" class="badge info as-toggle">1 info</label>
         <label for="c-1-react-button-stories" class="badge ok as-toggle">18 stories</label>
         
@@ -904,23 +896,15 @@ const StyledButton = styled.button`
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-1-react-button-err" class="tg tg-err" type="checkbox" hidden />
+  
   <input id="c-1-react-button-info" class="tg tg-info" type="checkbox" hidden />
   <input id="c-1-react-button-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  
+  <input id="c-1-react-button-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
-        <div class="panel panel-err">
-          
-    <div class="note err">
-      <div class="note-title">API error</div>
-      <div class="note-body"><pre><code>File: /home/runner/work/charcoal/charcoal/packages/react/src/components/Button/index.tsx
-react-docgen-typescript did not return any component docs for this file.</code></pre></div>
-    </div>
-        </div>
     
         <div class="panel panel-info">
           
@@ -930,6 +914,30 @@ react-docgen-typescript did not return any component docs for this file.</code><
     </div>
         </div>
     
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">6 prop types</span>
+            </div>
+            <pre><code>Component: packages/react/src/components/Button/index.tsx::default</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>children?: ReactNode
+
+/**
+ * The component used for root element.
+ */
+component?: &quot;button&quot;
+
+fullWidth?: boolean
+
+isActive?: boolean
+
+size?: &quot;S&quot; | &quot;M&quot;
+
+variant?: &quot;Primary&quot; | &quot;Default&quot; | &quot;Overlay&quot; | &quot;Danger&quot; | &quot;Navigation&quot;</code></pre>
+          </div>
+        </div>
     
         <div class="panel panel-stories">
           
@@ -1283,56 +1291,50 @@ react-docgen-typescript did not return any component docs for this file.</code><
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
-              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
               <span class="badge ok">20 prop types</span>
             </div>
-            <pre><code>Component: packages/react/src/components/Carousel/index.tsx::Carousel</code></pre>
+            <pre><code>Component: packages/react/src/components/Carousel/index.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>autoplay?: boolean | Readonly&lt;{ interval?: number; pauseOnHover?: boolean; }&gt; | undefined
+            <pre><code>autoplay?: boolean | Readonly&lt;{ interval?: number | undefined; pauseOnHover?: boolean | undefined; }&gt; | undefined
 
 centerItem?: number
 
+children: ReactNode
+
 className?: string
 
-css?: CSSProp&lt;DefaultTheme&gt; | ThemeProp&lt;DefaultTheme&gt;
-
-defaultScroll?: Readonly&lt;{ align?: ScrollAlign; offset?: number; }&gt; | undefined
+defaultScroll?: Readonly&lt;{ align?: ScrollAlign | undefined; offset?: number | undefined; }&gt; = {}
 
 fullWidth?: boolean = false
 
-gap?: string | number
+gap?: string | number | undefined
 
 hasGradient?: boolean = false
 
 indicator?: boolean
 
-key?: Key | null
+key?: Key | null | undefined
 
 loop?: boolean = false
 
 navigationButtons?: boolean
 
-onChange?: ((e: Readonly&lt;{ index: number; source: CarouselChangeSource; }&gt;) =&gt; void)
+onChange?: (e: Readonly&lt;{ index: number; source: CarouselChangeSource; }&gt;) =&gt; void
 
-onResize?: ((width: number) =&gt; void)
+onResize?: (width: number) =&gt; void
 
-onScroll?: ((left: number) =&gt; void)
+onScroll?: (left: number) =&gt; void
 
-onScrollStateChange?: ((canScroll: boolean) =&gt; void)
+onScrollStateChange?: (canScroll: boolean) =&gt; void
 
-/**
- * Allows getting a ref to the component instance.
- * Once the component unmounts, React will set `ref.current` to `null`
- * (or call the ref with `null` if you passed a callback ref).
- * @see {@link https://react.dev/learn/referencing-values-with-refs#refs-and-the-dom React Docs}
- */
-ref?: LegacyRef&lt;CarouselHandlerRef&gt;
+ref?: ((instance: CarouselHandlerRef | null) =&gt; void) | RefObject&lt;CarouselHandlerRef&gt; | null | undefined
 
-scrollSnap?: Readonly&lt;{ type?: ScrollSnapType; align?: ScrollSnapAlign; }&gt; | undefined
+scrollSnap?: Readonly&lt;{ type?: ScrollSnapType | undefined; align?: ScrollSnapAlign | undefined; }&gt;
 
-scrollStep?: ScrollStep = 0.75
+scrollStep?: ScrollStep | undefined = 0.75
 
-size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
+size?: &quot;S&quot; | &quot;M&quot; = &#39;M&#39;</code></pre>
           </div>
         </div>
     
@@ -1355,7 +1357,17 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
               </div>
               
               
-              <pre><code>const SizeM = () =&gt; &lt;Carousel size=&quot;M&quot; hasGradient={false} fullWidth={false} scrollStep={0.75} gap={24}&gt;{makeSampleImages({ width: 280, height: 210 })}&lt;/Carousel&gt;;</code></pre>
+              <pre><code>const SizeM = () =&gt; (
+  &lt;Carousel
+    size=&quot;M&quot;
+    hasGradient={false}
+    fullWidth={false}
+    scrollStep={0.75}
+    gap={24}
+  &gt;
+    {makeSampleImages({ width: 280, height: 210 })}
+  &lt;/Carousel&gt;
+);</code></pre>
               <div class="snippet-warning">Incomplete snippet: `makeSampleImages` could not be resolved statically.</div>
             </div>
             <div class="note ok">
@@ -1365,7 +1377,17 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
               </div>
               
               
-              <pre><code>const SizeS = () =&gt; &lt;Carousel size=&quot;S&quot; hasGradient={false} fullWidth={false} scrollStep={0.75} gap={0}&gt;{makeSampleImages({ width: &#39;100%&#39;, height: &#39;100%&#39; })}&lt;/Carousel&gt;;</code></pre>
+              <pre><code>const SizeS = () =&gt; (
+  &lt;Carousel
+    size=&quot;S&quot;
+    hasGradient={false}
+    fullWidth={false}
+    scrollStep={0.75}
+    gap={0}
+  &gt;
+    {makeSampleImages({ width: &#39;100%&#39;, height: &#39;100%&#39; })}
+  &lt;/Carousel&gt;
+);</code></pre>
               <div class="snippet-warning">Incomplete snippet: `makeSampleImages` could not be resolved statically.</div>
             </div>
             <div class="note ok">
@@ -1375,7 +1397,11 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
               </div>
               
               
-              <pre><code>const WithGradient = () =&gt; &lt;Carousel size=&quot;M&quot; hasGradient fullWidth={false} scrollStep={0.75} gap={24}&gt;{makeSampleImages({ width: 280, height: 210 })}&lt;/Carousel&gt;;</code></pre>
+              <pre><code>const WithGradient = () =&gt; (
+  &lt;Carousel size=&quot;M&quot; hasGradient fullWidth={false} scrollStep={0.75} gap={24}&gt;
+    {makeSampleImages({ width: 280, height: 210 })}
+  &lt;/Carousel&gt;
+);</code></pre>
               <div class="snippet-warning">Incomplete snippet: `makeSampleImages` could not be resolved statically.</div>
             </div>
             <div class="note ok">
@@ -1385,7 +1411,11 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
               </div>
               
               
-              <pre><code>const FullWidth = () =&gt; &lt;Carousel size=&quot;M&quot; hasGradient={false} fullWidth scrollStep={0.75} gap={24}&gt;{makeSampleImages({ width: 280, height: 210 })}&lt;/Carousel&gt;;</code></pre>
+              <pre><code>const FullWidth = () =&gt; (
+  &lt;Carousel size=&quot;M&quot; hasGradient={false} fullWidth scrollStep={0.75} gap={24}&gt;
+    {makeSampleImages({ width: 280, height: 210 })}
+  &lt;/Carousel&gt;
+);</code></pre>
               <div class="snippet-warning">Incomplete snippet: `makeSampleImages` could not be resolved statically.</div>
             </div>
             <div class="note ok">
@@ -1395,13 +1425,18 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
               </div>
               
               
-              <pre><code>const NavigationButtonsOnSizeS = () =&gt; &lt;Carousel
+              <pre><code>const NavigationButtonsOnSizeS = () =&gt; (
+  &lt;Carousel
     size=&quot;S&quot;
     hasGradient={false}
     fullWidth={false}
     scrollStep={0.75}
     gap={0}
-    navigationButtons&gt;{makeSampleImages({ width: &#39;100%&#39;, height: &#39;100%&#39; })}&lt;/Carousel&gt;;</code></pre>
+    navigationButtons
+  &gt;
+    {makeSampleImages({ width: &#39;100%&#39;, height: &#39;100%&#39; })}
+  &lt;/Carousel&gt;
+);</code></pre>
               <div class="snippet-warning">Incomplete snippet: `makeSampleImages` could not be resolved statically.</div>
             </div>
             <div class="note ok">
@@ -1411,13 +1446,18 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
               </div>
               
               
-              <pre><code>const IndicatorOnSizeM = () =&gt; &lt;Carousel
+              <pre><code>const IndicatorOnSizeM = () =&gt; (
+  &lt;Carousel
     size=&quot;M&quot;
     hasGradient={false}
     fullWidth={false}
     scrollStep={0.75}
     gap={24}
-    indicator&gt;{makeSampleImages({ width: 280, height: 210 })}&lt;/Carousel&gt;;</code></pre>
+    indicator
+  &gt;
+    {makeSampleImages({ width: 280, height: 210 })}
+  &lt;/Carousel&gt;
+);</code></pre>
               <div class="snippet-warning">Incomplete snippet: `makeSampleImages` could not be resolved statically.</div>
             </div>
             <div class="note ok">
@@ -1427,13 +1467,16 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
               </div>
               
               
-              <pre><code>const DefaultScrollCenter = () =&gt; &lt;Carousel
+              <pre><code>const DefaultScrollCenter = () =&gt; (
+  &lt;Carousel
     size=&quot;M&quot;
     hasGradient={false}
     fullWidth={false}
     scrollStep={0.75}
     gap={24}
-    defaultScroll={{ align: &#39;center&#39; }}&gt;{Array.from({ length: 20 }, (_, i) =&gt; (
+    defaultScroll={{ align: &#39;center&#39; }}
+  &gt;
+    {Array.from({ length: 20 }, (_, i) =&gt; (
       &lt;div
         key={`num-${i + 1}`}
         style={{
@@ -1450,7 +1493,9 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
       &gt;
         {i + 1}
       &lt;/div&gt;
-    ))}&lt;/Carousel&gt;;</code></pre>
+    ))}
+  &lt;/Carousel&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -1460,13 +1505,16 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
               </div>
               
               
-              <pre><code>const DefaultScrollRight = () =&gt; &lt;Carousel
+              <pre><code>const DefaultScrollRight = () =&gt; (
+  &lt;Carousel
     size=&quot;M&quot;
     hasGradient={false}
     fullWidth={false}
     scrollStep={0.75}
     gap={24}
-    defaultScroll={{ align: &#39;right&#39; }}&gt;{Array.from({ length: 20 }, (_, i) =&gt; (
+    defaultScroll={{ align: &#39;right&#39; }}
+  &gt;
+    {Array.from({ length: 20 }, (_, i) =&gt; (
       &lt;div
         key={`num-${i + 1}`}
         style={{
@@ -1483,7 +1531,9 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
       &gt;
         {i + 1}
       &lt;/div&gt;
-    ))}&lt;/Carousel&gt;;</code></pre>
+    ))}
+  &lt;/Carousel&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -1493,13 +1543,18 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
               </div>
               
               
-              <pre><code>const DefaultScrollCenterAsyncImages = () =&gt; &lt;Carousel
+              <pre><code>const DefaultScrollCenterAsyncImages = () =&gt; (
+  &lt;Carousel
     size=&quot;M&quot;
     hasGradient={false}
     fullWidth={false}
     scrollStep={0.75}
     gap={24}
-    defaultScroll={{ align: &#39;center&#39; }}&gt;{makeSampleImages({ width: 280, height: 210 })}&lt;/Carousel&gt;;</code></pre>
+    defaultScroll={{ align: &#39;center&#39; }}
+  &gt;
+    {makeSampleImages({ width: 280, height: 210 })}
+  &lt;/Carousel&gt;
+);</code></pre>
               <div class="snippet-warning">Incomplete snippet: `makeSampleImages` could not be resolved statically.</div>
             </div>
             <div class="note ok">
@@ -1509,7 +1564,9 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
               </div>
               
               
-              <pre><code>const GradientOnDarkContent = () =&gt; &lt;Carousel size=&quot;M&quot; hasGradient fullWidth={false} scrollStep={0.75} gap={24}&gt;{Array.from({ length: 10 }, (_, i) =&gt; (
+              <pre><code>const GradientOnDarkContent = () =&gt; (
+  &lt;Carousel size=&quot;M&quot; hasGradient fullWidth={false} scrollStep={0.75} gap={24}&gt;
+    {Array.from({ length: 10 }, (_, i) =&gt; (
       &lt;div
         key={`dark-${i + 1}`}
         style={{
@@ -1526,7 +1583,9 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
       &gt;
         {i + 1}
       &lt;/div&gt;
-    ))}&lt;/Carousel&gt;;</code></pre>
+    ))}
+  &lt;/Carousel&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -1536,12 +1595,15 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
               </div>
               
               
-              <pre><code>const ScrollStepFunction = () =&gt; &lt;Carousel
+              <pre><code>const ScrollStepFunction = () =&gt; (
+  &lt;Carousel
     size=&quot;M&quot;
     hasGradient={false}
     fullWidth={false}
     scrollStep={({ clientWidth }) =&gt; clientWidth - 48}
-    gap={24}&gt;{Array.from({ length: 20 }, (_, i) =&gt; (
+    gap={24}
+  &gt;
+    {Array.from({ length: 20 }, (_, i) =&gt; (
       &lt;div
         key={`num-${i + 1}`}
         style={{
@@ -1558,7 +1620,9 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
       &gt;
         {i + 1}
       &lt;/div&gt;
-    ))}&lt;/Carousel&gt;;</code></pre>
+    ))}
+  &lt;/Carousel&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -1568,13 +1632,16 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
               </div>
               
               
-              <pre><code>const ScrollSnapPerItem = () =&gt; &lt;Carousel
+              <pre><code>const ScrollSnapPerItem = () =&gt; (
+  &lt;Carousel
     size=&quot;M&quot;
     hasGradient={false}
     fullWidth={false}
     scrollStep={0.75}
     gap={24}
-    scrollSnap={{ type: &#39;mandatory&#39;, align: &#39;start&#39; }}&gt;{Array.from({ length: 20 }, (_, i) =&gt; (
+    scrollSnap={{ type: &#39;mandatory&#39;, align: &#39;start&#39; }}
+  &gt;
+    {Array.from({ length: 20 }, (_, i) =&gt; (
       &lt;div
         key={`num-${i + 1}`}
         style={{
@@ -1591,7 +1658,9 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
       &gt;
         {i + 1}
       &lt;/div&gt;
-    ))}&lt;/Carousel&gt;;</code></pre>
+    ))}
+  &lt;/Carousel&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -1601,7 +1670,8 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
               </div>
               
               
-              <pre><code>const LoopCenterFirstItem = () =&gt; &lt;Carousel
+              <pre><code>const LoopCenterFirstItem = () =&gt; (
+  &lt;Carousel
     size=&quot;M&quot;
     hasGradient={false}
     fullWidth={false}
@@ -1609,7 +1679,9 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
     gap={24}
     loop
     centerItem={0}
-    indicator&gt;{Array.from({ length: 20 }, (_, i) =&gt; (
+    indicator
+  &gt;
+    {Array.from({ length: 20 }, (_, i) =&gt; (
       &lt;div
         key={`num-${i + 1}`}
         style={{
@@ -1626,7 +1698,9 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
       &gt;
         {i + 1}
       &lt;/div&gt;
-    ))}&lt;/Carousel&gt;;</code></pre>
+    ))}
+  &lt;/Carousel&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -1636,13 +1710,16 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
               </div>
               
               
-              <pre><code>const LoopWithoutCenterItem = () =&gt; &lt;Carousel
+              <pre><code>const LoopWithoutCenterItem = () =&gt; (
+  &lt;Carousel
     size=&quot;M&quot;
     hasGradient={false}
     fullWidth={false}
     scrollStep={0.75}
     gap={24}
-    loop&gt;{Array.from({ length: 20 }, (_, i) =&gt; (
+    loop
+  &gt;
+    {Array.from({ length: 20 }, (_, i) =&gt; (
       &lt;div
         key={`num-${i + 1}`}
         style={{
@@ -1659,7 +1736,9 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
       &gt;
         {i + 1}
       &lt;/div&gt;
-    ))}&lt;/Carousel&gt;;</code></pre>
+    ))}
+  &lt;/Carousel&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -1669,13 +1748,18 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
               </div>
               
               
-              <pre><code>const LoopSizeS = () =&gt; &lt;Carousel
+              <pre><code>const LoopSizeS = () =&gt; (
+  &lt;Carousel
     size=&quot;S&quot;
     hasGradient={false}
     fullWidth={false}
     scrollStep={0.75}
     gap={0}
-    loop&gt;{makeSampleImages({ width: &#39;100%&#39;, height: &#39;100%&#39; })}&lt;/Carousel&gt;;</code></pre>
+    loop
+  &gt;
+    {makeSampleImages({ width: &#39;100%&#39;, height: &#39;100%&#39; })}
+  &lt;/Carousel&gt;
+);</code></pre>
               <div class="snippet-warning">Incomplete snippet: `makeSampleImages` could not be resolved statically.</div>
             </div>
             <div class="note ok">
@@ -1685,7 +1769,8 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
               </div>
               
               
-              <pre><code>const LoopBanner = () =&gt; &lt;Carousel
+              <pre><code>const LoopBanner = () =&gt; (
+  &lt;Carousel
     size=&quot;M&quot;
     hasGradient={false}
     fullWidth={false}
@@ -1694,7 +1779,9 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
     loop
     centerItem={0}
     indicator
-    scrollSnap={{ type: &#39;mandatory&#39;, align: &#39;center&#39; }}&gt;{Array.from({ length: 5 }, (_, i) =&gt; (
+    scrollSnap={{ type: &#39;mandatory&#39;, align: &#39;center&#39; }}
+  &gt;
+    {Array.from({ length: 5 }, (_, i) =&gt; (
       &lt;div
         key={`banner-${i + 1}`}
         style={{
@@ -1711,7 +1798,9 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
       &gt;
         Banner {i + 1}
       &lt;/div&gt;
-    ))}&lt;/Carousel&gt;;</code></pre>
+    ))}
+  &lt;/Carousel&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -1722,14 +1811,17 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
               
               
               <pre><code>const LoopClickableSlides = () =&gt; &lt;LoopClickableSlidesDemo
-    size=&quot;M&quot;
-    hasGradient={false}
-    fullWidth
-    scrollStep={0.75}
-    gap={24}
-    loop
-    centerItem={0}
-    scrollSnap={{ type: &#39;proximity&#39;, align: &#39;center&#39; }}&gt;{makeSampleImages({ width: 280, height: 210 })}&lt;/LoopClickableSlidesDemo&gt;;</code></pre>
+  size=&quot;M&quot;
+  hasGradient={false}
+  fullWidth
+  scrollStep={0.75}
+  gap={24}
+  loop
+  centerItem={0}
+  scrollSnap={{ type: &#39;proximity&#39;, align: &#39;center&#39; }}
+&gt;
+  {makeSampleImages({ width: 280, height: 210 })}
+&lt;/LoopClickableSlidesDemo&gt;;</code></pre>
               <div class="snippet-warning">Incomplete snippet: `makeSampleImages` could not be resolved statically.</div>
             </div>
             <div class="note ok">
@@ -1739,14 +1831,19 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
               </div>
               
               
-              <pre><code>const LoopAutoplay = () =&gt; &lt;Carousel
+              <pre><code>const LoopAutoplay = () =&gt; (
+  &lt;Carousel
     size=&quot;S&quot;
     hasGradient={false}
     fullWidth={false}
     scrollStep={0.75}
     gap={0}
     loop
-    autoplay={{ interval: 5000 }}&gt;{makeSampleImages({ width: &#39;100%&#39;, height: &#39;100%&#39; })}&lt;/Carousel&gt;;</code></pre>
+    autoplay={{ interval: 5000 }}
+  &gt;
+    {makeSampleImages({ width: &#39;100%&#39;, height: &#39;100%&#39; })}
+  &lt;/Carousel&gt;
+);</code></pre>
               <div class="snippet-warning">Incomplete snippet: `makeSampleImages` could not be resolved statically.</div>
             </div>
             <div class="note ok">
@@ -1756,14 +1853,19 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
               </div>
               
               
-              <pre><code>const AllControls = () =&gt; &lt;Carousel
+              <pre><code>const AllControls = () =&gt; (
+  &lt;Carousel
     size=&quot;M&quot;
     hasGradient
     fullWidth={false}
     scrollStep={0.75}
     gap={24}
     navigationButtons
-    indicator&gt;{makeSampleImages({ width: 280, height: 210 })}&lt;/Carousel&gt;;</code></pre>
+    indicator
+  &gt;
+    {makeSampleImages({ width: 280, height: 210 })}
+  &lt;/Carousel&gt;
+);</code></pre>
               <div class="snippet-warning">Incomplete snippet: `makeSampleImages` could not be resolved statically.</div>
             </div>
         </div>
@@ -1786,7 +1888,7 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Carousel</h2>
       <div class="badges">
-        <label for="c-3-react-sandbox-carousel-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-3-react-sandbox-carousel-props" class="badge ok as-toggle">12 prop types</label>
         <label for="c-3-react-sandbox-carousel-info" class="badge info as-toggle">1 info</label>
         <label for="c-3-react-sandbox-carousel-stories" class="badge ok as-toggle">1 story</label>
         
@@ -1821,10 +1923,10 @@ size?: &quot;S&quot; | &quot;M&quot; = M</code></pre>
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
-              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
-              <span class="badge ok">11 prop types</span>
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">12 prop types</span>
             </div>
-            <pre><code>Component: packages/react-sandbox/src/components/Carousel/index.tsx::Carousel</code></pre>
+            <pre><code>Component: packages/react-sandbox/src/components/Carousel/index.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>bottomOffset?: number = 0
 
@@ -1834,17 +1936,19 @@ buttonPadding?: number = 16
 
 centerItems?: boolean
 
-defaultScroll?: ScrollProps
+children: ReactNode
+
+defaultScroll?: ScrollProps = {}
 
 fadeInGradient?: boolean
 
 hasGradient?: boolean
 
-onResize?: ((width: number) =&gt; void)
+onResize?: (width: number) =&gt; void
 
-onScroll?: ((left: number) =&gt; void)
+onScroll?: (left: number) =&gt; void
 
-onScrollStateChange?: ((canScroll: boolean) =&gt; void)
+onScrollStateChange?: (canScroll: boolean) =&gt; void
 
 scrollAmountCoef?: number = 0.75</code></pre>
           </div>
@@ -1913,7 +2017,7 @@ scrollAmountCoef?: number = 0.75</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Checkbox</h2>
       <div class="badges">
-        <label for="c-4-react-checkbox-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-4-react-checkbox-props" class="badge ok as-toggle">3 prop types</label>
         <label for="c-4-react-checkbox-info" class="badge info as-toggle">1 info</label>
         <label for="c-4-react-checkbox-stories" class="badge ok as-toggle">7 stories</label>
         
@@ -1948,16 +2052,14 @@ scrollAmountCoef?: number = 0.75</code></pre>
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
-              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
-              <span class="badge ok">4 prop types</span>
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">3 prop types</span>
             </div>
-            <pre><code>Component: packages/react/src/components/Checkbox/index.tsx::Checkbox</code></pre>
+            <pre><code>Component: packages/react/src/components/Checkbox/index.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>css?: CSSProp&lt;DefaultTheme&gt; | ThemeProp&lt;DefaultTheme&gt;
+            <pre><code>invalid?: boolean
 
-invalid?: boolean
-
-onChange?: ((checked: boolean) =&gt; void)
+onChange?: (checked: boolean) =&gt; void
 
 rounded?: boolean</code></pre>
           </div>
@@ -2107,7 +2209,7 @@ rounded?: boolean</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> CheckboxInput</h2>
       <div class="badges">
-        <label for="c-5-react-internals-checkboxinput-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-5-react-internals-checkboxinput-props" class="badge ok as-toggle">3 prop types</label>
         <label for="c-5-react-internals-checkboxinput-info" class="badge info as-toggle">1 info</label>
         <label for="c-5-react-internals-checkboxinput-stories" class="badge ok as-toggle">5 stories</label>
         
@@ -2142,16 +2244,14 @@ rounded?: boolean</code></pre>
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
-              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
-              <span class="badge ok">4 prop types</span>
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">3 prop types</span>
             </div>
-            <pre><code>Component: packages/react/src/components/Checkbox/CheckboxInput/index.tsx::CheckboxInput</code></pre>
+            <pre><code>Component: packages/react/src/components/Checkbox/CheckboxInput/index.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>css?: CSSProp&lt;DefaultTheme&gt; | ThemeProp&lt;DefaultTheme&gt;
+            <pre><code>invalid?: boolean
 
-invalid?: boolean
-
-onChange?: ((checked: boolean) =&gt; void)
+onChange?: (checked: boolean) =&gt; void
 
 rounded?: boolean</code></pre>
           </div>
@@ -2177,7 +2277,7 @@ rounded?: boolean</code></pre>
               
               
               <pre><code>const Default = () =&gt; {
-    return &lt;CheckboxInput /&gt;;
+  return &lt;CheckboxInput /&gt;
 };</code></pre>
               
             </div>
@@ -2247,7 +2347,7 @@ rounded?: boolean</code></pre>
 <article
   id="react-clickable"
   class="card 
-  has-error
+  no-error
   has-info
   no-story-error
   no-story-warning
@@ -2257,9 +2357,9 @@ rounded?: boolean</code></pre>
   aria-label="Clickable">
   <div class="head">
     <div class="title">
-      <h2><span class="status-dot dot-err"></span> Clickable</h2>
+      <h2><span class="status-dot dot-ok"></span> Clickable</h2>
       <div class="badges">
-        <label for="c-6-react-clickable-err" class="badge err as-toggle">API error</label>
+        <label for="c-6-react-clickable-props" class="badge ok as-toggle">2 prop types</label>
         <label for="c-6-react-clickable-info" class="badge info as-toggle">1 info</label>
         <label for="c-6-react-clickable-stories" class="badge ok as-toggle">3 stories</label>
         
@@ -2273,23 +2373,15 @@ rounded?: boolean</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-6-react-clickable-err" class="tg tg-err" type="checkbox" hidden />
+  
   <input id="c-6-react-clickable-info" class="tg tg-info" type="checkbox" hidden />
   <input id="c-6-react-clickable-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  
+  <input id="c-6-react-clickable-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
-        <div class="panel panel-err">
-          
-    <div class="note err">
-      <div class="note-title">API error</div>
-      <div class="note-body"><pre><code>File: /home/runner/work/charcoal/charcoal/packages/react/src/components/Clickable/index.tsx
-react-docgen-typescript did not return any component docs for this file.</code></pre></div>
-    </div>
-        </div>
     
         <div class="panel panel-info">
           
@@ -2299,6 +2391,22 @@ react-docgen-typescript did not return any component docs for this file.</code><
     </div>
         </div>
     
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">2 prop types</span>
+            </div>
+            <pre><code>Component: packages/react/src/components/Clickable/index.tsx::default</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>children?: ReactNode
+
+/**
+ * The component used for root element.
+ */
+component?: &quot;button&quot;</code></pre>
+          </div>
+        </div>
     
         <div class="panel panel-stories">
           
@@ -2401,13 +2509,9 @@ react-docgen-typescript did not return any component docs for this file.</code><
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-  4 | import { JSX } from &#39;react&#39;
-  5 |
+packages/icons/css/v1/index.story.tsx: (6:0)
 &gt; 6 | export default {
     | ^
-  7 |   title: &#39;Icons/v1/css&#39;,
-  8 |   parameters: {
-  9 |     storyshots: {
 
 ./packages/icons/css/v1/index.story.tsx:
 /* eslint-disable */
@@ -7877,13 +7981,9 @@ export const Default = {
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-  4 | import { JSX } from &#39;react&#39;
-  5 |
+packages/icons/css/v2/index.story.tsx: (6:0)
 &gt; 6 | export default {
     | ^
-  7 |   title: &#39;Icons/v2/css&#39;,
-  8 |   parameters: {
-  9 |     storyshots: {
 
 ./packages/icons/css/v2/index.story.tsx:
 /* eslint-disable */
@@ -17519,7 +17619,7 @@ export const Default = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DropdownSelector</h2>
       <div class="badges">
-        <label for="c-9-react-dropdownselector-props" class="badge ok as-toggle">15 prop types</label>
+        <label for="c-9-react-dropdownselector-props" class="badge ok as-toggle">16 prop types</label>
         <label for="c-9-react-dropdownselector-info" class="badge info as-toggle">1 info</label>
         <label for="c-9-react-dropdownselector-stories" class="badge ok as-toggle">18 stories</label>
         
@@ -17554,12 +17654,14 @@ export const Default = {
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
-              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
-              <span class="badge ok">15 prop types</span>
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">16 prop types</span>
             </div>
-            <pre><code>Component: packages/react/src/components/DropdownSelector/index.tsx::DropdownSelector</code></pre>
+            <pre><code>Component: packages/react/src/components/DropdownSelector/index.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>assistiveText?: string
+
+children: MenuListChildren
 
 className?: string
 
@@ -17590,7 +17692,7 @@ required?: boolean
 
 requiredText?: string
 
-selectRef?: Ref&lt;HTMLSelectElement&gt;
+selectRef?: Ref&lt;HTMLSelectElement&gt; | undefined
 
 showLabel?: boolean = false
 
@@ -17630,18 +17732,21 @@ value: string</code></pre>
               </div>
               
               
-              <pre><code>const Default = args =&gt; {
-    const [selected, setSelected] = useState(&#39;&#39;)
+              <pre><code>const Default = (args) =&gt; {
+  const [selected, setSelected] = useState(&#39;&#39;)
 
-    return (
-        &lt;div style={{ width: 288 }}&gt;
-            &lt;DropdownSelector onChange={setSelected} value={args.value ? args.value : selected}&gt;
-                &lt;DropdownMenuItem value=&quot;1&quot;&gt;Option 1&lt;/DropdownMenuItem&gt;
-                &lt;DropdownMenuItem value=&quot;2&quot;&gt;Option 2&lt;/DropdownMenuItem&gt;
-                &lt;DropdownMenuItem value=&quot;3&quot;&gt;Option 3&lt;/DropdownMenuItem&gt;
-            &lt;/DropdownSelector&gt;
-        &lt;/div&gt;
-    );
+  return (
+    &lt;div style={{ width: 288 }}&gt;
+      &lt;DropdownSelector
+        onChange={setSelected}
+        value={args.value ? args.value : selected}
+      &gt;
+        &lt;DropdownMenuItem value=&quot;1&quot;&gt;Option 1&lt;/DropdownMenuItem&gt;
+        &lt;DropdownMenuItem value=&quot;2&quot;&gt;Option 2&lt;/DropdownMenuItem&gt;
+        &lt;DropdownMenuItem value=&quot;3&quot;&gt;Option 3&lt;/DropdownMenuItem&gt;
+      &lt;/DropdownSelector&gt;
+    &lt;/div&gt;
+  )
 };</code></pre>
               
             </div>
@@ -17864,29 +17969,33 @@ value: string</code></pre>
               
               
               <pre><code>const LongNames = () =&gt; {
-    const [selected, setSelected] = useState(&#39;1&#39;)
-
-    return (
-        &lt;div
-            style={{
-              width: 288,
-            }}&gt;
-            &lt;DropdownSelector
-                onChange={(value) =&gt; {
-                  setSelected(value)
-                }}
-                value={selected}
-                label=&quot;label&quot;&gt;
-                &lt;DropdownMenuItem value={&#39;1&#39;}&gt;Lorem ipsum dolor sit amet, consectetur adipisicing elit,
-                              &lt;/DropdownMenuItem&gt;
-                &lt;DropdownMenuItem value={&#39;2&#39;}&gt;sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                              &lt;/DropdownMenuItem&gt;
-                &lt;DropdownMenuItem value={&#39;3&#39;}&gt;Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris
-                                nisi ut aliquip ex ea commodo consequat.
-                              &lt;/DropdownMenuItem&gt;
-            &lt;/DropdownSelector&gt;
-        &lt;/div&gt;
-    );
+  const [selected, setSelected] = useState(&#39;1&#39;)
+  return (
+    &lt;div
+      style={{
+        width: 288,
+      }}
+    &gt;
+      &lt;DropdownSelector
+        onChange={(value) =&gt; {
+          setSelected(value)
+        }}
+        value={selected}
+        label=&quot;label&quot;
+      &gt;
+        &lt;DropdownMenuItem value={&#39;1&#39;}&gt;
+          Lorem ipsum dolor sit amet, consectetur adipisicing elit,
+        &lt;/DropdownMenuItem&gt;
+        &lt;DropdownMenuItem value={&#39;2&#39;}&gt;
+          sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        &lt;/DropdownMenuItem&gt;
+        &lt;DropdownMenuItem value={&#39;3&#39;}&gt;
+          Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris
+          nisi ut aliquip ex ea commodo consequat.
+        &lt;/DropdownMenuItem&gt;
+      &lt;/DropdownSelector&gt;
+    &lt;/div&gt;
+  )
 };</code></pre>
               
             </div>
@@ -18331,7 +18440,7 @@ value: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FilterButton</h2>
       <div class="badges">
-        <label for="c-10-react-sandbox-filter-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-10-react-sandbox-filter-props" class="badge ok as-toggle">8 prop types</label>
         <label for="c-10-react-sandbox-filter-info" class="badge info as-toggle">1 info</label>
         <label for="c-10-react-sandbox-filter-stories" class="badge ok as-toggle">1 story</label>
         
@@ -18366,18 +18475,20 @@ value: string</code></pre>
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
-              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
-              <span class="badge ok">7 prop types</span>
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">8 prop types</span>
             </div>
             <pre><code>Component: packages/react-sandbox/src/components/Filter/index.tsx::FilterButton</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>active?: boolean = false
 
-css?: CSSProp&lt;DefaultTheme&gt; | ThemeProp&lt;DefaultTheme&gt;
+children: ReactNode
+
+css?: CSSProp&lt;DefaultTheme&gt; | ThemeProp&lt;DefaultTheme&gt; | undefined
 
 hover?: boolean
 
-key?: Key | null
+key?: Key | null | undefined
 
 onClick?: MouseEventHandler&lt;HTMLButtonElement&gt;
 
@@ -18387,9 +18498,8 @@ reactive?: boolean = false
  * Allows getting a ref to the component instance.
  * Once the component unmounts, React will set `ref.current` to `null`
  * (or call the ref with `null` if you passed a callback ref).
- * @see {@link https://react.dev/learn/referencing-values-with-refs#refs-and-the-dom React Docs}
  */
-ref?: LegacyRef&lt;HTMLButtonElement&gt;</code></pre>
+ref?: LegacyRef&lt;HTMLButtonElement&gt; | undefined</code></pre>
           </div>
         </div>
     
@@ -18474,13 +18584,9 @@ ref?: LegacyRef&lt;HTMLButtonElement&gt;</code></pre>
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-  1 | import { Meta, StoryObj } from &#39;@storybook/react-vite&#39;
-  2 |
+packages/react/src/components/FocusRing/index.story.tsx: (3:0)
 &gt; 3 | const meta = {
     | ^
-  4 |   title: &#39;react/FocusRing&#39;,
-  5 |   parameters: {
-  6 |     layout: &#39;centered&#39;,
 
 ./packages/react/src/components/FocusRing/index.story.tsx:
 import { Meta, StoryObj } from &#39;@storybook/react-vite&#39;
@@ -18570,7 +18676,7 @@ export const Default: Story = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> HintText</h2>
       <div class="badges">
-        <label for="c-12-react-hinttext-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-12-react-hinttext-props" class="badge ok as-toggle">3 prop types</label>
         <label for="c-12-react-hinttext-info" class="badge info as-toggle">1 info</label>
         <label for="c-12-react-hinttext-stories" class="badge ok as-toggle">3 stories</label>
         
@@ -18605,14 +18711,16 @@ export const Default: Story = {
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
-              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
-              <span class="badge ok">2 prop types</span>
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">3 prop types</span>
             </div>
-            <pre><code>Component: packages/react/src/components/HintText/index.tsx::HintText</code></pre>
+            <pre><code>Component: packages/react/src/components/HintText/index.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>className?: string
+            <pre><code>children: ReactNode
 
-context?: HintTextContext = section</code></pre>
+className?: string
+
+context?: &quot;page&quot; | &quot;section&quot; = &#39;section&#39;</code></pre>
           </div>
         </div>
     
@@ -18687,7 +18795,7 @@ context?: HintTextContext = section</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> HintText</h2>
       <div class="badges">
-        <label for="c-13-react-sandbox-hinttext-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-13-react-sandbox-hinttext-props" class="badge ok as-toggle">3 prop types</label>
         <label for="c-13-react-sandbox-hinttext-info" class="badge info as-toggle">1 info</label>
         <label for="c-13-react-sandbox-hinttext-stories" class="badge ok as-toggle">2 stories</label>
         
@@ -18697,7 +18805,7 @@ context?: HintTextContext = section</code></pre>
     <div class="meta" title="./packages/react-sandbox/src/components/HintText/index.story.tsx">react-sandbox-hinttext · ./packages/react-sandbox/src/components/HintText/index.story.tsx</div>
     
     
-    
+    <div class="kv"><span class="chip">deprecated: use HintText from</span><span class="chip">charcoal-ui: /react</span></div>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
@@ -18722,14 +18830,16 @@ context?: HintTextContext = section</code></pre>
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
-              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
-              <span class="badge ok">2 prop types</span>
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">3 prop types</span>
             </div>
-            <pre><code>Component: packages/react-sandbox/src/components/HintText/index.tsx::HintText</code></pre>
+            <pre><code>Component: packages/react-sandbox/src/components/HintText/index.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>className?: string
+            <pre><code>children: ReactNode
 
-context: Context</code></pre>
+className?: string
+
+context: &quot;page&quot; | &quot;section&quot;</code></pre>
           </div>
         </div>
     
@@ -18789,7 +18899,7 @@ context: Context</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Icon</h2>
       <div class="badges">
-        <label for="c-14-react-icon-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-14-react-icon-props" class="badge ok as-toggle">5 prop types</label>
         <label for="c-14-react-icon-info" class="badge info as-toggle">1 info</label>
         <label for="c-14-react-icon-stories" class="badge ok as-toggle">1 story</label>
         
@@ -18824,14 +18934,12 @@ context: Context</code></pre>
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
-              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
-              <span class="badge ok">6 prop types</span>
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">5 prop types</span>
             </div>
             <pre><code>Component: packages/react/src/components/Icon/index.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>className?: string
-
-css?: CSSProp&lt;DefaultTheme&gt; | ThemeProp&lt;DefaultTheme&gt;
 
 /**
  * 固定 px サイズで描画します。ガイドライン外のサイズを利用する場合に推奨される指定方法で、
@@ -18842,14 +18950,10 @@ css?: CSSProp&lt;DefaultTheme&gt; | ThemeProp&lt;DefaultTheme&gt;
  */
 fixedSize?: number
 
-name: keyof KnownIconType
+name: &quot;16/Add&quot; | &quot;16/Archive&quot; | &quot;16/ArrowDown&quot; | &quot;16/Artwork&quot; | &quot;16/Back&quot; | &quot;16/Book&quot; | &quot;16/BookmarkOff&quot; | &quot;16/BookmarkOn&quot; | &quot;16/Check&quot; | &quot;16/Comment&quot; | &quot;16/Description&quot; | &quot;16/Dot&quot; | &quot;16/Down&quot; | &quot;16/Error&quot; | &quot;16/Filter&quot; | &quot;16/ImageResponse&quot; | &quot;16/Info&quot; | &quot;16/Like&quot; | &quot;16/Menu&quot; | &quot;16/More&quot; | &quot;16/Nextworks&quot; | &quot;16/Pencil&quot; | &quot;16/Question&quot; | &quot;16/Ranking&quot; | &quot;16/Remove&quot; | &quot;16/Search&quot; | &quot;16/Smile&quot; | &quot;16/Speaker&quot; | &quot;16/Translation&quot; | &quot;16/Trash&quot; | &quot;16/Up&quot; | &quot;16/View&quot; | &quot;16/Warning&quot; | &quot;24/Add&quot; | &quot;24/AddImage&quot; | &quot;24/AddModel&quot; | &quot;24/AddPeople&quot; | &quot;24/AddRubi&quot; | &quot;24/AddText&quot; | &quot;24/Alart&quot; | &quot;24/Announcement&quot; | &quot;24/Ar&quot; | &quot;24/Archive&quot; | &quot;24/ArrowDown&quot; | &quot;24/ArrowLeft&quot; | &quot;24/ArrowRight&quot; | &quot;24/ArrowUp&quot; | &quot;24/Binet&quot; | &quot;24/Body&quot; | &quot;24/BodyEdit&quot; | &quot;24/Bold&quot; | &quot;24/Book&quot; | &quot;24/BringBackward&quot; | &quot;24/BringForward&quot; | &quot;24/Calendar&quot; | &quot;24/Camera&quot; | &quot;24/CameraVideo&quot; | &quot;24/Cart&quot; | &quot;24/ChangeCharacter&quot; | &quot;24/ChatBot&quot; | &quot;24/Check&quot; | &quot;24/ChromaticAberration&quot; | &quot;24/Click&quot; | &quot;24/Close&quot; | &quot;24/Codes&quot; | &quot;24/Collapse&quot; | &quot;24/Collection&quot; | &quot;24/CommentFill&quot; | &quot;24/CommentOutline&quot; | &quot;24/Contest&quot; | &quot;24/Contrast&quot; | &quot;24/Copy&quot; | &quot;24/Description&quot; | &quot;24/DeviceRotation&quot; | &quot;24/Discovery&quot; | &quot;24/Dot&quot; | &quot;24/DotAlt&quot; | &quot;24/Down&quot; | &quot;24/DownloadAlt&quot; | &quot;24/Duplicate&quot; | &quot;24/Dust&quot; | &quot;24/Emoji&quot; | &quot;24/EmphasisMark&quot; | &quot;24/EmphasisMarkJp&quot; | &quot;24/Error&quot; | &quot;24/ErrorOctagon&quot; | &quot;24/Events&quot; | &quot;24/Expand&quot; | &quot;24/FaceEdit&quot; | &quot;24/Fashion&quot; | &quot;24/Feed&quot; | &quot;24/Feedback&quot; | &quot;24/File&quot; | &quot;24/Filter&quot; | &quot;24/Flare&quot; | &quot;24/FormatAlignCenter&quot; | &quot;24/FormatAlignJustified&quot; | &quot;24/FormatAlignLeft&quot; | &quot;24/FormatAlignRight&quot; | &quot;24/FormatColorFill&quot; | &quot;24/FormatColorFillNoColor&quot; | &quot;24/FormatFontFamily&quot; | &quot;24/FormatFontSize&quot; | &quot;24/FormatLetterSpacing&quot; | &quot;24/FormatLineSpacing&quot; | &quot;24/FormatText&quot; | &quot;24/Fov&quot; | &quot;24/FrameEffect&quot; | &quot;24/FrameSize&quot; | &quot;24/Gift&quot; | &quot;24/Glow&quot; | &quot;24/Groups&quot; | &quot;24/HairEdit&quot; | &quot;24/Hashtag&quot; | &quot;24/Hide&quot; | &quot;24/HightlightText&quot; | &quot;24/Home&quot; | &quot;24/Hue&quot; | &quot;24/Idea&quot; | &quot;24/Image&quot; | &quot;24/ImageAlt&quot; | &quot;24/ImageHidden&quot; | &quot;24/ImageReplace&quot; | &quot;24/Images&quot; | &quot;24/ImgContain&quot; | &quot;24/ImgCover&quot; | &quot;24/Index&quot; | &quot;24/Info&quot; | &quot;24/Invalid&quot; | &quot;24/Invoice&quot; | &quot;24/Italic&quot; | &quot;24/ItemRemove&quot; | &quot;24/LatestWorks&quot; | &quot;24/LikeOff&quot; | &quot;24/LikeOn&quot; | &quot;24/Link&quot; | &quot;24/List&quot; | &quot;24/LockLock&quot; | &quot;24/LockUnlock&quot; | &quot;24/Login&quot; | &quot;24/Logout&quot; | &quot;24/Manga&quot; | &quot;24/Menu&quot; | &quot;24/Message&quot; | &quot;24/Microphone&quot; | &quot;24/MobilePhone&quot; | &quot;24/Move1&quot; | &quot;24/MultiSelect&quot; | &quot;24/Next&quot; | &quot;24/NoImage&quot; | &quot;24/Notification&quot; | &quot;24/NotificationOff&quot; | &quot;24/Novels&quot; | &quot;24/OpenInNew&quot; | &quot;24/Options&quot; | &quot;24/OptionsAlt&quot; | &quot;24/Overlay&quot; | &quot;24/Palette&quot; | &quot;24/Pause&quot; | &quot;24/PauseAlt&quot; | &quot;24/Pencil&quot; | &quot;24/PencilAdd&quot; | &quot;24/PencilDraw&quot; | &quot;24/PencilLive&quot; | &quot;24/PencilText&quot; | &quot;24/Person&quot; | &quot;24/Play&quot; | &quot;24/Pose&quot; | &quot;24/Prev&quot; | &quot;24/Projects&quot; | &quot;24/PullDown&quot; | &quot;24/PullUp&quot; | &quot;24/Question&quot; | &quot;24/QuestionOutline&quot; | &quot;24/Ranking&quot; | &quot;24/ReadHorizontalLeft&quot; | &quot;24/ReadHorizontalRight&quot; | &quot;24/ReadVertical&quot; | &quot;24/Redo&quot; | &quot;24/Reload&quot; | &quot;24/ReloadLoop&quot; | &quot;24/Reorder&quot; | &quot;24/Reply&quot; | &quot;24/Roll&quot; | &quot;24/Rotate90DegreesC&quot; | &quot;24/Rotate90DegreesCc&quot; | &quot;24/RotateRight&quot; | &quot;24/Saturation&quot; | &quot;24/Save&quot; | &quot;24/Search&quot; | &quot;24/Send&quot; | &quot;24/Services&quot; | &quot;24/Set&quot; | &quot;24/Settings&quot; | &quot;24/ShareAndroid&quot; | &quot;24/ShareIos&quot; | &quot;24/Shopping&quot; | &quot;24/Show&quot; | &quot;24/ShowOutline&quot; | &quot;24/Shutter&quot; | &quot;24/Star&quot; | &quot;24/Subtract&quot; | &quot;24/Sun&quot; | &quot;24/Temperature&quot; | &quot;24/Text&quot; | &quot;24/Thread&quot; | &quot;24/Translation&quot; | &quot;24/Trash&quot; | &quot;24/TrashAlt&quot; | &quot;24/Undo&quot; | &quot;24/Up&quot; | &quot;24/Upload&quot; | &quot;24/UploadAlt&quot; | &quot;24/Usagi&quot; | &quot;24/UsagiAlt&quot; | &quot;24/Users&quot; | &quot;24/Video&quot; | &quot;24/ViewGrid2Columns&quot; | &quot;24/ViewGrid3Columns&quot; | &quot;24/ViewList&quot; | &quot;24/Warning&quot; | &quot;32/BookmarkOff&quot; | &quot;32/BookmarkOn&quot; | &quot;32/Camera&quot; | &quot;32/Close&quot; | &quot;32/Collapse&quot; | &quot;32/CommentOff&quot; | &quot;32/CommentOn&quot; | &quot;32/Delete&quot; | &quot;32/Dot&quot; | &quot;32/Edit&quot; | &quot;32/Expand&quot; | &quot;32/Gift&quot; | &quot;32/Home&quot; | &quot;32/HorizontalWriting&quot; | &quot;32/ImageHidden&quot; | &quot;32/Index&quot; | &quot;32/LikeOff&quot; | &quot;32/LikeOn&quot; | &quot;32/LikeOnPrivate&quot; | &quot;32/Message&quot; | &quot;32/Next&quot; | &quot;32/Notification&quot; | &quot;32/NotificationOff&quot; | &quot;32/NovelViewerSettings&quot; | &quot;32/Pan&quot; | &quot;32/Prev&quot; | &quot;32/PullDown&quot; | &quot;32/PullUp&quot; | &quot;32/ReadHorizontalLeft&quot; | &quot;32/ReadHorizontalRight&quot; | &quot;32/ReadVertical&quot; | &quot;32/Redo&quot; | &quot;32/RollHorizontal&quot; | &quot;32/RollVertical&quot; | &quot;32/SansSerif&quot; | &quot;32/Serif&quot; | &quot;32/ShareAndroid&quot; | &quot;32/ShareIos&quot; | &quot;32/Shopping&quot; | &quot;32/Undo&quot; | &quot;32/Upload&quot; | &quot;32/User&quot; | &quot;32/VerticalWriting&quot; | &quot;32/ZoomIn&quot; | &quot;Inline/Add&quot; | &quot;Inline/Back&quot; | &quot;Inline/BookmarkOff&quot; | &quot;Inline/BookmarkOn&quot; | &quot;Inline/Breadcrumbs&quot; | &quot;Inline/Check&quot; | &quot;Inline/Comment&quot; | &quot;Inline/ContextMenu&quot; | &quot;Inline/External&quot; | &quot;Inline/Filter&quot; | &quot;Inline/Folder&quot; | &quot;Inline/ImageResponse&quot; | &quot;Inline/Images&quot; | &quot;Inline/Latest&quot; | &quot;Inline/Like&quot; | &quot;Inline/LikeOff&quot; | &quot;Inline/List&quot; | &quot;Inline/Location&quot; | &quot;Inline/Lock&quot; | &quot;Inline/More&quot; | &quot;Inline/MultiSelect&quot; | &quot;Inline/Nextworks&quot; | &quot;Inline/OpenInNew&quot; | &quot;Inline/Pencil&quot; | &quot;Inline/Remove&quot; | &quot;Inline/Smile&quot; | &quot;Inline/SmileOn&quot; | &quot;Inline/Trash&quot; | &quot;Inline/Users&quot; | &quot;Inline/View&quot; | &quot;Inline/ViewOutline&quot;
 
 scale?: 1 | 2 | 3 | &quot;1&quot; | &quot;2&quot; | &quot;3&quot;
 
-/**
- * @deprecated `fixedSize` を利用してください。
- * `attr()` の数値解釈サポートが限定的なため、リセット CSS だけではレイアウトシフトが防げません。
- */
 unsafeNonGuidelineScale?: number</code></pre>
           </div>
         </div>
@@ -18885,7 +18989,7 @@ import { KNOWN_ICON_FILES } from '@charcoal-ui/icons';</code></pre>
 <article
   id="react-iconbutton"
   class="card 
-  has-error
+  no-error
   has-info
   no-story-error
   no-story-warning
@@ -18895,9 +18999,9 @@ import { KNOWN_ICON_FILES } from '@charcoal-ui/icons';</code></pre>
   aria-label="IconButton">
   <div class="head">
     <div class="title">
-      <h2><span class="status-dot dot-err"></span> IconButton</h2>
+      <h2><span class="status-dot dot-ok"></span> IconButton</h2>
       <div class="badges">
-        <label for="c-15-react-iconbutton-err" class="badge err as-toggle">API error</label>
+        <label for="c-15-react-iconbutton-props" class="badge ok as-toggle">5 prop types</label>
         <label for="c-15-react-iconbutton-info" class="badge info as-toggle">1 info</label>
         <label for="c-15-react-iconbutton-stories" class="badge ok as-toggle">4 stories</label>
         
@@ -18911,23 +19015,15 @@ import { KNOWN_ICON_FILES } from '@charcoal-ui/icons';</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-15-react-iconbutton-err" class="tg tg-err" type="checkbox" hidden />
+  
   <input id="c-15-react-iconbutton-info" class="tg tg-info" type="checkbox" hidden />
   <input id="c-15-react-iconbutton-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  
+  <input id="c-15-react-iconbutton-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
-        <div class="panel panel-err">
-          
-    <div class="note err">
-      <div class="note-title">API error</div>
-      <div class="note-body"><pre><code>File: /home/runner/work/charcoal/charcoal/packages/react/src/components/IconButton/index.tsx
-react-docgen-typescript did not return any component docs for this file.</code></pre></div>
-    </div>
-        </div>
     
         <div class="panel panel-info">
           
@@ -18937,6 +19033,25 @@ react-docgen-typescript did not return any component docs for this file.</code><
     </div>
         </div>
     
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">5 prop types</span>
+            </div>
+            <pre><code>Component: packages/react/src/components/IconButton/index.tsx::default</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>component?: &quot;symbol&quot; | &quot;object&quot; | &quot;button&quot; | ComponentClass&lt;any, any&gt; | FunctionComponent&lt;any&gt; | &quot;pixiv-icon&quot; | &quot;a&quot; | &quot;abbr&quot; | &quot;address&quot; | &quot;area&quot; | ... 171 more ... | undefined
+
+icon: &quot;16/Add&quot; | &quot;16/Archive&quot; | &quot;16/ArrowDown&quot; | &quot;16/Artwork&quot; | &quot;16/Back&quot; | &quot;16/Book&quot; | &quot;16/BookmarkOff&quot; | &quot;16/BookmarkOn&quot; | &quot;16/Check&quot; | &quot;16/Comment&quot; | &quot;16/Description&quot; | &quot;16/Dot&quot; | &quot;16/Down&quot; | &quot;16/Error&quot; | &quot;16/Filter&quot; | &quot;16/ImageResponse&quot; | &quot;16/Info&quot; | &quot;16/Like&quot; | &quot;16/Menu&quot; | &quot;16/More&quot; | &quot;16/Nextworks&quot; | &quot;16/Pencil&quot; | &quot;16/Question&quot; | &quot;16/Ranking&quot; | &quot;16/Remove&quot; | &quot;16/Search&quot; | &quot;16/Smile&quot; | &quot;16/Speaker&quot; | &quot;16/Translation&quot; | &quot;16/Trash&quot; | &quot;16/Up&quot; | &quot;16/View&quot; | &quot;16/Warning&quot; | &quot;24/Add&quot; | &quot;24/AddImage&quot; | &quot;24/AddModel&quot; | &quot;24/AddPeople&quot; | &quot;24/AddRubi&quot; | &quot;24/AddText&quot; | &quot;24/Alart&quot; | &quot;24/Announcement&quot; | &quot;24/Ar&quot; | &quot;24/Archive&quot; | &quot;24/ArrowDown&quot; | &quot;24/ArrowLeft&quot; | &quot;24/ArrowRight&quot; | &quot;24/ArrowUp&quot; | &quot;24/Binet&quot; | &quot;24/Body&quot; | &quot;24/BodyEdit&quot; | &quot;24/Bold&quot; | &quot;24/Book&quot; | &quot;24/BringBackward&quot; | &quot;24/BringForward&quot; | &quot;24/Calendar&quot; | &quot;24/Camera&quot; | &quot;24/CameraVideo&quot; | &quot;24/Cart&quot; | &quot;24/ChangeCharacter&quot; | &quot;24/ChatBot&quot; | &quot;24/Check&quot; | &quot;24/ChromaticAberration&quot; | &quot;24/Click&quot; | &quot;24/Close&quot; | &quot;24/Codes&quot; | &quot;24/Collapse&quot; | &quot;24/Collection&quot; | &quot;24/CommentFill&quot; | &quot;24/CommentOutline&quot; | &quot;24/Contest&quot; | &quot;24/Contrast&quot; | &quot;24/Copy&quot; | &quot;24/Description&quot; | &quot;24/DeviceRotation&quot; | &quot;24/Discovery&quot; | &quot;24/Dot&quot; | &quot;24/DotAlt&quot; | &quot;24/Down&quot; | &quot;24/DownloadAlt&quot; | &quot;24/Duplicate&quot; | &quot;24/Dust&quot; | &quot;24/Emoji&quot; | &quot;24/EmphasisMark&quot; | &quot;24/EmphasisMarkJp&quot; | &quot;24/Error&quot; | &quot;24/ErrorOctagon&quot; | &quot;24/Events&quot; | &quot;24/Expand&quot; | &quot;24/FaceEdit&quot; | &quot;24/Fashion&quot; | &quot;24/Feed&quot; | &quot;24/Feedback&quot; | &quot;24/File&quot; | &quot;24/Filter&quot; | &quot;24/Flare&quot; | &quot;24/FormatAlignCenter&quot; | &quot;24/FormatAlignJustified&quot; | &quot;24/FormatAlignLeft&quot; | &quot;24/FormatAlignRight&quot; | &quot;24/FormatColorFill&quot; | &quot;24/FormatColorFillNoColor&quot; | &quot;24/FormatFontFamily&quot; | &quot;24/FormatFontSize&quot; | &quot;24/FormatLetterSpacing&quot; | &quot;24/FormatLineSpacing&quot; | &quot;24/FormatText&quot; | &quot;24/Fov&quot; | &quot;24/FrameEffect&quot; | &quot;24/FrameSize&quot; | &quot;24/Gift&quot; | &quot;24/Glow&quot; | &quot;24/Groups&quot; | &quot;24/HairEdit&quot; | &quot;24/Hashtag&quot; | &quot;24/Hide&quot; | &quot;24/HightlightText&quot; | &quot;24/Home&quot; | &quot;24/Hue&quot; | &quot;24/Idea&quot; | &quot;24/Image&quot; | &quot;24/ImageAlt&quot; | &quot;24/ImageHidden&quot; | &quot;24/ImageReplace&quot; | &quot;24/Images&quot; | &quot;24/ImgContain&quot; | &quot;24/ImgCover&quot; | &quot;24/Index&quot; | &quot;24/Info&quot; | &quot;24/Invalid&quot; | &quot;24/Invoice&quot; | &quot;24/Italic&quot; | &quot;24/ItemRemove&quot; | &quot;24/LatestWorks&quot; | &quot;24/LikeOff&quot; | &quot;24/LikeOn&quot; | &quot;24/Link&quot; | &quot;24/List&quot; | &quot;24/LockLock&quot; | &quot;24/LockUnlock&quot; | &quot;24/Login&quot; | &quot;24/Logout&quot; | &quot;24/Manga&quot; | &quot;24/Menu&quot; | &quot;24/Message&quot; | &quot;24/Microphone&quot; | &quot;24/MobilePhone&quot; | &quot;24/Move1&quot; | &quot;24/MultiSelect&quot; | &quot;24/Next&quot; | &quot;24/NoImage&quot; | &quot;24/Notification&quot; | &quot;24/NotificationOff&quot; | &quot;24/Novels&quot; | &quot;24/OpenInNew&quot; | &quot;24/Options&quot; | &quot;24/OptionsAlt&quot; | &quot;24/Overlay&quot; | &quot;24/Palette&quot; | &quot;24/Pause&quot; | &quot;24/PauseAlt&quot; | &quot;24/Pencil&quot; | &quot;24/PencilAdd&quot; | &quot;24/PencilDraw&quot; | &quot;24/PencilLive&quot; | &quot;24/PencilText&quot; | &quot;24/Person&quot; | &quot;24/Play&quot; | &quot;24/Pose&quot; | &quot;24/Prev&quot; | &quot;24/Projects&quot; | &quot;24/PullDown&quot; | &quot;24/PullUp&quot; | &quot;24/Question&quot; | &quot;24/QuestionOutline&quot; | &quot;24/Ranking&quot; | &quot;24/ReadHorizontalLeft&quot; | &quot;24/ReadHorizontalRight&quot; | &quot;24/ReadVertical&quot; | &quot;24/Redo&quot; | &quot;24/Reload&quot; | &quot;24/ReloadLoop&quot; | &quot;24/Reorder&quot; | &quot;24/Reply&quot; | &quot;24/Roll&quot; | &quot;24/Rotate90DegreesC&quot; | &quot;24/Rotate90DegreesCc&quot; | &quot;24/RotateRight&quot; | &quot;24/Saturation&quot; | &quot;24/Save&quot; | &quot;24/Search&quot; | &quot;24/Send&quot; | &quot;24/Services&quot; | &quot;24/Set&quot; | &quot;24/Settings&quot; | &quot;24/ShareAndroid&quot; | &quot;24/ShareIos&quot; | &quot;24/Shopping&quot; | &quot;24/Show&quot; | &quot;24/ShowOutline&quot; | &quot;24/Shutter&quot; | &quot;24/Star&quot; | &quot;24/Subtract&quot; | &quot;24/Sun&quot; | &quot;24/Temperature&quot; | &quot;24/Text&quot; | &quot;24/Thread&quot; | &quot;24/Translation&quot; | &quot;24/Trash&quot; | &quot;24/TrashAlt&quot; | &quot;24/Undo&quot; | &quot;24/Up&quot; | &quot;24/Upload&quot; | &quot;24/UploadAlt&quot; | &quot;24/Usagi&quot; | &quot;24/UsagiAlt&quot; | &quot;24/Users&quot; | &quot;24/Video&quot; | &quot;24/ViewGrid2Columns&quot; | &quot;24/ViewGrid3Columns&quot; | &quot;24/ViewList&quot; | &quot;24/Warning&quot; | &quot;32/BookmarkOff&quot; | &quot;32/BookmarkOn&quot; | &quot;32/Camera&quot; | &quot;32/Close&quot; | &quot;32/Collapse&quot; | &quot;32/CommentOff&quot; | &quot;32/CommentOn&quot; | &quot;32/Delete&quot; | &quot;32/Dot&quot; | &quot;32/Edit&quot; | &quot;32/Expand&quot; | &quot;32/Gift&quot; | &quot;32/Home&quot; | &quot;32/HorizontalWriting&quot; | &quot;32/ImageHidden&quot; | &quot;32/Index&quot; | &quot;32/LikeOff&quot; | &quot;32/LikeOn&quot; | &quot;32/LikeOnPrivate&quot; | &quot;32/Message&quot; | &quot;32/Next&quot; | &quot;32/Notification&quot; | &quot;32/NotificationOff&quot; | &quot;32/NovelViewerSettings&quot; | &quot;32/Pan&quot; | &quot;32/Prev&quot; | &quot;32/PullDown&quot; | &quot;32/PullUp&quot; | &quot;32/ReadHorizontalLeft&quot; | &quot;32/ReadHorizontalRight&quot; | &quot;32/ReadVertical&quot; | &quot;32/Redo&quot; | &quot;32/RollHorizontal&quot; | &quot;32/RollVertical&quot; | &quot;32/SansSerif&quot; | &quot;32/Serif&quot; | &quot;32/ShareAndroid&quot; | &quot;32/ShareIos&quot; | &quot;32/Shopping&quot; | &quot;32/Undo&quot; | &quot;32/Upload&quot; | &quot;32/User&quot; | &quot;32/VerticalWriting&quot; | &quot;32/ZoomIn&quot; | &quot;Inline/Add&quot; | &quot;Inline/Back&quot; | &quot;Inline/BookmarkOff&quot; | &quot;Inline/BookmarkOn&quot; | &quot;Inline/Breadcrumbs&quot; | &quot;Inline/Check&quot; | &quot;Inline/Comment&quot; | &quot;Inline/ContextMenu&quot; | &quot;Inline/External&quot; | &quot;Inline/Filter&quot; | &quot;Inline/Folder&quot; | &quot;Inline/ImageResponse&quot; | &quot;Inline/Images&quot; | &quot;Inline/Latest&quot; | &quot;Inline/Like&quot; | &quot;Inline/LikeOff&quot; | &quot;Inline/List&quot; | &quot;Inline/Location&quot; | &quot;Inline/Lock&quot; | &quot;Inline/More&quot; | &quot;Inline/MultiSelect&quot; | &quot;Inline/Nextworks&quot; | &quot;Inline/OpenInNew&quot; | &quot;Inline/Pencil&quot; | &quot;Inline/Remove&quot; | &quot;Inline/Smile&quot; | &quot;Inline/SmileOn&quot; | &quot;Inline/Trash&quot; | &quot;Inline/Users&quot; | &quot;Inline/View&quot; | &quot;Inline/ViewOutline&quot;
+
+isActive?: boolean = false
+
+size?: &quot;XS&quot; | &quot;S&quot; | &quot;M&quot; = &#39;M&#39;
+
+variant?: &quot;Default&quot; | &quot;Overlay&quot; = &#39;Default&#39;</code></pre>
+          </div>
+        </div>
     
         <div class="panel panel-stories">
           
@@ -19026,7 +19141,7 @@ react-docgen-typescript did not return any component docs for this file.</code><
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Layout</h2>
       <div class="badges">
-        <label for="c-16-react-sandbox-layout-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-16-react-sandbox-layout-props" class="badge ok as-toggle">6 prop types</label>
         <label for="c-16-react-sandbox-layout-info" class="badge info as-toggle">1 info</label>
         <label for="c-16-react-sandbox-layout-stories" class="badge ok as-toggle">1 story</label>
         
@@ -19061,12 +19176,14 @@ react-docgen-typescript did not return any component docs for this file.</code><
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
-              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
-              <span class="badge ok">5 prop types</span>
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">6 prop types</span>
             </div>
-            <pre><code>Component: packages/react-sandbox/src/components/Layout/index.tsx::Layout</code></pre>
+            <pre><code>Component: packages/react-sandbox/src/components/Layout/index.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>center?: boolean = false
+
+children: ReactNode
 
 header?: ReactNode
 
@@ -19161,14 +19278,14 @@ wide?: boolean</code></pre>
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
-              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
               <span class="badge ok">2 prop types</span>
             </div>
-            <pre><code>Component: packages/react-sandbox/src/components/LeftMenu/index.tsx::LeftMenu</code></pre>
+            <pre><code>Component: packages/react-sandbox/src/components/LeftMenu/index.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>active: string
 
-links: readonly { text: string; to: string; id: ID; }[]</code></pre>
+links: readonly { text: string; to: string; id: string; }[]</code></pre>
           </div>
         </div>
     
@@ -19208,7 +19325,7 @@ links: readonly { text: string; to: string; id: ID; }[]</code></pre>
 <article
   id="react-internals-listitem"
   class="card 
-  has-error
+  no-error
   has-info
   no-story-error
   no-story-warning
@@ -19218,9 +19335,9 @@ links: readonly { text: string; to: string; id: ID; }[]</code></pre>
   aria-label="ListItem">
   <div class="head">
     <div class="title">
-      <h2><span class="status-dot dot-err"></span> ListItem</h2>
+      <h2><span class="status-dot dot-ok"></span> ListItem</h2>
       <div class="badges">
-        <label for="c-18-react-internals-listitem-err" class="badge err as-toggle">API error</label>
+        <label for="c-18-react-internals-listitem-props" class="badge ok as-toggle">2 prop types</label>
         <label for="c-18-react-internals-listitem-info" class="badge info as-toggle">1 info</label>
         <label for="c-18-react-internals-listitem-stories" class="badge ok as-toggle">1 story</label>
         
@@ -19234,23 +19351,15 @@ links: readonly { text: string; to: string; id: ID; }[]</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-18-react-internals-listitem-err" class="tg tg-err" type="checkbox" hidden />
+  
   <input id="c-18-react-internals-listitem-info" class="tg tg-info" type="checkbox" hidden />
   <input id="c-18-react-internals-listitem-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  
+  <input id="c-18-react-internals-listitem-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
-        <div class="panel panel-err">
-          
-    <div class="note err">
-      <div class="note-title">API error</div>
-      <div class="note-body"><pre><code>File: /home/runner/work/charcoal/charcoal/packages/react/src/components/DropdownSelector/ListItem/index.tsx
-react-docgen-typescript did not return any component docs for this file.</code></pre></div>
-    </div>
-        </div>
     
         <div class="panel panel-info">
           
@@ -19260,6 +19369,19 @@ react-docgen-typescript did not return any component docs for this file.</code><
     </div>
         </div>
     
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">2 prop types</span>
+            </div>
+            <pre><code>Component: packages/react/src/components/DropdownSelector/ListItem/index.tsx::default</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>as?: &quot;li&quot;
+
+children?: ReactNode</code></pre>
+          </div>
+        </div>
     
         <div class="panel panel-stories">
           
@@ -19337,7 +19459,7 @@ react-docgen-typescript did not return any component docs for this file.</code><
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> LoadingSpinner</h2>
       <div class="badges">
-        <label for="c-19-react-loadingspinner-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-19-react-loadingspinner-props" class="badge ok as-toggle">6 prop types</label>
         <label for="c-19-react-loadingspinner-info" class="badge info as-toggle">1 info</label>
         <label for="c-19-react-loadingspinner-stories" class="badge ok as-toggle">5 stories</label>
         
@@ -19372,26 +19494,18 @@ react-docgen-typescript did not return any component docs for this file.</code><
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
-              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
-              <span class="badge ok">7 prop types</span>
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">6 prop types</span>
             </div>
-            <pre><code>Component: packages/react/src/components/LoadingSpinner/index.tsx::LoadingSpinner</code></pre>
+            <pre><code>Component: packages/react/src/components/LoadingSpinner/index.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>className?: string
 
-css?: CSSProp&lt;DefaultTheme&gt; | ThemeProp&lt;DefaultTheme&gt;
-
-key?: Key | null
+key?: Key | null | undefined
 
 padding?: number = 16
 
-/**
- * Allows getting a ref to the component instance.
- * Once the component unmounts, React will set `ref.current` to `null`
- * (or call the ref with `null` if you passed a callback ref).
- * @see {@link https://react.dev/learn/referencing-values-with-refs#refs-and-the-dom React Docs}
- */
-ref?: LegacyRef&lt;HTMLDivElement&gt;
+ref?: ((instance: HTMLDivElement | null) =&gt; void) | RefObject&lt;HTMLDivElement&gt; | null | undefined
 
 size?: number = 48
 
@@ -19487,7 +19601,7 @@ transparent?: boolean = false</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> MenuList</h2>
       <div class="badges">
-        <label for="c-20-react-internals-menulist-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-20-react-internals-menulist-props" class="badge ok as-toggle">3 prop types</label>
         <label for="c-20-react-internals-menulist-info" class="badge info as-toggle">1 info</label>
         <label for="c-20-react-internals-menulist-stories" class="badge ok as-toggle">3 stories</label>
         
@@ -19522,12 +19636,14 @@ transparent?: boolean = false</code></pre>
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
-              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
-              <span class="badge ok">2 prop types</span>
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">3 prop types</span>
             </div>
-            <pre><code>Component: packages/react/src/components/DropdownSelector/MenuList/index.tsx::MenuList</code></pre>
+            <pre><code>Component: packages/react/src/components/DropdownSelector/MenuList/index.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>onChange?: ((v: string) =&gt; void)
+            <pre><code>children: MenuListChildren
+
+onChange?: (v: string) =&gt; void
 
 value?: string</code></pre>
           </div>
@@ -19608,7 +19724,7 @@ value?: string</code></pre>
   id="react-modal"
   class="card 
   no-error
-  no-info
+  has-info
   no-story-error
   no-story-warning
   
@@ -19620,7 +19736,7 @@ value?: string</code></pre>
       <h2><span class="status-dot dot-ok"></span> Modal</h2>
       <div class="badges">
         <label for="c-21-react-modal-props" class="badge ok as-toggle">23 prop types</label>
-        
+        <label for="c-21-react-modal-info" class="badge info as-toggle">1 info</label>
         <label for="c-21-react-modal-stories" class="badge ok as-toggle">7 stories</label>
         
         
@@ -19628,13 +19744,13 @@ value?: string</code></pre>
     </div>
     <div class="meta" title="./packages/react/src/components/Modal/index.story.tsx">react-modal · ./packages/react/src/components/Modal/index.story.tsx</div>
     
-    <div class="hint">モーダルコンポーネント。</div>
+    
     
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  
+  <input id="c-21-react-modal-info" class="tg tg-info" type="checkbox" hidden />
   <input id="c-21-react-modal-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
@@ -19643,14 +19759,21 @@ value?: string</code></pre>
   <div class="panels">
     
     
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
     
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
-              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
               <span class="badge ok">23 prop types</span>
             </div>
-            <pre><code>Component: packages/react/src/components/Modal/index.tsx::Modal</code></pre>
+            <pre><code>Component: packages/react/src/components/Modal/index.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>/**
  * Identifies the element (or elements) that describes the object.
@@ -19672,13 +19795,13 @@ aria-label?: string
  */
 aria-labelledby?: string
 
-bottomSheet?: BottomSheet
+bottomSheet?: BottomSheet | undefined
+
+children: ReactNode
 
 className?: string
 
 closeButtonAriaLabel?: string
-
-css?: CSSProp&lt;DefaultTheme&gt; | ThemeProp&lt;DefaultTheme&gt;
 
 /**
  * The element&#39;s unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id).
@@ -19697,7 +19820,7 @@ isKeyboardDismissDisabled?: boolean = false
 
 isOpen: boolean
 
-key?: Key | null
+key?: Key | null | undefined
 
 onClose: () =&gt; void
 
@@ -19709,24 +19832,18 @@ overflowClip?: boolean
  */
 portalContainer?: HTMLElement
 
-/**
- * Allows getting a ref to the component instance.
- * Once the component unmounts, React will set `ref.current` to `null`
- * (or call the ref with `null` if you passed a callback ref).
- * @see {@link https://react.dev/learn/referencing-values-with-refs#refs-and-the-dom React Docs}
- */
-ref?: LegacyRef&lt;HTMLDivElement&gt;
+ref?: ((instance: HTMLDivElement | null) =&gt; void) | RefObject&lt;HTMLDivElement&gt; | null | undefined
 
 /**
  * The accessibility role for the dialog.
  */
-role?: &quot;alertdialog&quot; | &quot;dialog&quot; = &#39;dialog&#39;
+role?: &quot;dialog&quot; | &quot;alertdialog&quot; = &#39;dialog&#39;
 
 /**
  * `inside` にするとダイアログの高さを画面内に収め、`ModalBody` だけをスクロールさせる。
  * `ModalButtons` を `ModalBody` の外（後ろ）に置くとボタンは下に固定される
  */
-scroll?: Scroll
+scroll?: &quot;outside&quot; | &quot;inside&quot;
 
 /**
  * When user interacts with the argument element outside of the overlay ref,
@@ -19734,9 +19851,9 @@ scroll?: Scroll
  * out interaction with elements that should not dismiss the overlay.
  * By default, onClose will always be called on interaction outside the overlay ref.
  */
-shouldCloseOnInteractOutside?: ((element: Element) =&gt; boolean)
+shouldCloseOnInteractOutside?: (element: Element) =&gt; boolean
 
-size?: Size
+size?: &quot;S&quot; | &quot;M&quot; | &quot;L&quot;
 
 title: string
 
@@ -19777,18 +19894,20 @@ import { OverlayProvider } from 'react-aria';</code></pre>
               
               
               <pre><code>const Default = () =&gt; {
-    const state = useOverlayTriggerState({ defaultOpen })
-
-    return (
-        &lt;OverlayProvider&gt;
-            &lt;Button onClick={() =&gt; state.open()}&gt;Open Modal&lt;/Button&gt;
-            &lt;M
-                title=&quot;react/Title&quot;
-                isDismissable
-                isOpen={state.isOpen}
-                onClose={() =&gt; state.close()} /&gt;
-        &lt;/OverlayProvider&gt;
-    );
+  const state = useOverlayTriggerState({ defaultOpen })
+  return (
+    // Application must be wrapped in an OverlayProvider so that it can be
+    // hidden from screen readers when a modal opens.
+    &lt;OverlayProvider&gt;
+      &lt;Button onClick={() =&gt; state.open()}&gt;Open Modal&lt;/Button&gt;
+      &lt;M
+        title=&quot;react/Title&quot;
+        isDismissable
+        isOpen={state.isOpen}
+        onClose={() =&gt; state.close()}
+      /&gt;
+    &lt;/OverlayProvider&gt;
+  )
 };</code></pre>
               
             </div>
@@ -19800,18 +19919,18 @@ import { OverlayProvider } from 'react-aria';</code></pre>
               
               
               <pre><code>const TokenV2 = () =&gt; {
-    const state = useOverlayTriggerState({ defaultOpen: true })
-
-    return (
-        &lt;OverlayProvider&gt;
-            &lt;Button onClick={() =&gt; state.open()}&gt;Open Modal&lt;/Button&gt;
-            &lt;M
-                title=&quot;react/Title&quot;
-                isDismissable
-                isOpen={state.isOpen}
-                onClose={() =&gt; state.close()} /&gt;
-        &lt;/OverlayProvider&gt;
-    );
+  const state = useOverlayTriggerState({ defaultOpen: true })
+  return (
+    &lt;OverlayProvider&gt;
+      &lt;Button onClick={() =&gt; state.open()}&gt;Open Modal&lt;/Button&gt;
+      &lt;M
+        title=&quot;react/Title&quot;
+        isDismissable
+        isOpen={state.isOpen}
+        onClose={() =&gt; state.close()}
+      /&gt;
+    &lt;/OverlayProvider&gt;
+  )
 };</code></pre>
               
             </div>
@@ -19823,42 +19942,46 @@ import { OverlayProvider } from 'react-aria';</code></pre>
               
               
               <pre><code>const FullBottomSheet = () =&gt; {
-    const state = useOverlayTriggerState({ defaultOpen })
-
-    return (
-        &lt;OverlayProvider&gt;
-            &lt;Button onClick={() =&gt; state.open()}&gt;Open Modal&lt;/Button&gt;
-            &lt;Modal
-                title=&quot;react/Title&quot;
-                bottomSheet=&quot;full&quot;
-                isDismissable
-                isOpen={state.isOpen}
-                onClose={() =&gt; state.close()}&gt;
-                &lt;ModalHeader /&gt;
-                &lt;ModalBody&gt;
-                    &lt;ModalVStack&gt;
-                        &lt;StyledModalText&gt;Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod
-                                            placeat tenetur, necessitatibus laudantium cumque exercitationem
-                                            provident. Quaerat iure enim, eveniet dolores earum odio quo
-                                            possimus fugiat aspernatur, numquam, commodi repellat.
-                                          &lt;/StyledModalText&gt;
-                        &lt;ModalAlign&gt;
-                            &lt;TextField showLabel label=&quot;Name&quot; placeholder=&quot;Nagisa&quot; /&gt;
-                        &lt;/ModalAlign&gt;
-                        &lt;ModalAlign&gt;
-                            &lt;TextField showLabel label=&quot;Country&quot; placeholder=&quot;Tokyo&quot; /&gt;
-                        &lt;/ModalAlign&gt;
-                    &lt;/ModalVStack&gt;
-                    &lt;ModalButtons&gt;
-                        &lt;Button variant=&quot;Primary&quot; onClick={() =&gt; state.close()} fullWidth&gt;Apply
-                                          &lt;/Button&gt;
-                        &lt;Button onClick={() =&gt; state.close()} fullWidth&gt;Cancel
-                                          &lt;/Button&gt;
-                    &lt;/ModalButtons&gt;
-                &lt;/ModalBody&gt;
-            &lt;/Modal&gt;
-        &lt;/OverlayProvider&gt;
-    );
+  const state = useOverlayTriggerState({ defaultOpen })
+  return (
+    // Application must be wrapped in an OverlayProvider so that it can be
+    // hidden from screen readers when a modal opens.
+    &lt;OverlayProvider&gt;
+      &lt;Button onClick={() =&gt; state.open()}&gt;Open Modal&lt;/Button&gt;
+      &lt;Modal
+        title=&quot;react/Title&quot; bottomSheet=&quot;full&quot;
+        isDismissable
+        isOpen={state.isOpen}
+        onClose={() =&gt; state.close()}
+      &gt;
+        &lt;ModalHeader /&gt;
+        &lt;ModalBody&gt;
+          &lt;ModalVStack&gt;
+            &lt;StyledModalText&gt;
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod
+              placeat tenetur, necessitatibus laudantium cumque exercitationem
+              provident. Quaerat iure enim, eveniet dolores earum odio quo
+              possimus fugiat aspernatur, numquam, commodi repellat.
+            &lt;/StyledModalText&gt;
+            &lt;ModalAlign&gt;
+              &lt;TextField showLabel label=&quot;Name&quot; placeholder=&quot;Nagisa&quot; /&gt;
+            &lt;/ModalAlign&gt;
+            &lt;ModalAlign&gt;
+              &lt;TextField showLabel label=&quot;Country&quot; placeholder=&quot;Tokyo&quot; /&gt;
+            &lt;/ModalAlign&gt;
+          &lt;/ModalVStack&gt;
+          &lt;ModalButtons&gt;
+            &lt;Button variant=&quot;Primary&quot; onClick={() =&gt; state.close()} fullWidth&gt;
+              Apply
+            &lt;/Button&gt;
+            &lt;Button onClick={() =&gt; state.close()} fullWidth&gt;
+              Cancel
+            &lt;/Button&gt;
+          &lt;/ModalButtons&gt;
+        &lt;/ModalBody&gt;
+      &lt;/Modal&gt;
+    &lt;/OverlayProvider&gt;
+  )
 };</code></pre>
               
             </div>
@@ -19870,36 +19993,40 @@ import { OverlayProvider } from 'react-aria';</code></pre>
               
               
               <pre><code>const BottomSheet = () =&gt; {
-    const state = useOverlayTriggerState({ defaultOpen })
-
-    return (
-        &lt;OverlayProvider&gt;
-            &lt;Button onClick={() =&gt; state.open()}&gt;Open Modal&lt;/Button&gt;
-            &lt;Modal
-                title=&quot;react/Title&quot;
-                isOpen={state.isOpen}
-                onClose={() =&gt; state.close()}
-                bottomSheet
-                isDismissable&gt;
-                &lt;ModalHeader /&gt;
-                &lt;ModalBody&gt;
-                    &lt;ModalVStack&gt;
-                        &lt;StyledModalText&gt;Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod
-                                            placeat tenetur, necessitatibus laudantium cumque exercitationem
-                                            provident. Quaerat iure enim, eveniet dolores earum odio quo
-                                            possimus fugiat aspernatur, numquam, commodi repellat.
-                                          &lt;/StyledModalText&gt;
-                    &lt;/ModalVStack&gt;
-                    &lt;ModalButtons&gt;
-                        &lt;Checkbox checked&gt;test checkbox&lt;/Checkbox&gt;
-                        &lt;Button variant=&quot;Danger&quot; onClick={() =&gt; state.close()} fullWidth&gt;削除する
-                                          &lt;/Button&gt;
-                        &lt;ModalDismissButton&gt;キャンセル&lt;/ModalDismissButton&gt;
-                    &lt;/ModalButtons&gt;
-                &lt;/ModalBody&gt;
-            &lt;/Modal&gt;
-        &lt;/OverlayProvider&gt;
-    );
+  const state = useOverlayTriggerState({ defaultOpen })
+  return (
+    // Application must be wrapped in an OverlayProvider so that it can be
+    // hidden from screen readers when a modal opens.
+    &lt;OverlayProvider&gt;
+      &lt;Button onClick={() =&gt; state.open()}&gt;Open Modal&lt;/Button&gt;
+      &lt;Modal
+        title=&quot;react/Title&quot;
+        isOpen={state.isOpen}
+        onClose={() =&gt; state.close()}
+        bottomSheet
+        isDismissable
+      &gt;
+        &lt;ModalHeader /&gt;
+        &lt;ModalBody&gt;
+          &lt;ModalVStack&gt;
+            &lt;StyledModalText&gt;
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod
+              placeat tenetur, necessitatibus laudantium cumque exercitationem
+              provident. Quaerat iure enim, eveniet dolores earum odio quo
+              possimus fugiat aspernatur, numquam, commodi repellat.
+            &lt;/StyledModalText&gt;
+          &lt;/ModalVStack&gt;
+          &lt;ModalButtons&gt;
+            &lt;Checkbox checked&gt;test checkbox&lt;/Checkbox&gt;
+            &lt;Button variant=&quot;Danger&quot; onClick={() =&gt; state.close()} fullWidth&gt;
+              削除する
+            &lt;/Button&gt;
+            &lt;ModalDismissButton&gt;キャンセル&lt;/ModalDismissButton&gt;
+          &lt;/ModalButtons&gt;
+        &lt;/ModalBody&gt;
+      &lt;/Modal&gt;
+    &lt;/OverlayProvider&gt;
+  )
 };</code></pre>
               
             </div>
@@ -19911,29 +20038,35 @@ import { OverlayProvider } from 'react-aria';</code></pre>
               
               
               <pre><code>const NotDismmissableStory = () =&gt; {
-    const state = useOverlayTriggerState({ defaultOpen })
+  const state = useOverlayTriggerState({ defaultOpen })
+  return (
+    &lt;OverlayProvider&gt;
+      &lt;Button onClick={() =&gt; state.open()}&gt;Open Modal&lt;/Button&gt;
 
-    return (
-        &lt;OverlayProvider&gt;
-            &lt;Button onClick={() =&gt; state.open()}&gt;Open Modal&lt;/Button&gt;
-            &lt;Modal title=&quot;react/Title&quot; isOpen={state.isOpen} onClose={() =&gt; state.close()}&gt;
-                &lt;ModalHeader /&gt;
-                &lt;ModalBody&gt;
-                    &lt;ModalVStack&gt;
-                        &lt;StyledModalText&gt;Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod
-                                            placeat tenetur, necessitatibus laudantium cumque exercitationem
-                                            provident. Quaerat iure enim, eveniet dolores earum odio quo
-                                            possimus fugiat aspernatur, numquam, commodi repellat.
-                                          &lt;/StyledModalText&gt;
-                    &lt;/ModalVStack&gt;
-                    &lt;ModalButtons&gt;
-                        &lt;Button variant=&quot;Primary&quot; onClick={() =&gt; state.close()} fullWidth&gt;OK
-                                          &lt;/Button&gt;
-                    &lt;/ModalButtons&gt;
-                &lt;/ModalBody&gt;
-            &lt;/Modal&gt;
-        &lt;/OverlayProvider&gt;
-    );
+      &lt;Modal
+        title=&quot;react/Title&quot;
+        isOpen={state.isOpen}
+        onClose={() =&gt; state.close()}
+      &gt;
+        &lt;ModalHeader /&gt;
+        &lt;ModalBody&gt;
+          &lt;ModalVStack&gt;
+            &lt;StyledModalText&gt;
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod
+              placeat tenetur, necessitatibus laudantium cumque exercitationem
+              provident. Quaerat iure enim, eveniet dolores earum odio quo
+              possimus fugiat aspernatur, numquam, commodi repellat.
+            &lt;/StyledModalText&gt;
+          &lt;/ModalVStack&gt;
+          &lt;ModalButtons&gt;
+            &lt;Button variant=&quot;Primary&quot; onClick={() =&gt; state.close()} fullWidth&gt;
+              OK
+            &lt;/Button&gt;
+          &lt;/ModalButtons&gt;
+        &lt;/ModalBody&gt;
+      &lt;/Modal&gt;
+    &lt;/OverlayProvider&gt;
+  )
 };</code></pre>
               
             </div>
@@ -19945,23 +20078,24 @@ import { OverlayProvider } from 'react-aria';</code></pre>
               
               
               <pre><code>const BackgroundScroll = () =&gt; {
-    const state = useOverlayTriggerState({ defaultOpen })
-
-    return (
-        &lt;OverlayProvider&gt;
-            &lt;div
-                style={{
-                  height: 1024,
-                }}&gt;
-                &lt;Button onClick={() =&gt; state.open()}&gt;Open Modal&lt;/Button&gt;
-            &lt;/div&gt;
-            &lt;M
-                title=&quot;react/Title&quot;
-                isDismissable
-                isOpen={state.isOpen}
-                onClose={() =&gt; state.close()} /&gt;
-        &lt;/OverlayProvider&gt;
-    );
+  const state = useOverlayTriggerState({ defaultOpen })
+  return (
+    &lt;OverlayProvider&gt;
+      &lt;div
+        style={{
+          height: 1024,
+        }}
+      &gt;
+        &lt;Button onClick={() =&gt; state.open()}&gt;Open Modal&lt;/Button&gt;
+      &lt;/div&gt;
+      &lt;M
+        title=&quot;react/Title&quot;
+        isDismissable
+        isOpen={state.isOpen}
+        onClose={() =&gt; state.close()}
+      /&gt;
+    &lt;/OverlayProvider&gt;
+  )
 };</code></pre>
               
             </div>
@@ -19973,39 +20107,39 @@ import { OverlayProvider } from 'react-aria';</code></pre>
               
               
               <pre><code>const ScrollInside = () =&gt; {
-    const state = useOverlayTriggerState({ defaultOpen })
-
-    return (
-        &lt;OverlayProvider&gt;
-            &lt;Button onClick={() =&gt; state.open()}&gt;Open Modal&lt;/Button&gt;
-            &lt;Modal
-                title=&quot;react/Title&quot;
-                scroll=&quot;inside&quot;
-                isDismissable
-                isOpen={state.isOpen}
-                onClose={() =&gt; state.close()}&gt;
-                &lt;ModalHeader /&gt;
-                &lt;ModalBody&gt;
-                    &lt;ModalVStack&gt;
-                        {Array.from({ length: 12 }, (_, i) =&gt; (
-                          &lt;StyledModalText key={i}&gt;
-                            {i + 1}. Lorem ipsum dolor sit amet consectetur adipisicing
-                            elit. Quod placeat tenetur, necessitatibus laudantium cumque
-                            exercitationem provident. Quaerat iure enim, eveniet dolores
-                            earum odio quo possimus fugiat aspernatur, numquam, commodi
-                            repellat.
-                          &lt;/StyledModalText&gt;
-                        ))}
-                    &lt;/ModalVStack&gt;
-                &lt;/ModalBody&gt;
-                &lt;ModalButtons&gt;
-                    &lt;Button variant=&quot;Primary&quot; onClick={() =&gt; state.close()} fullWidth&gt;Apply
-                                    &lt;/Button&gt;
-                    &lt;ModalDismissButton&gt;Cancel&lt;/ModalDismissButton&gt;
-                &lt;/ModalButtons&gt;
-            &lt;/Modal&gt;
-        &lt;/OverlayProvider&gt;
-    );
+  const state = useOverlayTriggerState({ defaultOpen })
+  return (
+    &lt;OverlayProvider&gt;
+      &lt;Button onClick={() =&gt; state.open()}&gt;Open Modal&lt;/Button&gt;
+      &lt;Modal
+        title=&quot;react/Title&quot; scroll=&quot;inside&quot;
+        isDismissable
+        isOpen={state.isOpen}
+        onClose={() =&gt; state.close()}
+      &gt;
+        &lt;ModalHeader /&gt;
+        &lt;ModalBody&gt;
+          &lt;ModalVStack&gt;
+            {Array.from({ length: 12 }, (_, i) =&gt; (
+              &lt;StyledModalText key={i}&gt;
+                {i + 1}. Lorem ipsum dolor sit amet consectetur adipisicing
+                elit. Quod placeat tenetur, necessitatibus laudantium cumque
+                exercitationem provident. Quaerat iure enim, eveniet dolores
+                earum odio quo possimus fugiat aspernatur, numquam, commodi
+                repellat.
+              &lt;/StyledModalText&gt;
+            ))}
+          &lt;/ModalVStack&gt;
+        &lt;/ModalBody&gt;
+        &lt;ModalButtons&gt;
+          &lt;Button variant=&quot;Primary&quot; onClick={() =&gt; state.close()} fullWidth&gt;
+            Apply
+          &lt;/Button&gt;
+          &lt;ModalDismissButton&gt;Cancel&lt;/ModalDismissButton&gt;
+        &lt;/ModalButtons&gt;
+      &lt;/Modal&gt;
+    &lt;/OverlayProvider&gt;
+  )
 };</code></pre>
               
             </div>
@@ -20064,32 +20198,26 @@ import { OverlayProvider } from 'react-aria';</code></pre>
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
-              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
               <span class="badge ok">8 prop types</span>
             </div>
-            <pre><code>Component: packages/react/src/components/MultiSelect/index.tsx::MultiSelect</code></pre>
+            <pre><code>Component: packages/react/src/components/MultiSelect/index.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>className?: string
+            <pre><code>children?: ReactNode
 
-css?: CSSProp&lt;DefaultTheme&gt; | ThemeProp&lt;DefaultTheme&gt;
+className?: string
 
 disabled?: boolean = false
 
-key?: Key | null
+key?: Key | null | undefined
 
-onChange?: ((payload: { value: string; selected: boolean; }) =&gt; void)
+onChange?: (payload: { value: string; selected: boolean; }) =&gt; void
 
-/**
- * Allows getting a ref to the component instance.
- * Once the component unmounts, React will set `ref.current` to `null`
- * (or call the ref with `null` if you passed a callback ref).
- * @see {@link https://react.dev/learn/referencing-values-with-refs#refs-and-the-dom React Docs}
- */
-ref?: LegacyRef&lt;HTMLInputElement&gt;
+ref?: ((instance: HTMLInputElement | null) =&gt; void) | RefObject&lt;HTMLInputElement&gt; | null | undefined
 
 value: string
 
-variant?: &quot;default&quot; | &quot;overlay&quot; = default</code></pre>
+variant?: &quot;default&quot; | &quot;overlay&quot; = &#39;default&#39;</code></pre>
           </div>
         </div>
     
@@ -20319,10 +20447,10 @@ variant?: &quot;default&quot; | &quot;overlay&quot; = default</code></pre>
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
-              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
               <span class="badge ok">4 prop types</span>
             </div>
-            <pre><code>Component: packages/react-sandbox/src/components/Pager/index.tsx::Pager</code></pre>
+            <pre><code>Component: packages/react-sandbox/src/components/Pager/index.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>onChange: (newPage: number) =&gt; void
 
@@ -20376,7 +20504,7 @@ pageRangeDisplayed?: number</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Pagination</h2>
       <div class="badges">
-        <label for="c-24-react-pagination-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-24-react-pagination-props" class="badge ok as-toggle">10 prop types</label>
         <label for="c-24-react-pagination-info" class="badge info as-toggle">1 info</label>
         <label for="c-24-react-pagination-stories" class="badge ok as-toggle">10 stories</label>
         
@@ -20411,38 +20539,36 @@ pageRangeDisplayed?: number</code></pre>
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
-              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
-              <span class="badge ok">11 prop types</span>
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">10 prop types</span>
             </div>
-            <pre><code>Component: packages/react/src/components/Pagination/index.tsx::Pagination</code></pre>
+            <pre><code>Component: packages/react/src/components/Pagination/index.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>ariaLabelNext?: string = Next
+            <pre><code>ariaLabelNext?: string = &#39;Next&#39;
 
-ariaLabelPrev?: string = Previous
+ariaLabelPrev?: string = &#39;Previous&#39;
 
 /**
  * The component used for link elements. Receives `href`, `className`, and `children`.
  */
-component?: ElementType&lt;any, keyof IntrinsicElements&gt; = &#39;a&#39;
-
-css?: CSSProp&lt;DefaultTheme&gt; | ThemeProp&lt;DefaultTheme&gt;
+component?: &quot;a&quot; = &#39;a&#39; as T
 
 /**
  * Additional props passed to all link elements (e.g. Next.js Link&#39;s scroll, prefetch).
  */
-linkProps?: Omit&lt;PropsWithoutRef&lt;ComponentProps&lt;T&gt;&gt;, &quot;children&quot; | &quot;href&quot;&gt;
+linkProps?: Omit&lt;Omit&lt;DetailedHTMLProps&lt;AnchorHTMLAttributes&lt;HTMLAnchorElement&gt;, HTMLAnchorElement&gt;, &quot;ref&quot;&gt;, &quot;children&quot; | &quot;href&quot;&gt;
 
-makeUrl?: ((page: number) =&gt; string)
+makeUrl?: ((page: number) =&gt; string) | undefined
 
-onChange?: ((newPage: number) =&gt; void)
+onChange?: ((newPage: number) =&gt; void) | undefined
 
 page: number
 
 pageCount: number
 
-pageRangeDisplayed?: PageRangeDisplayed
+pageRangeDisplayed?: 5 | 7
 
-size?: Size = M</code></pre>
+size?: &quot;S&quot; | &quot;M&quot; = &#39;M&#39;</code></pre>
           </div>
         </div>
     
@@ -20515,7 +20641,12 @@ size?: Size = M</code></pre>
               </div>
               
               
-              <pre><code>const PageRange5 = () =&gt; &lt;PaginationWithState page={5} pageCount={10} pageRangeDisplayed={5} size=&quot;S&quot; /&gt;;</code></pre>
+              <pre><code>const PageRange5 = () =&gt; &lt;PaginationWithState
+  page={5}
+  pageCount={10}
+  pageRangeDisplayed={5}
+  size=&quot;S&quot;
+/&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -20525,7 +20656,11 @@ size?: Size = M</code></pre>
               </div>
               
               
-              <pre><code>const TokenV2 = () =&gt; &lt;PaginationWithState page={50} pageCount={103} pageRangeDisplayed={5} /&gt;;</code></pre>
+              <pre><code>const TokenV2 = () =&gt; &lt;PaginationWithState
+  page={50}
+  pageCount={103}
+  pageRangeDisplayed={5}
+/&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -20535,7 +20670,10 @@ size?: Size = M</code></pre>
               </div>
               
               
-              <pre><code>const LinkPaginationStory = () =&gt; &lt;LinkPaginationWithState page={5} pageCount={10} /&gt;;</code></pre>
+              <pre><code>const LinkPaginationStory = () =&gt; &lt;LinkPaginationWithState
+  page={5}
+  pageCount={10}
+/&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -20546,9 +20684,14 @@ size?: Size = M</code></pre>
               
               
               <pre><code>const LinkPaginationWithLinkProps = () =&gt; &lt;div&gt;
-    &lt;p style={{ marginBottom: 8, fontSize: 14, color: &#39;#666&#39; }}&gt;linkProps を渡した例（scroll: &#39;marker&#39; は Next.js Link 用）
-              &lt;/p&gt;
-    &lt;LinkPaginationWithState page={5} pageCount={10} linkProps={{ scroll: &#39;marker&#39; }} /&gt;
+  &lt;p style={{ marginBottom: 8, fontSize: 14, color: &#39;#666&#39; }}&gt;
+    linkProps を渡した例（scroll: &amp;apos;marker&amp;apos; は Next.js Link 用）
+  &lt;/p&gt;
+  &lt;LinkPaginationWithState
+    page={5}
+    pageCount={10}
+    linkProps={{ scroll: &#39;marker&#39; }}
+  /&gt;
 &lt;/div&gt;;</code></pre>
               
             </div>
@@ -20619,13 +20762,9 @@ size?: Size = M</code></pre>
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-  21 | })
-  22 |
+packages/icons/src/PixivIcon.story.tsx: (23:0)
 &gt; 23 | const meta: Meta&lt;Props&gt; = {
      | ^
-  24 |   title: &#39;Icons/PixivIcon (&lt;pixiv-icon&gt;)&#39;,
-  25 |   argTypes: {
-  26 |     color: {
 
 ./packages/icons/src/PixivIcon.story.tsx:
 import styled, { createGlobalStyle } from &#39;styled-components&#39;
@@ -20937,7 +21076,7 @@ export const RawIconFile: StoryObj&lt;Props&gt; = {
               </div>
               
               
-              <pre><code>const Default = props =&gt; {
+              <pre><code>const Default = (props) =&gt; {
   return (
     &lt;&gt;
       &lt;IconGroup {...props} /&gt;
@@ -20975,14 +21114,19 @@ export const RawIconFile: StoryObj&lt;Props&gt; = {
               
               
               <pre><code>const WithFixedSize = () =&gt; {
-    return (
-        &lt;&gt;
-            &lt;IconDef color={color}&gt;
-                &lt;pixiv-icon fixed-size=&quot;60&quot; name={name} scale={scale} /&gt;アイコンと文字
-                        &lt;/IconDef&gt;
-            &lt;Global /&gt;
-        &lt;/&gt;
-    );
+  return (
+    &lt;&gt;
+      &lt;IconDef color={color}&gt;
+        &lt;pixiv-icon
+          fixed-size=&quot;60&quot;
+          name={name}
+          scale={scale}
+        /&gt;
+        アイコンと文字
+      &lt;/IconDef&gt;
+      &lt;Global /&gt;
+    &lt;/&gt;
+  )
 };</code></pre>
               
             </div>
@@ -20994,14 +21138,19 @@ export const RawIconFile: StoryObj&lt;Props&gt; = {
               
               
               <pre><code>const WithUnsafeNonGuidelineScale = () =&gt; {
-    return (
-        &lt;&gt;
-            &lt;IconDef color={color}&gt;
-                &lt;pixiv-icon unsafe-non-guideline-scale=&quot;3.75&quot; name={name} scale={scale} /&gt;アイコンと文字 (deprecated)
-                        &lt;/IconDef&gt;
-            &lt;Global /&gt;
-        &lt;/&gt;
-    );
+  return (
+    &lt;&gt;
+      &lt;IconDef color={color}&gt;
+        &lt;pixiv-icon
+          unsafe-non-guideline-scale=&quot;3.75&quot;
+          name={name}
+          scale={scale}
+        /&gt;
+        アイコンと文字 (deprecated)
+      &lt;/IconDef&gt;
+      &lt;Global /&gt;
+    &lt;/&gt;
+  )
 };</code></pre>
               
             </div>
@@ -21045,7 +21194,7 @@ export const RawIconFile: StoryObj&lt;Props&gt; = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Popover</h2>
       <div class="badges">
-        <label for="c-26-react-internals-popover-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-26-react-internals-popover-props" class="badge ok as-toggle">6 prop types</label>
         
         <label for="c-26-react-internals-popover-stories" class="badge ok as-toggle">1 story</label>
         
@@ -21076,12 +21225,14 @@ triggerRefの付近に画面内に収まるように表示される</div>
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
-              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
-              <span class="badge ok">5 prop types</span>
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">6 prop types</span>
             </div>
-            <pre><code>Component: packages/react/src/components/DropdownSelector/Popover/index.tsx::Popover</code></pre>
+            <pre><code>Component: packages/react/src/components/DropdownSelector/Popover/index.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>/**
+            <pre><code>children: ReactNode
+
+/**
  * A tmp workaround for react-aria above 3.27.3 setting overlay element to inert and causing background to be clickable.
  * This may become default at next major.
  * https://github.com/adobe/react-spectrum/pull/8796
@@ -21203,26 +21354,20 @@ triggerRef: RefObject&lt;Element | null&gt;</code></pre>
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
-              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
               <span class="badge ok">6 prop types</span>
             </div>
-            <pre><code>Component: packages/react/src/components/Radio/index.tsx::Radio</code></pre>
+            <pre><code>Component: packages/react/src/components/Radio/index.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>className?: string
+            <pre><code>children?: ReactNode
 
-css?: CSSProp&lt;DefaultTheme&gt; | ThemeProp&lt;DefaultTheme&gt;
+className?: string
 
 disabled?: boolean = false
 
-key?: Key | null
+key?: Key | null | undefined
 
-/**
- * Allows getting a ref to the component instance.
- * Once the component unmounts, React will set `ref.current` to `null`
- * (or call the ref with `null` if you passed a callback ref).
- * @see {@link https://react.dev/learn/referencing-values-with-refs#refs-and-the-dom React Docs}
- */
-ref?: LegacyRef&lt;HTMLInputElement&gt;
+ref?: ((instance: HTMLInputElement | null) =&gt; void) | RefObject&lt;HTMLInputElement&gt; | null | undefined
 
 value: string</code></pre>
           </div>
@@ -21248,23 +21393,24 @@ value: string</code></pre>
               
               
               <pre><code>const Default = () =&gt; {
-    const [value, setValue] = useState&lt;Option&gt;(options[0])
+  const [value, setValue] = useState&lt;Option&gt;(options[0])
 
-    return (
-        &lt;LayoutDiv&gt;
-            &lt;RadioGroup
-                name=&quot;default_story&quot;
-                label=&quot;default story&quot;
-                value={value}
-                onChange={setValue}&gt;
-                {options.map((option) =&gt; (
-                  &lt;Radio key={option} value={option}&gt;
-                    Value {option}
-                  &lt;/Radio&gt;
-                ))}
-            &lt;/RadioGroup&gt;
-        &lt;/LayoutDiv&gt;
-    );
+  return (
+    &lt;LayoutDiv&gt;
+      &lt;RadioGroup&lt;Option&gt;
+        name=&quot;default_story&quot;
+        label=&quot;default story&quot;
+        value={value}
+        onChange={setValue}
+      &gt;
+        {options.map((option) =&gt; (
+          &lt;Radio key={option} value={option}&gt;
+            Value {option}
+          &lt;/Radio&gt;
+        ))}
+      &lt;/RadioGroup&gt;
+    &lt;/LayoutDiv&gt;
+  )
 };</code></pre>
               
             </div>
@@ -21478,13 +21624,9 @@ value: string</code></pre>
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-  301 | import { createGlobalStyle } from &#39;styled-components&#39;
-  302 |
+packages/icons/src/react/v1/index.story.tsx: (303:0)
 &gt; 303 | export default {
       | ^
-  304 |   title: &#39;Icons/v1/react&#39;,
-  305 |   parameters: {
-  306 |     storyshots: {
 
 ./packages/icons/src/react/v1/index.story.tsx:
 /* eslint-disable */
@@ -25178,13 +25320,9 @@ const Global = createGlobalStyle`
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-  538 | import { createGlobalStyle } from &#39;styled-components&#39;
-  539 |
+packages/icons/src/react/v2/index.story.tsx: (540:0)
 &gt; 540 | export default {
       | ^
-  541 |   title: &#39;Icons/v2/react&#39;,
-  542 |   parameters: {
-  543 |     storyshots: {
 
 ./packages/icons/src/react/v2/index.story.tsx:
 /* eslint-disable */
@@ -31694,7 +31832,7 @@ const Global = createGlobalStyle`
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> SegmentedControl</h2>
       <div class="badges">
-        <label for="c-30-react-segmentedcontrol-props" class="badge ok as-toggle">15 prop types</label>
+        <label for="c-30-react-segmentedcontrol-props" class="badge ok as-toggle">14 prop types</label>
         <label for="c-30-react-segmentedcontrol-info" class="badge info as-toggle">1 info</label>
         <label for="c-30-react-segmentedcontrol-stories" class="badge ok as-toggle">8 stories</label>
         
@@ -31729,14 +31867,12 @@ const Global = createGlobalStyle`
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
-              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
-              <span class="badge ok">15 prop types</span>
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">14 prop types</span>
             </div>
-            <pre><code>Component: packages/react/src/components/SegmentedControl/index.tsx::SegmentedControl</code></pre>
+            <pre><code>Component: packages/react/src/components/SegmentedControl/index.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>className?: string
-
-css?: CSSProp&lt;DefaultTheme&gt; | ThemeProp&lt;DefaultTheme&gt;
 
 data: string[] | SegmentedControlItem[]
 
@@ -31748,21 +31884,15 @@ fullWidth?: boolean
 
 id?: string
 
-key?: Key | null
+key?: Key | null | undefined
 
 name?: string
 
-onChange?: ((value: string) =&gt; void)
+onChange?: (value: string) =&gt; void
 
 readonly?: boolean
 
-/**
- * Allows getting a ref to the component instance.
- * Once the component unmounts, React will set `ref.current` to `null`
- * (or call the ref with `null` if you passed a callback ref).
- * @see {@link https://react.dev/learn/referencing-values-with-refs#refs-and-the-dom React Docs}
- */
-ref?: LegacyRef&lt;HTMLDivElement&gt;
+ref?: ((instance: HTMLDivElement | null) =&gt; void) | RefObject&lt;HTMLDivElement&gt; | null | undefined
 
 required?: boolean
 
@@ -31791,14 +31921,17 @@ value?: string</code></pre>
               </div>
               
               
-              <pre><code>const StringSegments = () =&gt; &lt;SegmentedControl
+              <pre><code>const StringSegments = () =&gt; (
+  &lt;SegmentedControl
     name=&quot;test&quot;
     data={[&#39;option1&#39;, &#39;option2&#39;, &#39;option3&#39;]}
     disabled={false}
     readonly={false}
     required={false}
     uniformSegmentWidth={false}
-    fullWidth={false} /&gt;;</code></pre>
+    fullWidth={false}
+  /&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -31808,7 +31941,8 @@ value?: string</code></pre>
               </div>
               
               
-              <pre><code>const ObjectSegments = () =&gt; &lt;SegmentedControl
+              <pre><code>const ObjectSegments = () =&gt; (
+  &lt;SegmentedControl
     name=&quot;test&quot;
     data={[
       { label: &#39;選択肢1&#39;, value: &#39;option1&#39; },
@@ -31820,7 +31954,9 @@ value?: string</code></pre>
     readonly={false}
     required={false}
     uniformSegmentWidth={false}
-    fullWidth={false} /&gt;;</code></pre>
+    fullWidth={false}
+  /&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -31830,7 +31966,8 @@ value?: string</code></pre>
               </div>
               
               
-              <pre><code>const RandomLengthSegments = () =&gt; &lt;SegmentedControl
+              <pre><code>const RandomLengthSegments = () =&gt; (
+  &lt;SegmentedControl
     name=&quot;test&quot;
     data={[
       { label: &#39;なが〜〜い選択肢&#39;, value: &#39;option1&#39; },
@@ -31841,7 +31978,9 @@ value?: string</code></pre>
     readonly={false}
     required={false}
     uniformSegmentWidth={false}
-    fullWidth={false} /&gt;;</code></pre>
+    fullWidth={false}
+  /&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -31851,7 +31990,8 @@ value?: string</code></pre>
               </div>
               
               
-              <pre><code>const UniformWidthSegments = () =&gt; &lt;SegmentedControl
+              <pre><code>const UniformWidthSegments = () =&gt; (
+  &lt;SegmentedControl
     name=&quot;test&quot;
     data={[
       { label: &#39;なが〜〜い選択肢&#39;, value: &#39;option1&#39; },
@@ -31862,7 +32002,9 @@ value?: string</code></pre>
     readonly={false}
     required={false}
     uniformSegmentWidth
-    fullWidth={false} /&gt;;</code></pre>
+    fullWidth={false}
+  /&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -31872,7 +32014,8 @@ value?: string</code></pre>
               </div>
               
               
-              <pre><code>const UniformWidthSegmentsWhenShortLabel = () =&gt; &lt;SegmentedControl
+              <pre><code>const UniformWidthSegmentsWhenShortLabel = () =&gt; (
+  &lt;SegmentedControl
     name=&quot;test&quot;
     data={[
       { label: &#39;選&#39;, value: &#39;option1&#39; },
@@ -31883,7 +32026,9 @@ value?: string</code></pre>
     readonly={false}
     required={false}
     uniformSegmentWidth
-    fullWidth={false} /&gt;;</code></pre>
+    fullWidth={false}
+  /&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -31893,7 +32038,8 @@ value?: string</code></pre>
               </div>
               
               
-              <pre><code>const FullWidthSegments = () =&gt; &lt;SegmentedControl
+              <pre><code>const FullWidthSegments = () =&gt; (
+  &lt;SegmentedControl
     name=&quot;test&quot;
     data={[
       { label: &#39;選択肢1&#39;, value: &#39;option1&#39; },
@@ -31904,7 +32050,9 @@ value?: string</code></pre>
     readonly={false}
     required={false}
     uniformSegmentWidth={false}
-    fullWidth /&gt;;</code></pre>
+    fullWidth
+  /&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -31914,7 +32062,8 @@ value?: string</code></pre>
               </div>
               
               
-              <pre><code>const UniformWidthAndFullWidthSegments = () =&gt; &lt;SegmentedControl
+              <pre><code>const UniformWidthAndFullWidthSegments = () =&gt; (
+  &lt;SegmentedControl
     name=&quot;test&quot;
     data={[
       { label: &#39;なが〜〜い選択肢&#39;, value: &#39;option1&#39; },
@@ -31925,7 +32074,9 @@ value?: string</code></pre>
     readonly={false}
     required={false}
     uniformSegmentWidth
-    fullWidth /&gt;;</code></pre>
+    fullWidth
+  /&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -31935,7 +32086,8 @@ value?: string</code></pre>
               </div>
               
               
-              <pre><code>const TokenV2 = () =&gt; &lt;SegmentedControl
+              <pre><code>const TokenV2 = () =&gt; (
+  &lt;SegmentedControl
     name=&quot;token-v2&quot;
     data={[
       { label: &#39;選択肢1&#39;, value: &#39;option1&#39; },
@@ -31947,7 +32099,9 @@ value?: string</code></pre>
     readonly={false}
     required={false}
     uniformSegmentWidth
-    fullWidth={false} /&gt;;</code></pre>
+    fullWidth={false}
+  /&gt;
+);</code></pre>
               
             </div>
         </div>
@@ -31998,13 +32152,9 @@ value?: string</code></pre>
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>No component file found for the &quot;SnackbarDemo&quot; component.
-  13 | }
-  14 |
+packages/react/src/components/Notification/Snackbar/index.story.tsx: (15:0)
 &gt; 15 | export default {
      | ^
-  16 |   title: &#39;react/Snackbar&#39;,
-  17 |   component: SnackbarDemo,
-  18 |   parameters: {
 
 ./packages/react/src/components/Notification/Snackbar/index.story.tsx:
 import { useEffect, type ReactNode } from &#39;react&#39;
@@ -32263,12 +32413,13 @@ export const Dim: StoryObj&lt;SnackbarStoryArgs&gt; = {
               
               
               <pre><code>const Default = () =&gt; &lt;SnackbarDemo
-    message=&quot;保存しました&quot;
-    position=&quot;bottom&quot;
-    duration={5000}
-    order=&quot;queue&quot;
-    dim={false}
-    zIndex={20} /&gt;;</code></pre>
+  message=&quot;保存しました&quot;
+  position=&quot;bottom&quot;
+  duration={5000}
+  order=&quot;queue&quot;
+  dim={false}
+  zIndex={20}
+/&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -32279,12 +32430,13 @@ export const Dim: StoryObj&lt;SnackbarStoryArgs&gt; = {
               
               
               <pre><code>const LongMessage = () =&gt; &lt;SnackbarDemo
-    message=&quot;保存した内容はすべての端末に同期され、あとから設定画面で変更できます。長いメッセージは2行を超えると省略されます&quot;
-    position=&quot;bottom&quot;
-    duration={5000}
-    order=&quot;queue&quot;
-    dim={false}
-    zIndex={20} /&gt;;</code></pre>
+  message=&quot;保存した内容はすべての端末に同期され、あとから設定画面で変更できます。長いメッセージは2行を超えると省略されます&quot;
+  position=&quot;bottom&quot;
+  duration={5000}
+  order=&quot;queue&quot;
+  dim={false}
+  zIndex={20}
+/&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -32295,14 +32447,17 @@ export const Dim: StoryObj&lt;SnackbarStoryArgs&gt; = {
               
               
               <pre><code>const WithLineBreak = () =&gt; &lt;SnackbarDemo
-    message={(&lt;&gt;保存に失敗しました
-              &lt;br /&gt;通信環境を確認してください
-            &lt;/&gt;)}
-    position=&quot;bottom&quot;
-    duration={5000}
-    order=&quot;queue&quot;
-    dim={false}
-    zIndex={20} /&gt;;</code></pre>
+  message={&lt;&gt;
+    保存に失敗しました
+    &lt;br /&gt;
+    通信環境を確認してください
+  &lt;/&gt;}
+  position=&quot;bottom&quot;
+  duration={5000}
+  order=&quot;queue&quot;
+  dim={false}
+  zIndex={20}
+/&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -32313,13 +32468,14 @@ export const Dim: StoryObj&lt;SnackbarStoryArgs&gt; = {
               
               
               <pre><code>const WithAction = () =&gt; &lt;SnackbarDemo
-    message=&quot;保存しました&quot;
-    position=&quot;bottom&quot;
-    duration={5000}
-    order=&quot;queue&quot;
-    dim={false}
-    zIndex={20}
-    actionChildren=&quot;取り消す&quot; /&gt;;</code></pre>
+  message=&quot;保存しました&quot;
+  position=&quot;bottom&quot;
+  duration={5000}
+  order=&quot;queue&quot;
+  dim={false}
+  zIndex={20}
+  actionChildren=&quot;取り消す&quot;
+/&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -32330,12 +32486,13 @@ export const Dim: StoryObj&lt;SnackbarStoryArgs&gt; = {
               
               
               <pre><code>const Top = () =&gt; &lt;SnackbarDemo
-    message=&quot;上部に表示します&quot;
-    position=&quot;top&quot;
-    duration={5000}
-    order=&quot;queue&quot;
-    dim={false}
-    zIndex={20} /&gt;;</code></pre>
+  message=&quot;上部に表示します&quot;
+  position=&quot;top&quot;
+  duration={5000}
+  order=&quot;queue&quot;
+  dim={false}
+  zIndex={20}
+/&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -32346,13 +32503,14 @@ export const Dim: StoryObj&lt;SnackbarStoryArgs&gt; = {
               
               
               <pre><code>const Dim = () =&gt; &lt;SnackbarDemo
-    message=&quot;Dim の Snackbar&quot;
-    position=&quot;bottom&quot;
-    duration={5000}
-    order=&quot;queue&quot;
-    dim
-    zIndex={20}
-    actionChildren=&quot;閉じる&quot; /&gt;;</code></pre>
+  message=&quot;Dim の Snackbar&quot;
+  position=&quot;bottom&quot;
+  duration={5000}
+  order=&quot;queue&quot;
+  dim
+  zIndex={20}
+  actionChildren=&quot;閉じる&quot;
+/&gt;;</code></pre>
               
             </div>
         </div>
@@ -32375,7 +32533,7 @@ export const Dim: StoryObj&lt;SnackbarStoryArgs&gt; = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Switch</h2>
       <div class="badges">
-        <label for="c-32-react-switch-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-32-react-switch-props" class="badge ok as-toggle">1 prop type</label>
         <label for="c-32-react-switch-info" class="badge info as-toggle">1 info</label>
         <label for="c-32-react-switch-stories" class="badge ok as-toggle">5 stories</label>
         
@@ -32410,14 +32568,12 @@ export const Dim: StoryObj&lt;SnackbarStoryArgs&gt; = {
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
-              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
-              <span class="badge ok">2 prop types</span>
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">1 prop type</span>
             </div>
-            <pre><code>Component: packages/react/src/components/Switch/index.tsx::Switch</code></pre>
+            <pre><code>Component: packages/react/src/components/Switch/index.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>css?: CSSProp&lt;DefaultTheme&gt; | ThemeProp&lt;DefaultTheme&gt;
-
-onChange?: ((checked: boolean) =&gt; void)</code></pre>
+            <pre><code>onChange?: (checked: boolean) =&gt; void</code></pre>
           </div>
         </div>
     
@@ -32440,19 +32596,19 @@ onChange?: ((checked: boolean) =&gt; void)</code></pre>
               </div>
               
               
-              <pre><code>const Default = args =&gt; {
-    const [checked, setChecked] = useState(false)
-
-    return (
-        &lt;div&gt;
-            &lt;Switch
-                name=&quot;name&quot;
-                onChange={(v) =&gt; {
-                  setChecked(v)
-                }}
-                checked={args.checked ?? checked} /&gt;
-        &lt;/div&gt;
-    );
+              <pre><code>const Default = (args) =&gt; {
+  const [checked, setChecked] = useState(false)
+  return (
+    &lt;div&gt;
+      &lt;Switch
+        name=&quot;name&quot;
+        onChange={(v) =&gt; {
+          setChecked(v)
+        }}
+        checked={args.checked ?? checked}
+      /&gt;
+    &lt;/div&gt;
+  )
 };</code></pre>
               
             </div>
@@ -32600,18 +32756,18 @@ onChange?: ((checked: boolean) =&gt; void)</code></pre>
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
-              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
               <span class="badge ok">4 prop types</span>
             </div>
-            <pre><code>Component: packages/react-sandbox/src/components/SwitchCheckbox/index.tsx::SwitchCheckbox</code></pre>
+            <pre><code>Component: packages/react-sandbox/src/components/SwitchCheckbox/index.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>css?: CSSProp&lt;DefaultTheme&gt; | ThemeProp&lt;DefaultTheme&gt;
+            <pre><code>css?: CSSProp&lt;DefaultTheme&gt; | ThemeProp&lt;DefaultTheme&gt; | undefined
 
-flex?: boolean
+flex?: boolean = false
 
 gtmClass?: string
 
-rowReverse?: boolean</code></pre>
+rowReverse?: boolean = false</code></pre>
           </div>
         </div>
     
@@ -32694,27 +32850,27 @@ rowReverse?: boolean</code></pre>
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
-              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
               <span class="badge ok">8 prop types</span>
             </div>
-            <pre><code>Component: packages/react/src/components/TagItem/index.tsx::TagItem</code></pre>
+            <pre><code>Component: packages/react/src/components/TagItem/index.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>bgColor?: string
+            <pre><code>bgColor?: string = &#39;#7ACCB1&#39;
 
 bgImage?: string
 
 /**
  * The component used for root element.
  */
-component?: T extends React.ElementType = &#39;a&#39;
+component?: ElementType&lt;any, keyof IntrinsicElements&gt; | undefined
 
 disabled?: boolean
 
 label: string
 
-size?: keyof SizeMap
+size?: &quot;M&quot; | &quot;S&quot; = &#39;M&#39;
 
-status?: &quot;default&quot; | &quot;active&quot; | &quot;inactive&quot;
+status?: &quot;default&quot; | &quot;active&quot; | &quot;inactive&quot; = &#39;default&#39;
 
 translatedLabel?: string</code></pre>
           </div>
@@ -32740,7 +32896,7 @@ translatedLabel?: string</code></pre>
               
               
               <pre><code>const Default = () =&gt; {
-    return &lt;TagItem label=&quot;#女の子&quot; /&gt;;
+  return &lt;TagItem label=&quot;#女の子&quot; /&gt;
 };</code></pre>
               
             </div>
@@ -32873,7 +33029,7 @@ translatedLabel?: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TextArea</h2>
       <div class="badges">
-        <label for="c-35-react-textarea-props" class="badge ok as-toggle">15 prop types</label>
+        <label for="c-35-react-textarea-props" class="badge ok as-toggle">14 prop types</label>
         <label for="c-35-react-textarea-info" class="badge info as-toggle">1 info</label>
         <label for="c-35-react-textarea-stories" class="badge ok as-toggle">20 stories</label>
         
@@ -32908,8 +33064,8 @@ translatedLabel?: string</code></pre>
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
-              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
-              <span class="badge ok">15 prop types</span>
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">14 prop types</span>
             </div>
             <pre><code>Component: packages/react/src/components/TextArea/index.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
@@ -32917,21 +33073,19 @@ translatedLabel?: string</code></pre>
 
 autoHeight?: boolean = false
 
-css?: CSSProp&lt;DefaultTheme&gt; | ThemeProp&lt;DefaultTheme&gt;
-
 disabled?: boolean = false
 
-getCount?: ((value: string) =&gt; number)
+getCount?: (value: string) =&gt; number = countCodePointsInString
 
-imperativeRef?: Ref&lt;TextAreaImperativeHandle&gt;
+imperativeRef?: Ref&lt;TextAreaImperativeHandle&gt; | undefined
 
 invalid?: boolean
 
-label?: string
+label?: string = &#39;&#39;
 
 maxRows?: number
 
-onChange?: ((value: string) =&gt; void)
+onChange?: (value: string) =&gt; void
 
 requiredText?: string
 
@@ -32941,7 +33095,7 @@ showLabel?: boolean = false
 
 subLabel?: ReactNode
 
-value?: string | (string &amp; readonly string[])</code></pre>
+value?: string | (string &amp; readonly string[]) | undefined</code></pre>
           </div>
         </div>
     
@@ -32954,7 +33108,6 @@ value?: string | (string &amp; readonly string[])</code></pre>
                   <span class="ex-name">Imports</span>
                 </div>
                 <pre><code>import { Clickable, TextArea } from '@charcoal-ui/react';
-import Clickable from '../Clickable';
 import { action } from 'storybook/actions';</code></pre>
               </div>
           
@@ -32967,19 +33120,18 @@ import { action } from 'storybook/actions';</code></pre>
               
               
               <pre><code>const Default = () =&gt; {
-    return (
-        &lt;TextArea
-            showLabel={false}
-            label=&quot;Label&quot;
-            requiredText=&quot;*必須&quot;
-            assistiveText=&quot;&quot;
-            disabled={false}
-            required={false}
-            invalid={false}
-            readOnly={false}
-            subLabel={&lt;Clickable onClick={action(&#39;label-click&#39;)}&gt;Text Link&lt;/Clickable&gt;}
-            placeholder=&quot;Text Area&quot; /&gt;
-    );
+  return &lt;TextArea
+    showLabel={false}
+    label=&quot;Label&quot;
+    requiredText=&quot;*必須&quot;
+    assistiveText=&quot;&quot;
+    disabled={false}
+    required={false}
+    invalid={false}
+    readOnly={false}
+    subLabel={&lt;Clickable onClick={action(&#39;label-click&#39;)}&gt;Text Link&lt;/Clickable&gt;}
+    placeholder=&quot;Text Area&quot;
+  /&gt;
 };</code></pre>
               
             </div>
@@ -33355,7 +33507,7 @@ import { action } from 'storybook/actions';</code></pre>
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
-              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
               <span class="badge ok">2 prop types</span>
             </div>
             <pre><code>Component: packages/tailwind-config/src/docs/colors/TextBgColor.tsx::TextBgColor</code></pre>
@@ -33410,7 +33562,7 @@ textColorClass: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TextEllipsis</h2>
       <div class="badges">
-        <label for="c-37-react-textellipsis-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-37-react-textellipsis-props" class="badge ok as-toggle">5 prop types</label>
         
         <label for="c-37-react-textellipsis-stories" class="badge ok as-toggle">11 stories</label>
         
@@ -33438,14 +33590,12 @@ textColorClass: string</code></pre>
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
-              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
-              <span class="badge ok">6 prop types</span>
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">5 prop types</span>
             </div>
-            <pre><code>Component: packages/react/src/components/TextEllipsis/index.tsx::TextEllipsis</code></pre>
+            <pre><code>Component: packages/react/src/components/TextEllipsis/index.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>css?: CSSProp&lt;DefaultTheme&gt; | ThemeProp&lt;DefaultTheme&gt;
-
-hyphens?: Hyphens = auto
+            <pre><code>hyphens?: &quot;-moz-initial&quot; | &quot;auto&quot; | &quot;inherit&quot; | &quot;initial&quot; | &quot;manual&quot; | &quot;none&quot; | &quot;revert&quot; | &quot;revert-layer&quot; | &quot;unset&quot; = &#39;auto&#39;
 
 lineHeight?: number
 
@@ -33480,11 +33630,11 @@ useNowrap?: boolean = false</code></pre>
               
               
               <pre><code>const Default = () =&gt; {
-    return (
-        &lt;div style={{ width: 200 }}&gt;
-            &lt;TextEllipsis lineHeight={24} lineLimit={1}&gt;これは非常に長いテキストです。1行で収まらない場合に省略記号（...）で表示が切り詰められます。ホバーすると全文がツールチップで表示されます。&lt;/TextEllipsis&gt;
-        &lt;/div&gt;
-    );
+  return (
+    &lt;div style={{ width: 200 }}&gt;
+      &lt;TextEllipsis lineHeight={24} lineLimit={1}&gt;これは非常に長いテキストです。1行で収まらない場合に省略記号（...）で表示が切り詰められます。ホバーすると全文がツールチップで表示されます。&lt;/TextEllipsis&gt;
+    &lt;/div&gt;
+  )
 };</code></pre>
               
             </div>
@@ -33496,11 +33646,11 @@ useNowrap?: boolean = false</code></pre>
               
               
               <pre><code>const SingleLine = () =&gt; {
-    return (
-        &lt;div style={{ width: 200 }}&gt;
-            &lt;TextEllipsis lineHeight={24} lineLimit={1}&gt;Single line ellipsis. This long text will be truncated with an ellipsis at the end.&lt;/TextEllipsis&gt;
-        &lt;/div&gt;
-    );
+  return (
+    &lt;div style={{ width: 200 }}&gt;
+      &lt;TextEllipsis lineHeight={24} lineLimit={1}&gt;Single line ellipsis. This long text will be truncated with an ellipsis at the end.&lt;/TextEllipsis&gt;
+    &lt;/div&gt;
+  )
 };</code></pre>
               
             </div>
@@ -33512,11 +33662,11 @@ useNowrap?: boolean = false</code></pre>
               
               
               <pre><code>const MultiLine = () =&gt; {
-    return (
-        &lt;div style={{ width: 200 }}&gt;
-            &lt;TextEllipsis lineHeight={24} lineLimit={2}&gt;複数行の省略表示です。lineLimit で指定した行数まで表示し、それ以降は...で省略されます。&lt;/TextEllipsis&gt;
-        &lt;/div&gt;
-    );
+  return (
+    &lt;div style={{ width: 200 }}&gt;
+      &lt;TextEllipsis lineHeight={24} lineLimit={2}&gt;複数行の省略表示です。lineLimit で指定した行数まで表示し、それ以降は...で省略されます。&lt;/TextEllipsis&gt;
+    &lt;/div&gt;
+  )
 };</code></pre>
               
             </div>
@@ -33528,11 +33678,11 @@ useNowrap?: boolean = false</code></pre>
               
               
               <pre><code>const CustomTitle = () =&gt; {
-    return (
-        &lt;div style={{ width: 200 }}&gt;
-            &lt;TextEllipsis lineHeight={24} lineLimit={1} title=&quot;カスタムのツールチップ文言&quot;&gt;title を渡すとツールチップはその文言になります。&lt;/TextEllipsis&gt;
-        &lt;/div&gt;
-    );
+  return (
+    &lt;div style={{ width: 200 }}&gt;
+      &lt;TextEllipsis lineHeight={24} lineLimit={1} title=&quot;カスタムのツールチップ文言&quot;&gt;title を渡すとツールチップはその文言になります。&lt;/TextEllipsis&gt;
+    &lt;/div&gt;
+  )
 };</code></pre>
               
             </div>
@@ -33544,11 +33694,11 @@ useNowrap?: boolean = false</code></pre>
               
               
               <pre><code>const EmptyTitle = () =&gt; {
-    return (
-        &lt;div style={{ width: 200 }}&gt;
-            &lt;TextEllipsis lineHeight={24} lineLimit={1} title=&quot;&quot;&gt;title=&quot;&quot; を渡すとツールチップは表示されません。ホバーしても何も出ません。&lt;/TextEllipsis&gt;
-        &lt;/div&gt;
-    );
+  return (
+    &lt;div style={{ width: 200 }}&gt;
+      &lt;TextEllipsis lineHeight={24} lineLimit={1} title=&quot;&quot;&gt;title=&quot;&quot; を渡すとツールチップは表示されません。ホバーしても何も出ません。&lt;/TextEllipsis&gt;
+    &lt;/div&gt;
+  )
 };</code></pre>
               
             </div>
@@ -33560,7 +33710,7 @@ useNowrap?: boolean = false</code></pre>
               
               
               <pre><code>const HyphensAuto = () =&gt; &lt;div style={{ width: 80 }} lang=&quot;en&quot;&gt;
-    &lt;TextEllipsis lineHeight={24} lineLimit={2} hyphens=&quot;auto&quot;&gt;internationalization&lt;/TextEllipsis&gt;
+  &lt;TextEllipsis lineHeight={24} lineLimit={2} hyphens=&quot;auto&quot;&gt;internationalization&lt;/TextEllipsis&gt;
 &lt;/div&gt;;</code></pre>
               
             </div>
@@ -33572,7 +33722,7 @@ useNowrap?: boolean = false</code></pre>
               
               
               <pre><code>const HyphensManual = () =&gt; &lt;div style={{ width: 80 }} lang=&quot;en&quot;&gt;
-    &lt;TextEllipsis lineHeight={24} lineLimit={2} hyphens=&quot;manual&quot;&gt;inter­national­ization&lt;/TextEllipsis&gt;
+  &lt;TextEllipsis lineHeight={24} lineLimit={2} hyphens=&quot;manual&quot;&gt;inter­national­ization&lt;/TextEllipsis&gt;
 &lt;/div&gt;;</code></pre>
               
             </div>
@@ -33584,7 +33734,7 @@ useNowrap?: boolean = false</code></pre>
               
               
               <pre><code>const HyphensNone = () =&gt; &lt;div style={{ width: 80 }} lang=&quot;en&quot;&gt;
-    &lt;TextEllipsis lineHeight={24} lineLimit={2} hyphens=&quot;none&quot;&gt;internationalization&lt;/TextEllipsis&gt;
+  &lt;TextEllipsis lineHeight={24} lineLimit={2} hyphens=&quot;none&quot;&gt;internationalization&lt;/TextEllipsis&gt;
 &lt;/div&gt;;</code></pre>
               
             </div>
@@ -33596,7 +33746,7 @@ useNowrap?: boolean = false</code></pre>
               
               
               <pre><code>const LineHeightInherit = () =&gt; &lt;div style={{ lineHeight: 1.8, width: 200 }}&gt;
-    &lt;TextEllipsis lineLimit={2}&gt;lineHeight を指定しない場合、親の line-height を継承します。&lt;/TextEllipsis&gt;
+  &lt;TextEllipsis lineLimit={2}&gt;lineHeight を指定しない場合、親の line-height を継承します。&lt;/TextEllipsis&gt;
 &lt;/div&gt;;</code></pre>
               
             </div>
@@ -33608,11 +33758,11 @@ useNowrap?: boolean = false</code></pre>
               
               
               <pre><code>const ShowTooltipFalse = () =&gt; {
-    return (
-        &lt;div style={{ width: 200 }}&gt;
-            &lt;TextEllipsis lineHeight={24} lineLimit={1} showTooltip={false}&gt;showTooltip=false の場合、ホバーしてもツールチップは表示されません。&lt;/TextEllipsis&gt;
-        &lt;/div&gt;
-    );
+  return (
+    &lt;div style={{ width: 200 }}&gt;
+      &lt;TextEllipsis lineHeight={24} lineLimit={1} showTooltip={false}&gt;showTooltip=false の場合、ホバーしてもツールチップは表示されません。&lt;/TextEllipsis&gt;
+    &lt;/div&gt;
+  )
 };</code></pre>
               
             </div>
@@ -33671,7 +33821,7 @@ useNowrap?: boolean = false</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TextEllipsis</h2>
       <div class="badges">
-        <label for="c-38-react-sandbox-textellipsis-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-38-react-sandbox-textellipsis-props" class="badge ok as-toggle">3 prop types</label>
         
         <label for="c-38-react-sandbox-textellipsis-stories" class="badge ok as-toggle">5 stories</label>
         
@@ -33699,20 +33849,14 @@ useNowrap?: boolean = false</code></pre>
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
-              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
-              <span class="badge ok">6 prop types</span>
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">3 prop types</span>
             </div>
             <pre><code>Component: packages/react-sandbox/src/components/TextEllipsis/index.tsx::TextEllipsis</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>as?: undefined
+            <pre><code>as?: string | ComponentClass&lt;any, any&gt; | FunctionComponent&lt;any&gt; | undefined
 
-css?: CSSProp&lt;DefaultTheme&gt; | ThemeProp&lt;DefaultTheme&gt;
-
-forwardedAs?: undefined
-
-lineHeight: number
-
-lineLimit?: number
+forwardedAs?: string | ComponentClass&lt;any, any&gt; | FunctionComponent&lt;any&gt; | undefined
 
 theme?: DefaultTheme</code></pre>
           </div>
@@ -33738,11 +33882,11 @@ theme?: DefaultTheme</code></pre>
               
               
               <pre><code>const Default = () =&gt; {
-    return (
-        &lt;div style={{ width: 200 }}&gt;
-            &lt;TextEllipsis lineHeight={24} lineLimit={1}&gt;これは非常に長いテキストです。1行で収まらない場合に省略記号（...）で表示が切り詰められます。ホバーすると全文がツールチップで表示されます。&lt;/TextEllipsis&gt;
-        &lt;/div&gt;
-    );
+  return (
+    &lt;div style={{ width: 200 }}&gt;
+      &lt;TextEllipsis lineHeight={24} lineLimit={1}&gt;これは非常に長いテキストです。1行で収まらない場合に省略記号（...）で表示が切り詰められます。ホバーすると全文がツールチップで表示されます。&lt;/TextEllipsis&gt;
+    &lt;/div&gt;
+  )
 };</code></pre>
               
             </div>
@@ -33754,11 +33898,11 @@ theme?: DefaultTheme</code></pre>
               
               
               <pre><code>const SingleLine = () =&gt; {
-    return (
-        &lt;div style={{ width: 200 }}&gt;
-            &lt;TextEllipsis lineHeight={24} lineLimit={1}&gt;Single line ellipsis. This long text will be truncated with an ellipsis at the end.&lt;/TextEllipsis&gt;
-        &lt;/div&gt;
-    );
+  return (
+    &lt;div style={{ width: 200 }}&gt;
+      &lt;TextEllipsis lineHeight={24} lineLimit={1}&gt;Single line ellipsis. This long text will be truncated with an ellipsis at the end.&lt;/TextEllipsis&gt;
+    &lt;/div&gt;
+  )
 };</code></pre>
               
             </div>
@@ -33770,11 +33914,11 @@ theme?: DefaultTheme</code></pre>
               
               
               <pre><code>const MultiLine = () =&gt; {
-    return (
-        &lt;div style={{ width: 200 }}&gt;
-            &lt;TextEllipsis lineHeight={24} lineLimit={2}&gt;複数行の省略表示です。lineLimit で指定した行数まで表示し、それ以降は...で省略されます。&lt;/TextEllipsis&gt;
-        &lt;/div&gt;
-    );
+  return (
+    &lt;div style={{ width: 200 }}&gt;
+      &lt;TextEllipsis lineHeight={24} lineLimit={2}&gt;複数行の省略表示です。lineLimit で指定した行数まで表示し、それ以降は...で省略されます。&lt;/TextEllipsis&gt;
+    &lt;/div&gt;
+  )
 };</code></pre>
               
             </div>
@@ -33786,11 +33930,11 @@ theme?: DefaultTheme</code></pre>
               
               
               <pre><code>const CustomTitle = () =&gt; {
-    return (
-        &lt;div style={{ width: 200 }}&gt;
-            &lt;TextEllipsis lineHeight={24} lineLimit={1} title=&quot;カスタムのツールチップ文言&quot;&gt;title を渡すとツールチップはその文言になります。&lt;/TextEllipsis&gt;
-        &lt;/div&gt;
-    );
+  return (
+    &lt;div style={{ width: 200 }}&gt;
+      &lt;TextEllipsis lineHeight={24} lineLimit={1} title=&quot;カスタムのツールチップ文言&quot;&gt;title を渡すとツールチップはその文言になります。&lt;/TextEllipsis&gt;
+    &lt;/div&gt;
+  )
 };</code></pre>
               
             </div>
@@ -33802,11 +33946,11 @@ theme?: DefaultTheme</code></pre>
               
               
               <pre><code>const EmptyTitle = () =&gt; {
-    return (
-        &lt;div style={{ width: 200 }}&gt;
-            &lt;TextEllipsis lineHeight={24} lineLimit={1} title=&quot;&quot;&gt;title=&quot;&quot; を渡すとツールチップは表示されません。ホバーしても何も出ません。&lt;/TextEllipsis&gt;
-        &lt;/div&gt;
-    );
+  return (
+    &lt;div style={{ width: 200 }}&gt;
+      &lt;TextEllipsis lineHeight={24} lineLimit={1} title=&quot;&quot;&gt;title=&quot;&quot; を渡すとツールチップは表示されません。ホバーしても何も出ません。&lt;/TextEllipsis&gt;
+    &lt;/div&gt;
+  )
 };</code></pre>
               
             </div>
@@ -33830,7 +33974,7 @@ theme?: DefaultTheme</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TextField</h2>
       <div class="badges">
-        <label for="c-39-react-textfield-props" class="badge ok as-toggle">15 prop types</label>
+        <label for="c-39-react-textfield-props" class="badge ok as-toggle">14 prop types</label>
         <label for="c-39-react-textfield-info" class="badge info as-toggle">1 info</label>
         <label for="c-39-react-textfield-stories" class="badge ok as-toggle">16 stories</label>
         
@@ -33865,24 +34009,22 @@ theme?: DefaultTheme</code></pre>
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
-              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
-              <span class="badge ok">15 prop types</span>
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">14 prop types</span>
             </div>
             <pre><code>Component: packages/react/src/components/TextField/index.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>assistiveText?: ReactNode
 
-css?: CSSProp&lt;DefaultTheme&gt; | ThemeProp&lt;DefaultTheme&gt;
-
 disabled?: boolean = false
 
-getCount?: ((value: string) =&gt; number)
+getCount?: (value: string) =&gt; number = countCodePointsInString
 
 invalid?: boolean
 
-label?: string
+label?: string = &#39;&#39;
 
-onChange?: ((value: string) =&gt; void)
+onChange?: (value: string) =&gt; void
 
 optionalText?: string
 
@@ -33898,7 +34040,7 @@ subLabel?: ReactNode
 
 suffix?: ReactNode = null
 
-value?: string | (string &amp; readonly string[])</code></pre>
+value?: string | (string &amp; readonly string[]) | undefined</code></pre>
           </div>
         </div>
     
@@ -33910,8 +34052,7 @@ value?: string | (string &amp; readonly string[])</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Clickable, TextField } from '@charcoal-ui/react';
-import Clickable from '../Clickable';</code></pre>
+                <pre><code>import { Clickable, TextField } from '@charcoal-ui/react';</code></pre>
               </div>
           
           
@@ -33923,19 +34064,18 @@ import Clickable from '../Clickable';</code></pre>
               
               
               <pre><code>const Default = () =&gt; {
-    return (
-        &lt;TextField
-            showLabel={false}
-            assistiveText=&quot;&quot;
-            disabled={false}
-            required={false}
-            invalid={false}
-            readOnly={false}
-            label=&quot;Label&quot;
-            requiredText=&quot;*必須&quot;
-            subLabel={&lt;Clickable&gt;Text Link&lt;/Clickable&gt;}
-            placeholder=&quot;TextField&quot; /&gt;
-    );
+  return &lt;TextField
+    showLabel={false}
+    assistiveText=&quot;&quot;
+    disabled={false}
+    required={false}
+    invalid={false}
+    readOnly={false}
+    label=&quot;Label&quot;
+    requiredText=&quot;*必須&quot;
+    subLabel={&lt;Clickable&gt;Text Link&lt;/Clickable&gt;}
+    placeholder=&quot;TextField&quot;
+  /&gt;
 };</code></pre>
               
             </div>
@@ -34204,18 +34344,18 @@ import Clickable from '../Clickable';</code></pre>
               
               
               <pre><code>const Number = () =&gt; {
-    const [count, setCount] = useState(0)
-
-    return (
-        &lt;TextField
-            type=&quot;number&quot;
-            value={count.toString()}
-            onChange={(value) =&gt; setCount(parseInt(value))}
-            onWheel={(e) =&gt; {
-              e.currentTarget.blur()
-              e.stopPropagation()
-            }} /&gt;
-    );
+  const [count, setCount] = useState(0)
+  return (
+    &lt;TextField
+      type=&quot;number&quot;
+      value={count.toString()}
+      onChange={(value) =&gt; setCount(parseInt(value))}
+      onWheel={(e) =&gt; {
+        e.currentTarget.blur()
+        e.stopPropagation()
+      }}
+    /&gt;
+  )
 };</code></pre>
               
             </div>
@@ -34227,19 +34367,19 @@ import Clickable from '../Clickable';</code></pre>
 <article
   id="theme-token-v2-demo"
   class="card 
-  has-error
+  no-error
   has-info
   no-story-error
   no-story-warning
-  
+  missing-api
   no-doc-error"
   role="listitem"
   aria-label="TokenV2Styled">
   <div class="head">
     <div class="title">
-      <h2><span class="status-dot dot-err"></span> TokenV2Styled</h2>
+      <h2><span class="status-dot dot-ok"></span> TokenV2Styled</h2>
       <div class="badges">
-        <label for="c-40-theme-token-v2-demo-err" class="badge err as-toggle">API error</label>
+        <span class="badge">no API description</span>
         <label for="c-40-theme-token-v2-demo-info" class="badge info as-toggle">1 info</label>
         <label for="c-40-theme-token-v2-demo-stories" class="badge ok as-toggle">2 stories</label>
         
@@ -34253,7 +34393,7 @@ import Clickable from '../Clickable';</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-40-theme-token-v2-demo-err" class="tg tg-err" type="checkbox" hidden />
+  
   <input id="c-40-theme-token-v2-demo-info" class="tg tg-info" type="checkbox" hidden />
   <input id="c-40-theme-token-v2-demo-stories" class="tg tg-stories" type="checkbox" hidden />
   
@@ -34262,14 +34402,6 @@ import Clickable from '../Clickable';</code></pre>
 
   <div class="panels">
     
-        <div class="panel panel-err">
-          
-    <div class="note err">
-      <div class="note-title">API error</div>
-      <div class="note-body"><pre><code>File: /home/runner/work/charcoal/charcoal/packages/react/docs/TokenV2DemoStyled.tsx
-react-docgen-typescript did not return any component docs for this file.</code></pre></div>
-    </div>
-        </div>
     
         <div class="panel panel-info">
           
@@ -34332,7 +34464,7 @@ react-docgen-typescript did not return any component docs for this file.</code><
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> unstable_Toast</h2>
       <div class="badges">
-        <label for="c-41-react-toast-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-41-react-toast-props" class="badge ok as-toggle">10 prop types</label>
         <label for="c-41-react-toast-info" class="badge info as-toggle">1 info</label>
         <label for="c-41-react-toast-stories" class="badge ok as-toggle">5 stories</label>
         
@@ -34367,14 +34499,12 @@ react-docgen-typescript did not return any component docs for this file.</code><
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
-              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
-              <span class="badge ok">11 prop types</span>
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">10 prop types</span>
             </div>
             <pre><code>Component: packages/react/src/components/Notification/Toast/index.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>className?: string
-
-css?: CSSProp&lt;DefaultTheme&gt; | ThemeProp&lt;DefaultTheme&gt;
 
 /**
  * 通知を表示する時間（ミリ秒）。負の値は 0、数値でない値は 5000 として扱う
@@ -34386,7 +34516,7 @@ duration?: number = 5000
  */
 headerOffset?: number = 0
 
-key?: Key | null
+key?: Key | null | undefined
 
 /**
  * 画面端からの距離（ピクセル）
@@ -34396,22 +34526,21 @@ offset?: number = 16
 /**
  * 表示中の通知がある場合の次の通知の表示方法
  */
-order?: NotificationOrder = &#39;queue&#39;
+order?: &quot;queue&quot; | &quot;replace&quot; = &#39;queue&#39;
 
 portalContainer?: HTMLElement
 
 /**
  * Toast の表示位置
  */
-position?: Position = top
+position?: &quot;top&quot; | &quot;bottom&quot; = &#39;top&#39;
 
 /**
  * Allows getting a ref to the component instance.
  * Once the component unmounts, React will set `ref.current` to `null`
  * (or call the ref with `null` if you passed a callback ref).
- * @see {@link https://react.dev/learn/referencing-values-with-refs#refs-and-the-dom React Docs}
  */
-ref?: LegacyRef&lt;ToastHandler&gt;
+ref?: LegacyRef&lt;ToastHandler&gt; | undefined
 
 zIndex?: number</code></pre>
           </div>
@@ -34437,12 +34566,13 @@ zIndex?: number</code></pre>
               
               
               <pre><code>const Default = () =&gt; &lt;ToastDemo
-    message=&quot;保存しました&quot;
-    position=&quot;top&quot;
-    duration={5000}
-    order=&quot;queue&quot;
-    zIndex={20}
-    type=&quot;success&quot; /&gt;;</code></pre>
+  message=&quot;保存しました&quot;
+  position=&quot;top&quot;
+  duration={5000}
+  order=&quot;queue&quot;
+  zIndex={20}
+  type=&quot;success&quot;
+/&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -34453,12 +34583,13 @@ zIndex?: number</code></pre>
               
               
               <pre><code>const Error = () =&gt; &lt;ToastDemo
-    message=&quot;保存に失敗しました&quot;
-    position=&quot;top&quot;
-    duration={5000}
-    order=&quot;queue&quot;
-    zIndex={20}
-    type=&quot;error&quot; /&gt;;</code></pre>
+  message=&quot;保存に失敗しました&quot;
+  position=&quot;top&quot;
+  duration={5000}
+  order=&quot;queue&quot;
+  zIndex={20}
+  type=&quot;error&quot;
+/&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -34469,12 +34600,13 @@ zIndex?: number</code></pre>
               
               
               <pre><code>const LongMessage = () =&gt; &lt;ToastDemo
-    message=&quot;保存した内容はすべての端末に同期され、あとから設定画面で変更できます。長いメッセージは2行を超えると省略されます&quot;
-    position=&quot;top&quot;
-    duration={5000}
-    order=&quot;queue&quot;
-    zIndex={20}
-    type=&quot;success&quot; /&gt;;</code></pre>
+  message=&quot;保存した内容はすべての端末に同期され、あとから設定画面で変更できます。長いメッセージは2行を超えると省略されます&quot;
+  position=&quot;top&quot;
+  duration={5000}
+  order=&quot;queue&quot;
+  zIndex={20}
+  type=&quot;success&quot;
+/&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -34485,14 +34617,17 @@ zIndex?: number</code></pre>
               
               
               <pre><code>const WithLineBreak = () =&gt; &lt;ToastDemo
-    message={(&lt;&gt;保存に失敗しました
-              &lt;br /&gt;通信環境を確認してください
-            &lt;/&gt;)}
-    position=&quot;top&quot;
-    duration={5000}
-    order=&quot;queue&quot;
-    zIndex={20}
-    type=&quot;success&quot; /&gt;;</code></pre>
+  message={&lt;&gt;
+    保存に失敗しました
+    &lt;br /&gt;
+    通信環境を確認してください
+  &lt;/&gt;}
+  position=&quot;top&quot;
+  duration={5000}
+  order=&quot;queue&quot;
+  zIndex={20}
+  type=&quot;success&quot;
+/&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -34503,12 +34638,13 @@ zIndex?: number</code></pre>
               
               
               <pre><code>const Bottom = () =&gt; &lt;ToastDemo
-    message=&quot;下部に表示します&quot;
-    position=&quot;bottom&quot;
-    duration={5000}
-    order=&quot;queue&quot;
-    zIndex={20}
-    type=&quot;success&quot; /&gt;;</code></pre>
+  message=&quot;下部に表示します&quot;
+  position=&quot;bottom&quot;
+  duration={5000}
+  order=&quot;queue&quot;
+  zIndex={20}
+  type=&quot;success&quot;
+/&gt;;</code></pre>
               
             </div>
         </div>
@@ -34531,7 +34667,7 @@ zIndex?: number</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> WithIcon</h2>
       <div class="badges">
-        <label for="c-42-react-sandbox-withicon-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-42-react-sandbox-withicon-props" class="badge ok as-toggle">7 prop types</label>
         <label for="c-42-react-sandbox-withicon-info" class="badge info as-toggle">1 info</label>
         <label for="c-42-react-sandbox-withicon-stories" class="badge ok as-toggle">1 story</label>
         
@@ -34566,32 +34702,34 @@ zIndex?: number</code></pre>
         <div class="panel panel-props">
           <div class="note ok">
             <div class="row">
-              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
-              <span class="badge ok">6 prop types</span>
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">7 prop types</span>
             </div>
-            <pre><code>Component: packages/react-sandbox/src/components/WithIcon/index.tsx::WithIcon</code></pre>
+            <pre><code>Component: packages/react-sandbox/src/components/WithIcon/index.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>/**
+            <pre><code>children?: ReactNode
+
+/**
  * アイコンの高さが文字の高さよりも大きいケースで有効。アイコンの高さをゼロにしてインラインの高さに関与させないようにします。
  */
-fit?: boolean
+fit?: boolean = false
 
 /**
  * 親要素のサイズに合わせるのではなく、コンテンツのサイズを優先する
  */
-fixed?: boolean
+fixed?: boolean = false
 
 icon: ReactNode
 
 /**
  * アイコンを前にする
  */
-prefix?: boolean
+prefix?: boolean = false
 
 /**
  * アイコンを表示。デフォルトがtrueなので、非表示にするときに使います。 (アイコン自体の幅を維持します)
  */
-show?: boolean | &quot;collapse&quot;
+show?: boolean | &quot;collapse&quot; | undefined = true
 
 /**
  * `fit`と併用した時にのみ有効な最適化オプション。アイコンの幅の自動計算を行わず指定した数値を利用します。
@@ -34686,13 +34824,9 @@ width?: number</code></pre>
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-  2 | import { MyTheme, myTheme } from &#39;./storyHelper&#39;
-  3 |
+packages/styled/src/addThemeUtils.story.tsx: (4:0)
 &gt; 4 | export default {
     | ^
-  5 |   title: &#39;styled/addThemeUtils&#39;,
-  6 | }
-  7 |
 
 ./packages/styled/src/addThemeUtils.story.tsx:
 import styled, { ThemeProvider } from &#39;styled-components&#39;
@@ -34926,13 +35060,9 @@ const StyledButton = styled.button`
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-  4 | import { JSX } from &#39;react&#39;
-  5 |
+packages/icons/css/v1/index.story.tsx: (6:0)
 &gt; 6 | export default {
     | ^
-  7 |   title: &#39;Icons/v1/css&#39;,
-  8 |   parameters: {
-  9 |     storyshots: {
 
 ./packages/icons/css/v1/index.story.tsx:
 /* eslint-disable */
@@ -40402,13 +40532,9 @@ export const Default = {
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-  4 | import { JSX } from &#39;react&#39;
-  5 |
+packages/icons/css/v2/index.story.tsx: (6:0)
 &gt; 6 | export default {
     | ^
-  7 |   title: &#39;Icons/v2/css&#39;,
-  8 |   parameters: {
-  9 |     storyshots: {
 
 ./packages/icons/css/v2/index.story.tsx:
 /* eslint-disable */
@@ -50072,13 +50198,9 @@ export const Default = {
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-  1 | import { Meta, StoryObj } from &#39;@storybook/react-vite&#39;
-  2 |
+packages/react/src/components/FocusRing/index.story.tsx: (3:0)
 &gt; 3 | const meta = {
     | ^
-  4 |   title: &#39;react/FocusRing&#39;,
-  5 |   parameters: {
-  6 |     layout: &#39;centered&#39;,
 
 ./packages/react/src/components/FocusRing/index.story.tsx:
 import { Meta, StoryObj } from &#39;@storybook/react-vite&#39;
@@ -50196,13 +50318,9 @@ export const Default: Story = {
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-  21 | })
-  22 |
+packages/icons/src/PixivIcon.story.tsx: (23:0)
 &gt; 23 | const meta: Meta&lt;Props&gt; = {
      | ^
-  24 |   title: &#39;Icons/PixivIcon (&lt;pixiv-icon&gt;)&#39;,
-  25 |   argTypes: {
-  26 |     color: {
 
 ./packages/icons/src/PixivIcon.story.tsx:
 import styled, { createGlobalStyle } from &#39;styled-components&#39;
@@ -50514,7 +50632,7 @@ export const RawIconFile: StoryObj&lt;Props&gt; = {
               </div>
               
               
-              <pre><code>const Default = props =&gt; {
+              <pre><code>const Default = (props) =&gt; {
   return (
     &lt;&gt;
       &lt;IconGroup {...props} /&gt;
@@ -50552,14 +50670,19 @@ export const RawIconFile: StoryObj&lt;Props&gt; = {
               
               
               <pre><code>const WithFixedSize = () =&gt; {
-    return (
-        &lt;&gt;
-            &lt;IconDef color={color}&gt;
-                &lt;pixiv-icon fixed-size=&quot;60&quot; name={name} scale={scale} /&gt;アイコンと文字
-                        &lt;/IconDef&gt;
-            &lt;Global /&gt;
-        &lt;/&gt;
-    );
+  return (
+    &lt;&gt;
+      &lt;IconDef color={color}&gt;
+        &lt;pixiv-icon
+          fixed-size=&quot;60&quot;
+          name={name}
+          scale={scale}
+        /&gt;
+        アイコンと文字
+      &lt;/IconDef&gt;
+      &lt;Global /&gt;
+    &lt;/&gt;
+  )
 };</code></pre>
               
             </div>
@@ -50571,14 +50694,19 @@ export const RawIconFile: StoryObj&lt;Props&gt; = {
               
               
               <pre><code>const WithUnsafeNonGuidelineScale = () =&gt; {
-    return (
-        &lt;&gt;
-            &lt;IconDef color={color}&gt;
-                &lt;pixiv-icon unsafe-non-guideline-scale=&quot;3.75&quot; name={name} scale={scale} /&gt;アイコンと文字 (deprecated)
-                        &lt;/IconDef&gt;
-            &lt;Global /&gt;
-        &lt;/&gt;
-    );
+  return (
+    &lt;&gt;
+      &lt;IconDef color={color}&gt;
+        &lt;pixiv-icon
+          unsafe-non-guideline-scale=&quot;3.75&quot;
+          name={name}
+          scale={scale}
+        /&gt;
+        アイコンと文字 (deprecated)
+      &lt;/IconDef&gt;
+      &lt;Global /&gt;
+    &lt;/&gt;
+  )
 };</code></pre>
               
             </div>
@@ -50650,13 +50778,9 @@ export const RawIconFile: StoryObj&lt;Props&gt; = {
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-  301 | import { createGlobalStyle } from &#39;styled-components&#39;
-  302 |
+packages/icons/src/react/v1/index.story.tsx: (303:0)
 &gt; 303 | export default {
       | ^
-  304 |   title: &#39;Icons/v1/react&#39;,
-  305 |   parameters: {
-  306 |     storyshots: {
 
 ./packages/icons/src/react/v1/index.story.tsx:
 /* eslint-disable */
@@ -54350,13 +54474,9 @@ const Global = createGlobalStyle`
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-  538 | import { createGlobalStyle } from &#39;styled-components&#39;
-  539 |
+packages/icons/src/react/v2/index.story.tsx: (540:0)
 &gt; 540 | export default {
       | ^
-  541 |   title: &#39;Icons/v2/react&#39;,
-  542 |   parameters: {
-  543 |     storyshots: {
 
 ./packages/icons/src/react/v2/index.story.tsx:
 /* eslint-disable */
@@ -60854,827 +60974,6 @@ const Global = createGlobalStyle`
         </section>
       
         <section class="group">
-          <input id="react-docgen-typescript-found-no-component-docs-toggle" class="group-tg" type="checkbox" hidden />
-          <label for="react-docgen-typescript-found-no-component-docs-toggle" class="group-header">
-            <span class="caret">▸</span>
-            <span class="group-title">react-docgen-typescript found no component docs</span>
-            <span class="group-count">5</span>
-          </label>
-          <div class="group-cards">
-<article
-  
-  class="card 
-  has-error
-  has-info
-  no-story-error
-  no-story-warning
-  
-  no-doc-error"
-  role="listitem"
-  aria-label="Button">
-  <div class="head">
-    <div class="title">
-      <h2><span class="status-dot dot-err"></span> Button</h2>
-      <div class="badges">
-        <label for="c-error-0-react-button-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-0-react-button-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-0-react-button-stories" class="badge ok as-toggle">18 stories</label>
-        
-        
-      </div>
-    </div>
-    <div class="meta" title="./packages/react/src/components/Button/index.story.tsx">react-button · ./packages/react/src/components/Button/index.story.tsx</div>
-    
-    
-    
-  </div>
-
-  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-0-react-button-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-0-react-button-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-0-react-button-stories" class="tg tg-stories" type="checkbox" hidden />
-  
-  
-  
-
-  <div class="panels">
-    
-        <div class="panel panel-err">
-          
-    <div class="note err">
-      <div class="note-title">API error</div>
-      <div class="note-body"><pre><code>File: /home/runner/work/charcoal/charcoal/packages/react/src/components/Button/index.tsx
-react-docgen-typescript did not return any component docs for this file.</code></pre></div>
-    </div>
-        </div>
-    
-        <div class="panel panel-info">
-          
-    <div class="note info">
-      <div class="note-title">Info</div>
-      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
-    </div>
-        </div>
-    
-    
-        <div class="panel panel-stories">
-          
-          
-          
-          <div class="note ok">
-                <div class="row">
-                  <span class="ex-name">Imports</span>
-                </div>
-                <pre><code>import { Button } from '@charcoal-ui/react';</code></pre>
-              </div>
-          
-          
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Default</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const Default = () =&gt; &lt;Button&gt;Button&lt;/Button&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Primary</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const Primary = () =&gt; &lt;Button variant=&quot;Primary&quot;&gt;Primary&lt;/Button&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Navigation</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const Navigation = () =&gt; &lt;Button variant=&quot;Navigation&quot;&gt;Navigation&lt;/Button&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Overlay</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const Overlay = () =&gt; &lt;Button variant=&quot;Overlay&quot;&gt;Overlay&lt;/Button&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Danger</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const Danger = () =&gt; &lt;Button variant=&quot;Danger&quot;&gt;Danger&lt;/Button&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Token V 2</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const TokenV2 = () =&gt; (
-  &lt;div style={{ display: &#39;flex&#39;, flexWrap: &#39;wrap&#39;, gap: 8 }}&gt;
-    &lt;Button&gt;Default&lt;/Button&gt;
-    &lt;Button variant=&quot;Primary&quot;&gt;Primary&lt;/Button&gt;
-    &lt;Button variant=&quot;Navigation&quot;&gt;Navigation&lt;/Button&gt;
-    &lt;Button variant=&quot;Overlay&quot;&gt;Overlay&lt;/Button&gt;
-    &lt;Button variant=&quot;Danger&quot;&gt;Danger&lt;/Button&gt;
-    &lt;Button isActive&gt;Active&lt;/Button&gt;
-    &lt;Button disabled&gt;Disabled&lt;/Button&gt;
-    &lt;Button size=&quot;S&quot;&gt;Small&lt;/Button&gt;
-  &lt;/div&gt;
-);</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Small</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const Small = () =&gt; &lt;Button size=&quot;S&quot;&gt;Small&lt;/Button&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Full Width</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const FullWidth = () =&gt; &lt;Button fullWidth&gt;Full width&lt;/Button&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Disabled</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const Disabled = () =&gt; &lt;Button disabled&gt;Disabled&lt;/Button&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Is Active</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const IsActive = () =&gt; &lt;Button isActive&gt;Active&lt;/Button&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Component A</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const ComponentA = () =&gt; (
-  &lt;Button component=&quot;a&quot; href=&quot;#&quot;&gt;
-    Button
-  &lt;/Button&gt;
-);</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Component A Disabled</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const ComponentADisabled = () =&gt; (
-  &lt;Button component=&quot;a&quot; href=&quot;#&quot; aria-disabled&gt;
-    Button
-  &lt;/Button&gt;
-);</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Component A Primary Disabled</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const ComponentAPrimaryDisabled = () =&gt; (
-  &lt;Button component=&quot;a&quot; href=&quot;#&quot; variant=&quot;Primary&quot; aria-disabled&gt;
-    Button
-  &lt;/Button&gt;
-);</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Component A Overlay Disabled</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const ComponentAOverlayDisabled = () =&gt; (
-  &lt;Button component=&quot;a&quot; href=&quot;#&quot; variant=&quot;Overlay&quot; aria-disabled&gt;
-    Button
-  &lt;/Button&gt;
-);</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Component A Danger Disabled</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const ComponentADangerDisabled = () =&gt; (
-  &lt;Button component=&quot;a&quot; href=&quot;#&quot; variant=&quot;Danger&quot; aria-disabled&gt;
-    Button
-  &lt;/Button&gt;
-);</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Component A Navigation Disabled</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const ComponentANavigationDisabled = () =&gt; (
-  &lt;Button component=&quot;a&quot; href=&quot;#&quot; variant=&quot;Navigation&quot; aria-disabled&gt;
-    Button
-  &lt;/Button&gt;
-);</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Component A Small Disabled</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const ComponentASmallDisabled = () =&gt; (
-  &lt;Button component=&quot;a&quot; href=&quot;#&quot; size=&quot;S&quot; aria-disabled&gt;
-    Button
-  &lt;/Button&gt;
-);</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Aria Disabled</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const AriaDisabled = () =&gt; (
-  &lt;&gt;
-    &lt;h2&gt;disabled指定なし&lt;/h2&gt;
-    &lt;div style={{ display: &#39;flex&#39;, gap: &#39;8px&#39; }}&gt;
-      &lt;div&gt;
-        &lt;Button&gt;属性なし&lt;/Button&gt;
-      &lt;/div&gt;
-      &lt;div&gt;
-        &lt;Button aria-disabled&gt;aria-disabled&lt;/Button&gt;
-      &lt;/div&gt;
-      &lt;div&gt;
-        &lt;Button aria-disabled=&quot;true&quot;&gt;{`aria-disabled=&quot;true&quot;`}&lt;/Button&gt;
-      &lt;/div&gt;
-      &lt;div&gt;
-        &lt;Button aria-disabled=&quot;false&quot;&gt;{`aria-disabled=&quot;false&quot;`}&lt;/Button&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-
-    &lt;h2&gt;{`disabled={false}`}&lt;/h2&gt;
-    &lt;div style={{ display: &#39;flex&#39;, gap: &#39;8px&#39; }}&gt;
-      &lt;div&gt;
-        &lt;Button disabled={false}&gt;属性なし&lt;/Button&gt;
-      &lt;/div&gt;
-      &lt;div&gt;
-        &lt;Button aria-disabled disabled={false}&gt;
-          aria-disabled
-        &lt;/Button&gt;
-      &lt;/div&gt;
-      &lt;div&gt;
-        &lt;Button
-          aria-disabled=&quot;true&quot;
-          disabled={false}
-        &gt;{`aria-disabled=&quot;true&quot;`}&lt;/Button&gt;
-      &lt;/div&gt;
-      &lt;div&gt;
-        &lt;Button
-          aria-disabled=&quot;false&quot;
-          disabled={false}
-        &gt;{`aria-disabled=&quot;false&quot;`}&lt;/Button&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-
-    &lt;h2&gt;{`disabled={true}`}&lt;/h2&gt;
-    &lt;div style={{ display: &#39;flex&#39;, gap: &#39;8px&#39; }}&gt;
-      &lt;div&gt;
-        &lt;Button disabled&gt;属性なし&lt;/Button&gt;
-      &lt;/div&gt;
-      &lt;div&gt;
-        &lt;Button aria-disabled disabled&gt;
-          aria-disabled
-        &lt;/Button&gt;
-      &lt;/div&gt;
-      &lt;div&gt;
-        &lt;Button
-          aria-disabled=&quot;true&quot;
-          disabled
-        &gt;{`aria-disabled=&quot;true&quot;`}&lt;/Button&gt;
-      &lt;/div&gt;
-      &lt;div&gt;
-        &lt;Button
-          aria-disabled=&quot;false&quot;
-          disabled
-        &gt;{`aria-disabled=&quot;false&quot;`}&lt;/Button&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-  &lt;/&gt;
-);</code></pre>
-              
-            </div>
-        </div>
-    
-    
-  </div>
-</article>
-<article
-  
-  class="card 
-  has-error
-  has-info
-  no-story-error
-  no-story-warning
-  
-  no-doc-error"
-  role="listitem"
-  aria-label="Clickable">
-  <div class="head">
-    <div class="title">
-      <h2><span class="status-dot dot-err"></span> Clickable</h2>
-      <div class="badges">
-        <label for="c-error-1-react-clickable-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-1-react-clickable-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-1-react-clickable-stories" class="badge ok as-toggle">3 stories</label>
-        
-        
-      </div>
-    </div>
-    <div class="meta" title="./packages/react/src/components/Clickable/index.story.tsx">react-clickable · ./packages/react/src/components/Clickable/index.story.tsx</div>
-    
-    
-    
-  </div>
-
-  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-1-react-clickable-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-1-react-clickable-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-1-react-clickable-stories" class="tg tg-stories" type="checkbox" hidden />
-  
-  
-  
-
-  <div class="panels">
-    
-        <div class="panel panel-err">
-          
-    <div class="note err">
-      <div class="note-title">API error</div>
-      <div class="note-body"><pre><code>File: /home/runner/work/charcoal/charcoal/packages/react/src/components/Clickable/index.tsx
-react-docgen-typescript did not return any component docs for this file.</code></pre></div>
-    </div>
-        </div>
-    
-        <div class="panel panel-info">
-          
-    <div class="note info">
-      <div class="note-title">Info</div>
-      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
-    </div>
-        </div>
-    
-    
-        <div class="panel panel-stories">
-          
-          
-          
-          <div class="note ok">
-                <div class="row">
-                  <span class="ex-name">Imports</span>
-                </div>
-                <pre><code>import { Clickable } from '@charcoal-ui/react';</code></pre>
-              </div>
-          
-          
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Button</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const Button = () =&gt; &lt;Clickable onClick={action(&#39;click&#39;)}&gt;button&lt;/Clickable&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Link</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const Link = () =&gt; (
-  &lt;Clickable component=&quot;a&quot; href=&quot;#&quot; onClick={action(&#39;click&#39;)}&gt;
-    link
-  &lt;/Clickable&gt;
-);</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Token V 2</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const TokenV2 = () =&gt; (
-  &lt;div style={{ display: &#39;flex&#39;, gap: 16 }}&gt;
-    &lt;Clickable onClick={action(&#39;click&#39;)}&gt;button&lt;/Clickable&gt;
-    &lt;Clickable component=&quot;a&quot; href=&quot;#&quot; onClick={action(&#39;click&#39;)}&gt;
-      link
-    &lt;/Clickable&gt;
-  &lt;/div&gt;
-);</code></pre>
-              
-            </div>
-        </div>
-    
-    
-  </div>
-</article>
-<article
-  
-  class="card 
-  has-error
-  has-info
-  no-story-error
-  no-story-warning
-  
-  no-doc-error"
-  role="listitem"
-  aria-label="IconButton">
-  <div class="head">
-    <div class="title">
-      <h2><span class="status-dot dot-err"></span> IconButton</h2>
-      <div class="badges">
-        <label for="c-error-2-react-iconbutton-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-2-react-iconbutton-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-2-react-iconbutton-stories" class="badge ok as-toggle">4 stories</label>
-        
-        
-      </div>
-    </div>
-    <div class="meta" title="./packages/react/src/components/IconButton/index.story.tsx">react-iconbutton · ./packages/react/src/components/IconButton/index.story.tsx</div>
-    
-    
-    
-  </div>
-
-  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-2-react-iconbutton-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-2-react-iconbutton-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-2-react-iconbutton-stories" class="tg tg-stories" type="checkbox" hidden />
-  
-  
-  
-
-  <div class="panels">
-    
-        <div class="panel panel-err">
-          
-    <div class="note err">
-      <div class="note-title">API error</div>
-      <div class="note-body"><pre><code>File: /home/runner/work/charcoal/charcoal/packages/react/src/components/IconButton/index.tsx
-react-docgen-typescript did not return any component docs for this file.</code></pre></div>
-    </div>
-        </div>
-    
-        <div class="panel panel-info">
-          
-    <div class="note info">
-      <div class="note-title">Info</div>
-      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
-    </div>
-        </div>
-    
-    
-        <div class="panel panel-stories">
-          
-          
-          
-          <div class="note ok">
-                <div class="row">
-                  <span class="ex-name">Imports</span>
-                </div>
-                <pre><code>import { IconButton } from '@charcoal-ui/react';</code></pre>
-              </div>
-          
-          
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Default</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const Default = (props) =&gt; {
-  const title = props.icon.split(&#39;/&#39;).at(1)?.toLocaleLowerCase()
-
-  return &lt;IconButton title={title} {...props} /&gt;
-};</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Is Active</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const IsActive = () =&gt; {
-  return &lt;IconButton icon=&quot;16/Add&quot; isActive /&gt;
-};</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Overlay</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const Overlay = () =&gt; {
-  return &lt;IconButton icon=&quot;16/Add&quot; variant=&quot;Overlay&quot; /&gt;
-};</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Token V 2</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const TokenV2 = () =&gt; {
-  return (
-    &lt;div style={{ display: &#39;flex&#39;, gap: 8 }}&gt;
-      &lt;IconButton icon=&quot;16/Add&quot; title=&quot;add&quot; /&gt;
-      &lt;IconButton icon=&quot;16/Add&quot; title=&quot;active&quot; isActive /&gt;
-      &lt;IconButton icon=&quot;16/Add&quot; title=&quot;overlay&quot; variant=&quot;Overlay&quot; /&gt;
-    &lt;/div&gt;
-  )
-};</code></pre>
-              
-            </div>
-        </div>
-    
-    
-  </div>
-</article>
-<article
-  
-  class="card 
-  has-error
-  has-info
-  no-story-error
-  no-story-warning
-  
-  no-doc-error"
-  role="listitem"
-  aria-label="ListItem">
-  <div class="head">
-    <div class="title">
-      <h2><span class="status-dot dot-err"></span> ListItem</h2>
-      <div class="badges">
-        <label for="c-error-3-react-internals-listitem-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-3-react-internals-listitem-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-3-react-internals-listitem-stories" class="badge ok as-toggle">1 story</label>
-        
-        
-      </div>
-    </div>
-    <div class="meta" title="./packages/react/src/components/DropdownSelector/ListItem/index.story.tsx">react-internals-listitem · ./packages/react/src/components/DropdownSelector/ListItem/index.story.tsx</div>
-    
-    
-    
-  </div>
-
-  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-3-react-internals-listitem-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-3-react-internals-listitem-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-3-react-internals-listitem-stories" class="tg tg-stories" type="checkbox" hidden />
-  
-  
-  
-
-  <div class="panels">
-    
-        <div class="panel panel-err">
-          
-    <div class="note err">
-      <div class="note-title">API error</div>
-      <div class="note-body"><pre><code>File: /home/runner/work/charcoal/charcoal/packages/react/src/components/DropdownSelector/ListItem/index.tsx
-react-docgen-typescript did not return any component docs for this file.</code></pre></div>
-    </div>
-        </div>
-    
-        <div class="panel panel-info">
-          
-    <div class="note info">
-      <div class="note-title">Info</div>
-      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
-    </div>
-        </div>
-    
-    
-        <div class="panel panel-stories">
-          
-          
-          
-          <div class="note ok">
-                <div class="row">
-                  <span class="ex-name">Imports</span>
-                </div>
-                <pre><code>import { Icon, ListItem, Switch } from '@charcoal-ui/react';</code></pre>
-              </div>
-          
-          
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Basic</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const Basic = () =&gt; {
-  const [checked, setChecked] = useState(false)
-  const handleCheck = () =&gt; {
-    setChecked((v) =&gt; !v)
-  }
-  return (
-    &lt;&gt;
-      &lt;ListItem&gt;Item&lt;/ListItem&gt;
-      &lt;ListItem&gt;
-        &lt;Icon name=&quot;16/Add&quot; /&gt; Add
-      &lt;/ListItem&gt;
-      &lt;ListItem as=&quot;a&quot; href=&quot;#&quot;&gt;
-        Normal Link
-      &lt;/ListItem&gt;
-      &lt;ListItem as={CustomLink} href=&quot;#&quot;&gt;
-        Custom Link
-      &lt;/ListItem&gt;
-      &lt;ListItem onClick={handleCheck}&gt;
-        Switch
-        &lt;div
-          style={{
-            marginLeft: &#39;auto&#39;,
-          }}
-        &gt;
-          &lt;Switch
-            label=&quot;hello&quot;
-            name=&quot;hello&quot;
-            onChange={handleCheck}
-            checked={checked}
-          /&gt;
-        &lt;/div&gt;
-      &lt;/ListItem&gt;
-    &lt;/&gt;
-  )
-};</code></pre>
-              
-            </div>
-        </div>
-    
-    
-  </div>
-</article>
-<article
-  
-  class="card 
-  has-error
-  has-info
-  no-story-error
-  no-story-warning
-  
-  no-doc-error"
-  role="listitem"
-  aria-label="TokenV2Styled">
-  <div class="head">
-    <div class="title">
-      <h2><span class="status-dot dot-err"></span> TokenV2Styled</h2>
-      <div class="badges">
-        <label for="c-error-4-theme-token-v2-demo-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-4-theme-token-v2-demo-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-4-theme-token-v2-demo-stories" class="badge ok as-toggle">2 stories</label>
-        
-        
-      </div>
-    </div>
-    <div class="meta" title="./packages/react/docs/TokenV2Demo.story.tsx">theme-token-v2-demo · ./packages/react/docs/TokenV2Demo.story.tsx</div>
-    
-    
-    
-  </div>
-
-  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-4-theme-token-v2-demo-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-4-theme-token-v2-demo-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-4-theme-token-v2-demo-stories" class="tg tg-stories" type="checkbox" hidden />
-  
-  
-  
-
-  <div class="panels">
-    
-        <div class="panel panel-err">
-          
-    <div class="note err">
-      <div class="note-title">API error</div>
-      <div class="note-body"><pre><code>File: /home/runner/work/charcoal/charcoal/packages/react/docs/TokenV2DemoStyled.tsx
-react-docgen-typescript did not return any component docs for this file.</code></pre></div>
-    </div>
-        </div>
-    
-        <div class="panel panel-info">
-          
-    <div class="note info">
-      <div class="note-title">Info</div>
-      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
-    </div>
-        </div>
-    
-    
-        <div class="panel panel-stories">
-          
-          
-          
-          <div class="note ok">
-                <div class="row">
-                  <span class="ex-name">Imports</span>
-                </div>
-                <pre><code>import { TokenV2Styled } from '@charcoal-ui/react';</code></pre>
-              </div>
-          
-          
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Styled</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const Styled = () =&gt; &lt;TokenV2Styled /&gt;;</code></pre>
-              
-            </div>
-            <div class="note ok">
-              <div class="row">
-                <span class="ex-name">Tailwind</span>
-                <span class="badge ok">story ok</span>
-              </div>
-              
-              
-              <pre><code>const Tailwind = () =&gt; &lt;TokenV2Styled /&gt;;</code></pre>
-              
-            </div>
-        </div>
-    
-    
-  </div>
-</article></div>
-        </section>
-      
-        <section class="group">
           <input id="no-component-import-found-toggle" class="group-tg" type="checkbox" hidden />
           <label for="no-component-import-found-toggle" class="group-header">
             <span class="caret">▸</span>
@@ -61725,13 +61024,9 @@ react-docgen-typescript did not return any component docs for this file.</code><
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>No component file found for the &quot;SnackbarDemo&quot; component.
-  13 | }
-  14 |
+packages/react/src/components/Notification/Snackbar/index.story.tsx: (15:0)
 &gt; 15 | export default {
      | ^
-  16 |   title: &#39;react/Snackbar&#39;,
-  17 |   component: SnackbarDemo,
-  18 |   parameters: {
 
 ./packages/react/src/components/Notification/Snackbar/index.story.tsx:
 import { useEffect, type ReactNode } from &#39;react&#39;
@@ -61990,12 +61285,13 @@ export const Dim: StoryObj&lt;SnackbarStoryArgs&gt; = {
               
               
               <pre><code>const Default = () =&gt; &lt;SnackbarDemo
-    message=&quot;保存しました&quot;
-    position=&quot;bottom&quot;
-    duration={5000}
-    order=&quot;queue&quot;
-    dim={false}
-    zIndex={20} /&gt;;</code></pre>
+  message=&quot;保存しました&quot;
+  position=&quot;bottom&quot;
+  duration={5000}
+  order=&quot;queue&quot;
+  dim={false}
+  zIndex={20}
+/&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -62006,12 +61302,13 @@ export const Dim: StoryObj&lt;SnackbarStoryArgs&gt; = {
               
               
               <pre><code>const LongMessage = () =&gt; &lt;SnackbarDemo
-    message=&quot;保存した内容はすべての端末に同期され、あとから設定画面で変更できます。長いメッセージは2行を超えると省略されます&quot;
-    position=&quot;bottom&quot;
-    duration={5000}
-    order=&quot;queue&quot;
-    dim={false}
-    zIndex={20} /&gt;;</code></pre>
+  message=&quot;保存した内容はすべての端末に同期され、あとから設定画面で変更できます。長いメッセージは2行を超えると省略されます&quot;
+  position=&quot;bottom&quot;
+  duration={5000}
+  order=&quot;queue&quot;
+  dim={false}
+  zIndex={20}
+/&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -62022,14 +61319,17 @@ export const Dim: StoryObj&lt;SnackbarStoryArgs&gt; = {
               
               
               <pre><code>const WithLineBreak = () =&gt; &lt;SnackbarDemo
-    message={(&lt;&gt;保存に失敗しました
-              &lt;br /&gt;通信環境を確認してください
-            &lt;/&gt;)}
-    position=&quot;bottom&quot;
-    duration={5000}
-    order=&quot;queue&quot;
-    dim={false}
-    zIndex={20} /&gt;;</code></pre>
+  message={&lt;&gt;
+    保存に失敗しました
+    &lt;br /&gt;
+    通信環境を確認してください
+  &lt;/&gt;}
+  position=&quot;bottom&quot;
+  duration={5000}
+  order=&quot;queue&quot;
+  dim={false}
+  zIndex={20}
+/&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -62040,13 +61340,14 @@ export const Dim: StoryObj&lt;SnackbarStoryArgs&gt; = {
               
               
               <pre><code>const WithAction = () =&gt; &lt;SnackbarDemo
-    message=&quot;保存しました&quot;
-    position=&quot;bottom&quot;
-    duration={5000}
-    order=&quot;queue&quot;
-    dim={false}
-    zIndex={20}
-    actionChildren=&quot;取り消す&quot; /&gt;;</code></pre>
+  message=&quot;保存しました&quot;
+  position=&quot;bottom&quot;
+  duration={5000}
+  order=&quot;queue&quot;
+  dim={false}
+  zIndex={20}
+  actionChildren=&quot;取り消す&quot;
+/&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -62057,12 +61358,13 @@ export const Dim: StoryObj&lt;SnackbarStoryArgs&gt; = {
               
               
               <pre><code>const Top = () =&gt; &lt;SnackbarDemo
-    message=&quot;上部に表示します&quot;
-    position=&quot;top&quot;
-    duration={5000}
-    order=&quot;queue&quot;
-    dim={false}
-    zIndex={20} /&gt;;</code></pre>
+  message=&quot;上部に表示します&quot;
+  position=&quot;top&quot;
+  duration={5000}
+  order=&quot;queue&quot;
+  dim={false}
+  zIndex={20}
+/&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -62073,13 +61375,14 @@ export const Dim: StoryObj&lt;SnackbarStoryArgs&gt; = {
               
               
               <pre><code>const Dim = () =&gt; &lt;SnackbarDemo
-    message=&quot;Dim の Snackbar&quot;
-    position=&quot;bottom&quot;
-    duration={5000}
-    order=&quot;queue&quot;
-    dim
-    zIndex={20}
-    actionChildren=&quot;閉じる&quot; /&gt;;</code></pre>
+  message=&quot;Dim の Snackbar&quot;
+  position=&quot;bottom&quot;
+  duration={5000}
+  order=&quot;queue&quot;
+  dim
+  zIndex={20}
+  actionChildren=&quot;閉じる&quot;
+/&gt;;</code></pre>
               
             </div>
         </div>

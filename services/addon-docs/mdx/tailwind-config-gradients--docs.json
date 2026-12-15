@@ -1,0 +1,18 @@
+{
+  "components": {
+    "tailwind-config-gradients--docs": {
+      "id": "tailwind-config-gradients--docs",
+      "name": "tailwind-config-gradients--docs",
+      "docs": {
+        "tailwind-config-gradients--docs": {
+          "id": "tailwind-config-gradients--docs",
+          "name": "Docs",
+          "path": "./packages/tailwind-config/src/docs/gradient/index.mdx",
+          "title": "tailwind-config/Gradients",
+          "content": "import { Meta, Story } from '@storybook/addon-docs/blocks'\nimport { Unstyled } from '@storybook/addon-docs/blocks'\nimport { Gradients } from '.'\n\n<Meta title=\"tailwind-config/Gradients\" component={[Gradients]} />\n\n# Gradients\n\n<br />\n\n<Unstyled>\n  <Gradients />\n</Unstyled>\n",
+          "summary": "# Gradients"
+        }
+      }
+    }
+  }
+}

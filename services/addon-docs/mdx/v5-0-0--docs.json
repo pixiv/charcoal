@@ -1,0 +1,18 @@
+{
+  "components": {
+    "v5-0-0--docs": {
+      "id": "v5-0-0--docs",
+      "name": "v5-0-0--docs",
+      "docs": {
+        "v5-0-0--docs": {
+          "id": "v5-0-0--docs",
+          "name": "Docs",
+          "path": "./.storybook/src/v5.0.0.mdx",
+          "title": "v5.0.0",
+          "content": "import { Meta, Story } from '@storybook/addon-docs/blocks'\nimport { Unstyled } from '@storybook/addon-docs/blocks'\n\n<Meta title=\"v5.0.0\" />\n\n# tsdown & ESM 移行\n\n以下のパッケージを tsup から tsdown に移行し、ESM 化しました。併せて exports の設定を調整しました。\n\n- `@charcoal-ui/foundation@v5.0.0`\n- `@charcoal-ui/icon-files@v5.0.0`\n- `@charcoal-ui/icons@v5.0.0`\n- `@charcoal-ui/react@v5.0.0`\n- `@charcoal-ui/react-sandbox@v5.0.0`\n- `@charcoal-ui/styled@v5.0.0`\n- `@charcoal-ui/theme@v5.0.0`\n- `@charcoal-ui/utils@v5.0.0`\n\n以下の CLI パッケージは引き続き CommonJS を維持しています。\n\n- `@charcoal-ui/token-cli@v5.0.0`\n- `@charcoal-ui/icons-cli@v5.0.0`\n- `@charcoal-ui/tailwind-config@v5.0.0`\n\n以下のパッケージで minify を有効化しました。\n\n- `@charcoal-ui/foundation@v5.0.0`\n- `@charcoal-ui/react@v5.0.0`\n- `@charcoal-ui/react-sandbox@v5.0.0`\n- `@charcoal-ui/styled@v5.0.0`\n- `@charcoal-ui/utils@v5.0.0`\n\n以下のパッケージを削除しました。\n\n- `@charcoal-ui/pullrequest-cli`\n  - packages 配下から misc 配下へ移動しました。\n- `@charcoal-ui/esbuild-plugin-styled-components`\n  - react-sandbox 内部に移行しました。\n\n以下のパッケージは今後大幅な調整が入る可能性があるため、依存する際はご注意ください。\n\n- `@charcoal-ui/tailwind-diff`（廃止予定）\n- `@charcoal-ui/icons-cli`（API 調整予定）\n- `@charcoal-ui/token-cli`（API 調整予定）\n\n# @charcoal-ui/icon-files\n\n- v2 系のアイコンを追加しました（Charcoal v4 より安定化）。\n  - [Charcoal Icons 2.0](https://www.figma.com/community/file/1415608153880597802/charcoal-icons-2-0)\n- data URI 形式の提供を開始しました。\n\n```ts\nimport iconsV2 from '@charcoal-ui/icon-files/v2/datauri'\nimport iconsV1 from '@charcoal-ui/icon-files/v1/datauri'\n```\n\n# @charcoal-ui/icons\n\n- v2 系のアイコンを追加しました。\n- 従来の `<pixiv-icon />` に加え、CSS および React コンポーネント経由でもアイコンを利用できるようにしました。\n\n## react\n\n```tsx\nimport { IconAdd24 } from '@charcoal-ui/icons/react/v1/24/Add'\n\nfunction AddButton() {\n  return (\n    <button>\n      <IconAdd24 /> Add\n    </button>\n  )\n}\n```\n\n## css\n\n- [v1 Storybook](https://charcoal-web.pixiv.design/?path=/docs/icons-v1-css--docs)\n- [v2 Storybook](https://charcoal-web.pixiv.design/?path=/docs/icons-v2-css--docs)\n\n```html\n<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/@charcoal-ui/icons@5.0.0/css/v1/index.css\" />\n<div\n  class=\"charcoal-icon-v1-add\"\n  aria-label=\"add icon\"\n  role=\"img\"\n/></div>\n```\n\n# @charcoal-ui/tailwind-config\n\n- `iconsV1`, `iconsV2` オプションにより、CSS ベースのアイコンを安定版として利用できるようになりました（v4 から提供）。\n\n```diff\nconst charcoal = createTailwindConfig({\n  // for .icons-v1-<icon-name>\n+ iconsV1: true,\n  // for .icons-v2-<icon-name>\n+ iconsV2: true,\n  // ...\n}) as Config\n```\n\n```html\n<!-- アイコンのサイズは font-size に依存します -->\n<button className=\"text-24\">\n  <div className=\"icon-v1-add\" role=\"presentation\" />\n  Add\n</button>\n```\n\n- [v1 Storybook](https://charcoal-web.pixiv.design/?path=/docs/tailwind-config-icons-1-0--docs)\n- [v2 Storybook](https://charcoal-web.pixiv.design/?path=/docs/tailwind-config-icons-2-0--docs)\n\n注意：`Safari >= 15.4` のみをサポートする場合は、browserslist に追加することで `-webkit-mask-image` の autoprefix を避け、CSS のサイズを軽減できます。\n\n# 内部変更\n\n- 開発環境の依存関係を更新しました。\n  - `node` 22 lts に更新しました。\n  - `typescript` v5 にアップデートしました。\n  - `lerna` v7 にアップデートしました。\n  - `prettier` v3 にアップデートしました。\n  - `@pixiv/eslint-config` に移行しました。\n- 一部のパッケージで `isolatedDeclarations` を有効化しました。\n- ほとんどの `tsconfig.build.json` を削除し、`tsconfig.json` に統合しました。\n",
+          "summary": "# tsdown & ESM 移行 以下のパッケージを tsup から tsdown に移行し、ESM 化しました。併せて exports の設定を調整しました。 - `@char..."
+        }
+      }
+    }
+  }
+}

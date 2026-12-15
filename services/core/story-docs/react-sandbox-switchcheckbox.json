@@ -1,0 +1,21 @@
+{
+  "components": {
+    "react-sandbox-switchcheckbox": {
+      "id": "react-sandbox-switchcheckbox",
+      "name": "SwitchCheckbox",
+      "path": "./packages/react-sandbox/src/components/SwitchCheckbox/index.story.tsx",
+      "import": "import { SwitchCheckbox } from '@charcoal-ui/react-sandbox';",
+      "stories": {
+        "react-sandbox-switchcheckbox--default": {
+          "id": "react-sandbox-switchcheckbox--default",
+          "name": "Default",
+          "snippet": "const Default = (props) => {\n  return <SwitchCheckbox {...props}>children</SwitchCheckbox>\n};",
+          "template": [
+            "const Default = (props) => {\n  return <SwitchCheckbox {...props}>children</SwitchCheckbox>\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

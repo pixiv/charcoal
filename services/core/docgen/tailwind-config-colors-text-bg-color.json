@@ -1,0 +1,83 @@
+{
+  "components": {
+    "tailwind-config-colors-text-bg-color": {
+      "id": "tailwind-config-colors-text-bg-color",
+      "path": "./packages/tailwind-config/src/docs/colors/TextBgColor.story.tsx",
+      "name": "TextBgColor",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TextBgColor",
+        "exportName": "TextBgColor",
+        "filePath": "packages/tailwind-config/src/docs/colors/TextBgColor.tsx",
+        "props": {
+          "textColorClass": {
+            "name": "textColorClass",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/tailwind-config/src/docs/colors/TextBgColor.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/tailwind-config/src/docs/colors/TextBgColor.tsx"
+              }
+            ]
+          },
+          "bgColorClass": {
+            "name": "bgColorClass",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/tailwind-config/src/docs/colors/TextBgColor.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/tailwind-config/src/docs/colors/TextBgColor.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "textColorClass": {
+          "name": "textColorClass",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "bgColorClass": {
+          "name": "bgColorClass",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

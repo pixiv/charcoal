@@ -1,0 +1,214 @@
+{
+  "components": {
+    "react-loadingspinner": {
+      "id": "react-loadingspinner",
+      "path": "./packages/react/src/components/LoadingSpinner/index.story.tsx",
+      "name": "LoadingSpinner",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "LoadingSpinner",
+        "exportName": "default",
+        "filePath": "packages/react/src/components/LoadingSpinner/index.tsx",
+        "props": {
+          "key": {
+            "name": "key",
+            "required": false,
+            "type": {
+              "name": "Key | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Attributes",
+              "fileName": "node_modules/.pnpm/@types+react@18.3.20/node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Attributes",
+                "fileName": "node_modules/.pnpm/@types+react@18.3.20/node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "48"
+            },
+            "parent": {
+              "name": "LoadingSpinnerProps",
+              "fileName": "packages/react/src/components/LoadingSpinner/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/LoadingSpinner/index.tsx"
+              }
+            ]
+          },
+          "padding": {
+            "name": "padding",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "16"
+            },
+            "parent": {
+              "name": "LoadingSpinnerProps",
+              "fileName": "packages/react/src/components/LoadingSpinner/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/LoadingSpinner/index.tsx"
+              }
+            ]
+          },
+          "transparent": {
+            "name": "transparent",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "LoadingSpinnerProps",
+              "fileName": "packages/react/src/components/LoadingSpinner/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/LoadingSpinner/index.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LoadingSpinnerProps",
+              "fileName": "packages/react/src/components/LoadingSpinner/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/LoadingSpinner/index.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "((instance: HTMLDivElement | null) => void) | RefObject<HTMLDivElement> | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PropsWithRef",
+              "fileName": "node_modules/.pnpm/@types+react@18.3.20/node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@types+react@18.3.20/node_modules/@types/react/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "48"
+            }
+          }
+        },
+        "padding": {
+          "name": "padding",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "16"
+            }
+          }
+        },
+        "transparent": {
+          "name": "transparent",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "ref": {
+          "name": "ref",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "((instance: HTMLDivElement | null) => void) | RefObject<HTMLDivElement> | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "((instance: HTMLDivElement | null) => void) | RefObject<HTMLDivElement> | null | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

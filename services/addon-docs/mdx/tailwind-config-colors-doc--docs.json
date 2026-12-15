@@ -1,0 +1,18 @@
+{
+  "components": {
+    "tailwind-config-colors-doc--docs": {
+      "id": "tailwind-config-colors-doc--docs",
+      "name": "tailwind-config-colors-doc--docs",
+      "docs": {
+        "tailwind-config-colors-doc--docs": {
+          "id": "tailwind-config-colors-doc--docs",
+          "name": "Docs",
+          "path": "./packages/tailwind-config/src/docs/colors/index.mdx",
+          "title": "tailwind-config/Colors/Doc",
+          "content": "import { Meta, Story } from '@storybook/addon-docs/blocks'\nimport { Unstyled } from '@storybook/addon-docs/blocks'\nimport { Colors, TextColors } from '.'\n\n<Meta title=\"tailwind-config/Colors/Doc\" component={[Colors, TextColors]} />\n\n# Colors\n\n<br />\n\n## Bg colors\n\n<br />\n\n<Unstyled>\n  <Colors />\n</Unstyled>\n\n<br />\n<br />\n\n## Text colors\n\n<br />\n\n<Unstyled>\n  <TextColors />\n</Unstyled>\n",
+          "summary": "# Colors ## Bg colors ## Text colors"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,511 @@
+{
+  "components": {
+    "react-textfield": {
+      "id": "react-textfield",
+      "path": "./packages/react/src/components/TextField/TextField.story.tsx",
+      "name": "TextField",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TextField",
+        "exportName": "default",
+        "filePath": "packages/react/src/components/TextField/index.tsx",
+        "props": {
+          "prefix": {
+            "name": "prefix",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "null"
+            },
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "packages/react/src/components/TextField/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/TextField/index.tsx"
+              }
+            ]
+          },
+          "suffix": {
+            "name": "suffix",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "null"
+            },
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "packages/react/src/components/TextField/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/TextField/index.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string | (string & readonly string[]) | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "packages/react/src/components/TextField/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/TextField/index.tsx"
+              },
+              {
+                "name": "InputHTMLAttributes",
+                "fileName": "node_modules/.pnpm/@types+react@18.3.20/node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "packages/react/src/components/TextField/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/TextField/index.tsx"
+              }
+            ]
+          },
+          "showCount": {
+            "name": "showCount",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "packages/react/src/components/TextField/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/TextField/index.tsx"
+              }
+            ]
+          },
+          "showLabel": {
+            "name": "showLabel",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "packages/react/src/components/TextField/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/TextField/index.tsx"
+              }
+            ]
+          },
+          "assistiveText": {
+            "name": "assistiveText",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "packages/react/src/components/TextField/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/TextField/index.tsx"
+              }
+            ]
+          },
+          "invalid": {
+            "name": "invalid",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "packages/react/src/components/TextField/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/TextField/index.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "''"
+            },
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "packages/react/src/components/TextField/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/TextField/index.tsx"
+              }
+            ]
+          },
+          "requiredText": {
+            "name": "requiredText",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "packages/react/src/components/TextField/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/TextField/index.tsx"
+              }
+            ]
+          },
+          "optionalText": {
+            "name": "optionalText",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "packages/react/src/components/TextField/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/TextField/index.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "packages/react/src/components/TextField/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/TextField/index.tsx"
+              },
+              {
+                "name": "InputHTMLAttributes",
+                "fileName": "node_modules/.pnpm/@types+react@18.3.20/node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "subLabel": {
+            "name": "subLabel",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "packages/react/src/components/TextField/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/TextField/index.tsx"
+              }
+            ]
+          },
+          "getCount": {
+            "name": "getCount",
+            "required": false,
+            "type": {
+              "name": "(value: string) => number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "countCodePointsInString"
+            },
+            "parent": {
+              "name": "TextFieldProps",
+              "fileName": "packages/react/src/components/TextField/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/TextField/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "prefix": {
+          "name": "prefix",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "suffix": {
+          "name": "suffix",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | (string & readonly string[]) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | (string & readonly string[]) | undefined"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "showCount": {
+          "name": "showCount",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "showLabel": {
+          "name": "showLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "assistiveText": {
+          "name": "assistiveText",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "invalid": {
+          "name": "invalid",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            }
+          }
+        },
+        "requiredText": {
+          "name": "requiredText",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "optionalText": {
+          "name": "optionalText",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "subLabel": {
+          "name": "subLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "getCount": {
+          "name": "getCount",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => number"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => number"
+            },
+            "defaultValue": {
+              "summary": "countCodePointsInString"
+            }
+          }
+        }
+      }
+    }
+  }
+}

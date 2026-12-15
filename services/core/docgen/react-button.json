@@ -1,0 +1,262 @@
+{
+  "components": {
+    "react-button": {
+      "id": "react-button",
+      "path": "./packages/react/src/components/Button/index.story.tsx",
+      "name": "Button",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Button",
+        "exportName": "default",
+        "filePath": "packages/react/src/components/Button/index.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "packages/react/src/components/Button/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Button/index.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"Primary\" | \"Default\" | \"Overlay\" | \"Danger\" | \"Navigation\"",
+              "value": [
+                {
+                  "value": "\"Primary\""
+                },
+                {
+                  "value": "\"Default\""
+                },
+                {
+                  "value": "\"Overlay\""
+                },
+                {
+                  "value": "\"Danger\""
+                },
+                {
+                  "value": "\"Navigation\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "packages/react/src/components/Button/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Button/index.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"S\" | \"M\"",
+              "value": [
+                {
+                  "value": "\"S\""
+                },
+                {
+                  "value": "\"M\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "packages/react/src/components/Button/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Button/index.tsx"
+              }
+            ]
+          },
+          "fullWidth": {
+            "name": "fullWidth",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "packages/react/src/components/Button/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Button/index.tsx"
+              }
+            ]
+          },
+          "isActive": {
+            "name": "isActive",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "packages/react/src/components/Button/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Button/index.tsx"
+              }
+            ]
+          },
+          "component": {
+            "name": "component",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"button\"",
+              "value": [
+                {
+                  "value": "\"button\""
+                }
+              ]
+            },
+            "description": "The component used for root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "packages/react/src/components/Button/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Button/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"Primary\" | \"Default\" | \"Overlay\" | \"Danger\" | \"Navigation\"",
+            "name": "enum",
+            "value": [
+              "Primary",
+              "Default",
+              "Overlay",
+              "Danger",
+              "Navigation"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"Primary\" | \"Default\" | \"Overlay\" | \"Danger\" | \"Navigation\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"S\" | \"M\"",
+            "name": "enum",
+            "value": [
+              "S",
+              "M"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"S\" | \"M\""
+            }
+          }
+        },
+        "fullWidth": {
+          "name": "fullWidth",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isActive": {
+          "name": "isActive",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "component": {
+          "name": "component",
+          "description": "The component used for root element.",
+          "type": {
+            "required": false,
+            "raw": "\"button\"",
+            "name": "enum",
+            "value": [
+              "button"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"button\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

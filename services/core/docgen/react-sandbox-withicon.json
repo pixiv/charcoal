@@ -1,0 +1,266 @@
+{
+  "components": {
+    "react-sandbox-withicon": {
+      "id": "react-sandbox-withicon",
+      "path": "./packages/react-sandbox/src/components/WithIcon/index.story.tsx",
+      "name": "WithIcon",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "WithIcon",
+        "exportName": "default",
+        "filePath": "packages/react-sandbox/src/components/WithIcon/index.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/react-sandbox/src/components/WithIcon/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "packages/react-sandbox/src/components/WithIcon/index.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/react-sandbox/src/components/WithIcon/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "packages/react-sandbox/src/components/WithIcon/index.tsx"
+              }
+            ]
+          },
+          "show": {
+            "name": "show",
+            "required": false,
+            "type": {
+              "name": "boolean | \"collapse\" | undefined"
+            },
+            "description": "アイコンを表示。デフォルトがtrueなので、非表示にするときに使います。 (アイコン自体の幅を維持します)",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/react-sandbox/src/components/WithIcon/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "packages/react-sandbox/src/components/WithIcon/index.tsx"
+              }
+            ]
+          },
+          "prefix": {
+            "name": "prefix",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "アイコンを前にする",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/react-sandbox/src/components/WithIcon/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "packages/react-sandbox/src/components/WithIcon/index.tsx"
+              }
+            ]
+          },
+          "fit": {
+            "name": "fit",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "アイコンの高さが文字の高さよりも大きいケースで有効。アイコンの高さをゼロにしてインラインの高さに関与させないようにします。",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/react-sandbox/src/components/WithIcon/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "packages/react-sandbox/src/components/WithIcon/index.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "`fit`と併用した時にのみ有効な最適化オプション。アイコンの幅の自動計算を行わず指定した数値を利用します。",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/react-sandbox/src/components/WithIcon/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "packages/react-sandbox/src/components/WithIcon/index.tsx"
+              }
+            ]
+          },
+          "fixed": {
+            "name": "fixed",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "親要素のサイズに合わせるのではなく、コンテンツのサイズを優先する",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/react-sandbox/src/components/WithIcon/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "packages/react-sandbox/src/components/WithIcon/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "show": {
+          "name": "show",
+          "description": "アイコンを表示。デフォルトがtrueなので、非表示にするときに使います。 (アイコン自体の幅を維持します)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | \"collapse\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | \"collapse\" | undefined"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "prefix": {
+          "name": "prefix",
+          "description": "アイコンを前にする",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "fit": {
+          "name": "fit",
+          "description": "アイコンの高さが文字の高さよりも大きいケースで有効。アイコンの高さをゼロにしてインラインの高さに関与させないようにします。",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "`fit`と併用した時にのみ有効な最適化オプション。アイコンの幅の自動計算を行わず指定した数値を利用します。",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "fixed": {
+          "name": "fixed",
+          "description": "親要素のサイズに合わせるのではなく、コンテンツのサイズを優先する",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

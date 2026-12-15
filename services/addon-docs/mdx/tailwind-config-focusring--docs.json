@@ -1,0 +1,18 @@
+{
+  "components": {
+    "tailwind-config-focusring--docs": {
+      "id": "tailwind-config-focusring--docs",
+      "name": "tailwind-config-focusring--docs",
+      "docs": {
+        "tailwind-config-focusring--docs": {
+          "id": "tailwind-config-focusring--docs",
+          "name": "Docs",
+          "path": "./packages/tailwind-config/src/docs/focusring/index.mdx",
+          "title": "tailwind-config/FocusRing",
+          "content": "import { Meta, Story } from '@storybook/addon-docs/blocks'\nimport { Unstyled } from '@storybook/addon-docs/blocks'\nimport { FocusRing } from '.'\n\n<Meta title=\"tailwind-config/FocusRing\" component={[FocusRing]} />\n\n# FocusRing\n\n<br />\n\n<Unstyled>\n  <FocusRing />\n</Unstyled>\n",
+          "summary": "# FocusRing"
+        }
+      }
+    }
+  }
+}

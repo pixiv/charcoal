@@ -1,0 +1,53 @@
+{
+  "components": {
+    "react-multiselect": {
+      "id": "react-multiselect",
+      "name": "MultiSelect",
+      "path": "./packages/react/src/components/MultiSelect/index.story.tsx",
+      "import": "import { MultiSelect, MultiSelectGroup } from '@charcoal-ui/react';",
+      "stories": {
+        "react-multiselect--basic": {
+          "id": "react-multiselect--basic",
+          "name": "Basic",
+          "snippet": "const Basic = function Render(args) {\n  const options = ['選択肢1', '選択肢2', '選択肢3', '選択肢4']\n  return (\n    <StyledMultiSelectGroup\n      name=\"name\"\n      label=\"label\"\n      onChange={action('click')}\n      selected={['選択肢1', '選択肢3']}\n    >\n      {options.map((option) => (\n        <MultiSelect {...args} value={option} key={option}>\n          {option}\n        </MultiSelect>\n      ))}\n    </StyledMultiSelectGroup>\n  )\n};",
+          "template": [
+            "const Basic = function Render(args) {\n  const options = ['選択肢1', '選択肢2', '選択肢3', '選択肢4']\n  return (\n    <StyledMultiSelectGroup\n      name=\"name\"\n      label=\"label\"\n      onChange={action('click')}\n      selected={['選択肢1', '選択肢3']}\n    >\n      {options.map((option) => (\n        <MultiSelect {...args} value={option} key={option}>\n          {option}\n        </MultiSelect>\n      ))}\n    </StyledMultiSelectGroup>\n  )\n};"
+          ]
+        },
+        "react-multiselect--invalid": {
+          "id": "react-multiselect--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = function Render(args) {\n  const options = ['選択肢1', '選択肢2', '選択肢3', '選択肢4']\n  return (\n    <StyledMultiSelectGroup\n      name=\"name\"\n      label=\"label\"\n      onChange={action('click')}\n      selected={[]}\n      invalid\n    >\n      {options.map((option) => (\n        <MultiSelect {...args} value={option} key={option}>\n          {option}\n        </MultiSelect>\n      ))}\n    </StyledMultiSelectGroup>\n  )\n};",
+          "template": [
+            "const Invalid = function Render(args) {\n  const options = ['選択肢1', '選択肢2', '選択肢3', '選択肢4']\n  return (\n    <StyledMultiSelectGroup\n      name=\"name\"\n      label=\"label\"\n      onChange={action('click')}\n      selected={[]}\n      invalid\n    >\n      {options.map((option) => (\n        <MultiSelect {...args} value={option} key={option}>\n          {option}\n        </MultiSelect>\n      ))}\n    </StyledMultiSelectGroup>\n  )\n};"
+          ]
+        },
+        "react-multiselect--overlay": {
+          "id": "react-multiselect--overlay",
+          "name": "Overlay",
+          "snippet": "const Overlay = function Render(args) {\n  const options = ['選択肢1', '選択肢2', '選択肢3', '選択肢4']\n  return (\n    <StyledMultiSelectGroup\n      name=\"name\"\n      label=\"label\"\n      onChange={action('click')}\n      selected={[]}\n    >\n      {options.map((option) => (\n        <MultiSelect {...args} value={option} key={option}>\n          {option}\n        </MultiSelect>\n      ))}\n    </StyledMultiSelectGroup>\n  )\n};",
+          "template": [
+            "const Overlay = function Render(args) {\n  const options = ['選択肢1', '選択肢2', '選択肢3', '選択肢4']\n  return (\n    <StyledMultiSelectGroup\n      name=\"name\"\n      label=\"label\"\n      onChange={action('click')}\n      selected={[]}\n    >\n      {options.map((option) => (\n        <MultiSelect {...args} value={option} key={option}>\n          {option}\n        </MultiSelect>\n      ))}\n    </StyledMultiSelectGroup>\n  )\n};"
+          ]
+        },
+        "react-multiselect--token-v-2": {
+          "id": "react-multiselect--token-v-2",
+          "name": "Token V 2",
+          "snippet": "const TokenV2 = function Render() {\n  const options = ['選択肢1', '選択肢2', '選択肢3', '選択肢4']\n  return (\n    <div style={{ display: 'grid', gap: 24 }}>\n      <StyledMultiSelectGroup\n        name=\"token-v2-default\"\n        label=\"default\"\n        onChange={action('click')}\n        selected={['選択肢1', '選択肢3']}\n      >\n        {options.map((option) => (\n          <MultiSelect value={option} key={option}>\n            {option}\n          </MultiSelect>\n        ))}\n      </StyledMultiSelectGroup>\n      <StyledMultiSelectGroup\n        name=\"token-v2-invalid\"\n        label=\"invalid\"\n        onChange={action('click')}\n        selected={[]}\n        invalid\n      >\n        {options.map((option) => (\n          <MultiSelect value={option} key={option}>\n            {option}\n          </MultiSelect>\n        ))}\n      </StyledMultiSelectGroup>\n      <StyledMultiSelectGroup\n        name=\"token-v2-overlay\"\n        label=\"overlay\"\n        onChange={action('click')}\n        selected={['選択肢2']}\n      >\n        {options.map((option) => (\n          <MultiSelect variant=\"overlay\" value={option} key={option}>\n            {option}\n          </MultiSelect>\n        ))}\n      </StyledMultiSelectGroup>\n    </div>\n  )\n};",
+          "template": [
+            "const TokenV2 = function Render() {\n  const options = ['選択肢1', '選択肢2', '選択肢3', '選択肢4']\n  return (\n    <div style={{ display: 'grid', gap: 24 }}>\n      <StyledMultiSelectGroup\n        name=\"token-v2-default\"\n        label=\"default\"\n        onChange={action('click')}\n        selected={['選択肢1', '選択肢3']}\n      >\n        {options.map((option) => (\n          <MultiSelect value={option} key={option}>\n            {option}\n          </MultiSelect>\n        ))}\n      </StyledMultiSelectGroup>\n      <StyledMultiSelectGroup\n        name=\"token-v2-invalid\"\n        label=\"invalid\"\n        onChange={action('click')}\n        selected={[]}\n        invalid\n      >\n        {options.map((option) => (\n          <MultiSelect value={option} key={option}>\n            {option}\n          </MultiSelect>\n        ))}\n      </StyledMultiSelectGroup>\n      <StyledMultiSelectGroup\n        name=\"token-v2-overlay\"\n        label=\"overlay\"\n        onChange={action('click')}\n        selected={['選択肢2']}\n      >\n        {options.map((option) => (\n          <MultiSelect variant=\"overlay\" value={option} key={option}>\n            {option}\n          </MultiSelect>\n        ))}\n      </StyledMultiSelectGroup>\n    </div>\n  )\n};"
+          ]
+        },
+        "react-multiselect--playground": {
+          "id": "react-multiselect--playground",
+          "name": "Playground",
+          "snippet": "const Playground = function Render(args) {\n  const [selected, setSelected] = useState<string[]>([])\n\n  return (\n    <StyledMultiSelectGroup\n      name=\"\"\n      label=\"\"\n      onChange={setSelected}\n      selected={selected}\n    >\n      {[1, 2, 3, 4].map((idx) => (\n        <MultiSelect {...args} value={`選択肢${idx}`} key={idx}>\n          選択肢{idx}\n        </MultiSelect>\n      ))}\n    </StyledMultiSelectGroup>\n  )\n};",
+          "template": [
+            "const Playground = function Render(args) {\n  const [selected, setSelected] = useState<string[]>([])\n\n  return (\n    <StyledMultiSelectGroup\n      name=\"\"\n      label=\"\"\n      onChange={setSelected}\n      selected={selected}\n    >\n      {[1, 2, 3, 4].map((idx) => (\n        <MultiSelect {...args} value={`選択肢${idx}`} key={idx}>\n          選択肢{idx}\n        </MultiSelect>\n      ))}\n    </StyledMultiSelectGroup>\n  )\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

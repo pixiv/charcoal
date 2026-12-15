@@ -1,0 +1,253 @@
+{
+  "components": {
+    "react-textarea": {
+      "id": "react-textarea",
+      "name": "TextArea",
+      "path": "./packages/react/src/components/TextArea/TextArea.story.tsx",
+      "import": "import { Clickable, TextArea } from '@charcoal-ui/react';\nimport { action } from 'storybook/actions';",
+      "stories": {
+        "react-textarea--default": {
+          "id": "react-textarea--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  return <TextArea\n    showLabel={false}\n    label=\"Label\"\n    requiredText=\"*必須\"\n    assistiveText=\"\"\n    disabled={false}\n    required={false}\n    invalid={false}\n    readOnly={false}\n    subLabel={<Clickable onClick={action('label-click')}>Text Link</Clickable>}\n    placeholder=\"Text Area\"\n  />\n};",
+          "template": [
+            "const Default = () => {\n  return <TextArea",
+            {
+              "kind": "attr",
+              "arg": "showLabel",
+              "text": "\n    showLabel={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Label\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "requiredText",
+              "text": "\n    requiredText=\"*必須\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "assistiveText",
+              "text": "\n    assistiveText=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "required",
+              "text": "\n    required={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "invalid",
+              "text": "\n    invalid={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "readOnly",
+              "text": "\n    readOnly={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "subLabel",
+              "text": "\n    subLabel={<Clickable onClick={action('label-click')}>Text Link</Clickable>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Text Area\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "showLabel",
+                "label",
+                "requiredText",
+                "assistiveText",
+                "disabled",
+                "required",
+                "invalid",
+                "readOnly",
+                "subLabel",
+                "placeholder"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n};"
+          ]
+        },
+        "react-textarea--label": {
+          "id": "react-textarea--label",
+          "name": "Label",
+          "snippet": "const Label = () => {\n  return <TextArea showLabel label=\"Label\" />\n};",
+          "template": [
+            "const Label = () => {\n  return <TextArea showLabel label=\"Label\" />\n};"
+          ]
+        },
+        "react-textarea--placeholder": {
+          "id": "react-textarea--placeholder",
+          "name": "Placeholder",
+          "snippet": "const Placeholder = () => {\n  return <TextArea placeholder=\"Placeholder\" label=\"Label\" />\n};",
+          "template": [
+            "const Placeholder = () => {\n  return <TextArea placeholder=\"Placeholder\" label=\"Label\" />\n};"
+          ]
+        },
+        "react-textarea--required": {
+          "id": "react-textarea--required",
+          "name": "Required",
+          "snippet": "const Required = () => {\n  return <TextArea required label=\"Label\" requiredText=\"*必須\" />\n};",
+          "template": [
+            "const Required = () => {\n  return <TextArea required label=\"Label\" requiredText=\"*必須\" />\n};"
+          ]
+        },
+        "react-textarea--assistive-text": {
+          "id": "react-textarea--assistive-text",
+          "name": "Assistive Text",
+          "snippet": "const AssistiveText = () => {\n  return <TextArea label=\"Label\" assistiveText=\"説明が入ります\" />\n};",
+          "template": [
+            "const AssistiveText = () => {\n  return <TextArea label=\"Label\" assistiveText=\"説明が入ります\" />\n};"
+          ]
+        },
+        "react-textarea--sub-label": {
+          "id": "react-textarea--sub-label",
+          "name": "Sub Label",
+          "snippet": "const SubLabel = function Render() {\n  return (\n    <TextArea\n      showLabel\n      label=\"Label\"\n      subLabel={<Clickable>Text Link</Clickable>}\n    />\n  )\n};",
+          "template": [
+            "const SubLabel = function Render() {\n  return (\n    <TextArea\n      showLabel\n      label=\"Label\"\n      subLabel={<Clickable>Text Link</Clickable>}\n    />\n  )\n};"
+          ]
+        },
+        "react-textarea--show-count": {
+          "id": "react-textarea--show-count",
+          "name": "Show Count",
+          "snippet": "const ShowCount = () => {\n  return <TextArea showCount maxLength={100} label=\"Label\" />\n};",
+          "template": [
+            "const ShowCount = () => {\n  return <TextArea showCount maxLength={100} label=\"Label\" />\n};"
+          ]
+        },
+        "react-textarea--disabled": {
+          "id": "react-textarea--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  return <TextArea disabled label=\"Label\" />\n};",
+          "template": [
+            "const Disabled = () => {\n  return <TextArea disabled label=\"Label\" />\n};"
+          ]
+        },
+        "react-textarea--invalid": {
+          "id": "react-textarea--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => {\n  return <TextArea label=\"Label\" invalid assistiveText=\"エラーメッセージ\" />\n};",
+          "template": [
+            "const Invalid = () => {\n  return <TextArea label=\"Label\" invalid assistiveText=\"エラーメッセージ\" />\n};"
+          ]
+        },
+        "react-textarea--token-v-2": {
+          "id": "react-textarea--token-v-2",
+          "name": "Token V 2",
+          "snippet": "const TokenV2 = () => {\n  return (\n    <div style={{ display: 'grid', gap: 24, width: 320 }}>\n      <TextArea\n        label=\"Label\"\n        showLabel\n        required\n        requiredText=\"*必須\"\n        subLabel={<Clickable>Text Link</Clickable>}\n        placeholder=\"Placeholder\"\n        assistiveText=\"説明が入ります\"\n        showCount\n        maxLength={100}\n      />\n      <TextArea\n        label=\"Invalid\"\n        invalid\n        placeholder=\"Placeholder\"\n        assistiveText=\"エラーメッセージ\"\n      />\n      <TextArea label=\"Disabled\" disabled value=\"Disabled value\" />\n    </div>\n  )\n};",
+          "template": [
+            "const TokenV2 = () => {\n  return (\n    <div style={{ display: 'grid', gap: 24, width: 320 }}>\n      <TextArea\n        label=\"Label\"\n        showLabel\n        required\n        requiredText=\"*必須\"\n        subLabel={<Clickable>Text Link</Clickable>}\n        placeholder=\"Placeholder\"\n        assistiveText=\"説明が入ります\"\n        showCount\n        maxLength={100}\n      />\n      <TextArea\n        label=\"Invalid\"\n        invalid\n        placeholder=\"Placeholder\"\n        assistiveText=\"エラーメッセージ\"\n      />\n      <TextArea label=\"Disabled\" disabled value=\"Disabled value\" />\n    </div>\n  )\n};"
+          ]
+        },
+        "react-textarea--read-only": {
+          "id": "react-textarea--read-only",
+          "name": "Read Only",
+          "snippet": "const ReadOnly = () => {\n  return <TextArea label=\"Label\" readOnly value=\"読み取り専用\" />\n};",
+          "template": [
+            "const ReadOnly = () => {\n  return <TextArea label=\"Label\" readOnly value=\"読み取り専用\" />\n};"
+          ]
+        },
+        "react-textarea--default-value": {
+          "id": "react-textarea--default-value",
+          "name": "Default Value",
+          "snippet": "const DefaultValue = function Render() {\n  return (\n    <TextArea label=\"Label\" defaultValue={'テスト用テキスト'} showCount />\n  )\n};",
+          "template": [
+            "const DefaultValue = function Render() {\n  return (\n    <TextArea label=\"Label\" defaultValue={'テスト用テキスト'} showCount />\n  )\n};"
+          ]
+        },
+        "react-textarea--auto-height": {
+          "id": "react-textarea--auto-height",
+          "name": "Auto Height",
+          "snippet": "const AutoHeight = function Render() {\n  return <TextArea autoHeight label=\"Label\" />\n};",
+          "template": [
+            "const AutoHeight = function Render() {\n  return <TextArea autoHeight label=\"Label\" />\n};"
+          ]
+        },
+        "react-textarea--auto-height-and-rows": {
+          "id": "react-textarea--auto-height-and-rows",
+          "name": "Auto Height And Rows",
+          "snippet": "const AutoHeightAndRows = function Render() {\n  return <TextArea rows={3} autoHeight label=\"label\" />\n};",
+          "template": [
+            "const AutoHeightAndRows = function Render() {\n  return <TextArea rows={3} autoHeight label=\"label\" />\n};"
+          ]
+        },
+        "react-textarea--auto-height-and-default-value": {
+          "id": "react-textarea--auto-height-and-default-value",
+          "name": "Auto Height And Default Value",
+          "snippet": "const AutoHeightAndDefaultValue = function Render() {\n  return (\n    <TextArea\n      rows={3}\n      autoHeight\n      label=\"label\"\n      showCount\n      defaultValue={\n        'デフォルトの入力内容\\nデフォルトの入力内容\\nデフォルトの入力内容\\nデフォルトの入力内容\\nデフォルトの入力内容\\nデフォルトの入力内容\\nデフォルトの入力内容\\nデフォルトの入力内容'\n      }\n    />\n  )\n};",
+          "template": [
+            "const AutoHeightAndDefaultValue = function Render() {\n  return (\n    <TextArea\n      rows={3}\n      autoHeight\n      label=\"label\"\n      showCount\n      defaultValue={\n        'デフォルトの入力内容\\nデフォルトの入力内容\\nデフォルトの入力内容\\nデフォルトの入力内容\\nデフォルトの入力内容\\nデフォルトの入力内容\\nデフォルトの入力内容\\nデフォルトの入力内容'\n      }\n    />\n  )\n};"
+          ]
+        },
+        "react-textarea--max-rows": {
+          "id": "react-textarea--max-rows",
+          "name": "Max Rows",
+          "snippet": "const MaxRows = function Render() {\n  return <TextArea maxRows={6} label=\"label\" showCount />\n};",
+          "template": [
+            "const MaxRows = function Render() {\n  return <TextArea maxRows={6} label=\"label\" showCount />\n};"
+          ]
+        },
+        "react-textarea--max-rows-and-rows": {
+          "id": "react-textarea--max-rows-and-rows",
+          "name": "Max Rows And Rows",
+          "snippet": "const MaxRowsAndRows = function Render() {\n  return <TextArea rows={3} maxRows={6} label=\"label\" showCount />\n};",
+          "template": [
+            "const MaxRowsAndRows = function Render() {\n  return <TextArea rows={3} maxRows={6} label=\"label\" showCount />\n};"
+          ]
+        },
+        "react-textarea--max-rows-over-initial-row": {
+          "id": "react-textarea--max-rows-over-initial-row",
+          "name": "Max Rows Over Initial Row",
+          "snippet": "const MaxRowsOverInitialRow = function Render() {\n  return (\n    <TextArea\n      rows={3}\n      maxRows={6}\n      label=\"label\"\n      showCount\n      defaultValue={\n        'デフォルトの入力内容\\nデフォルトの入力内容\\nデフォルトの入力内容\\nデフォルトの入力内容\\nデフォルトの入力内容\\nデフォルトの入力内容\\nデフォルトの入力内容\\nデフォルトの入力内容'\n      }\n    />\n  )\n};",
+          "template": [
+            "const MaxRowsOverInitialRow = function Render() {\n  return (\n    <TextArea\n      rows={3}\n      maxRows={6}\n      label=\"label\"\n      showCount\n      defaultValue={\n        'デフォルトの入力内容\\nデフォルトの入力内容\\nデフォルトの入力内容\\nデフォルトの入力内容\\nデフォルトの入力内容\\nデフォルトの入力内容\\nデフォルトの入力内容\\nデフォルトの入力内容'\n      }\n    />\n  )\n};"
+          ]
+        },
+        "react-textarea--max-row-working-changing-value": {
+          "id": "react-textarea--max-row-working-changing-value",
+          "name": "Max Row Working Changing Value",
+          "snippet": "const MaxRowWorkingChangingValue = function Render() {\n  const [value, setValue] = useState('')\n  const handleClick = useCallback(() => {\n    setValue(\n      'test\\ntest\\ntest\\ntest\\ntest\\ntest\\ntest\\ntest\\ntest\\ntest\\ntest',\n    )\n  }, [])\n  return (\n    <>\n      <button\n        onClick={() => {\n          handleClick()\n        }}\n      >\n        insert value\n      </button>\n      <TextArea rows={1} autoHeight label=\"label\" value={value} showCount />\n    </>\n  )\n};",
+          "template": [
+            "const MaxRowWorkingChangingValue = function Render() {\n  const [value, setValue] = useState('')\n  const handleClick = useCallback(() => {\n    setValue(\n      'test\\ntest\\ntest\\ntest\\ntest\\ntest\\ntest\\ntest\\ntest\\ntest\\ntest',\n    )\n  }, [])\n  return (\n    <>\n      <button\n        onClick={() => {\n          handleClick()\n        }}\n      >\n        insert value\n      </button>\n      <TextArea rows={1} autoHeight label=\"label\" value={value} showCount />\n    </>\n  )\n};"
+          ]
+        },
+        "react-textarea--max-row-working-changing-value-in-ref": {
+          "id": "react-textarea--max-row-working-changing-value-in-ref",
+          "name": "Max Row Working Changing Value In Ref",
+          "snippet": "const MaxRowWorkingChangingValueInRef = function Render() {\n  const imperativeRef = useRef<TextAreaImperativeHandle>(null)\n  const handleClick = useCallback(() => {\n    imperativeRef.current?.setValue(\n      'test\\ntest\\ntest\\ntest\\ntest\\ntest\\ntest\\ntest\\ntest\\ntest\\ntest',\n    )\n  }, [])\n  return (\n    <>\n      <button\n        onClick={() => {\n          handleClick()\n        }}\n      >\n        insert value\n      </button>\n      <TextArea\n        rows={1}\n        label=\"label\"\n        showCount\n        autoHeight\n        imperativeRef={imperativeRef}\n      />\n    </>\n  )\n};",
+          "template": [
+            "const MaxRowWorkingChangingValueInRef = function Render() {\n  const imperativeRef = useRef<TextAreaImperativeHandle>(null)\n  const handleClick = useCallback(() => {\n    imperativeRef.current?.setValue(\n      'test\\ntest\\ntest\\ntest\\ntest\\ntest\\ntest\\ntest\\ntest\\ntest\\ntest',\n    )\n  }, [])\n  return (\n    <>\n      <button\n        onClick={() => {\n          handleClick()\n        }}\n      >\n        insert value\n      </button>\n      <TextArea\n        rows={1}\n        label=\"label\"\n        showCount\n        autoHeight\n        imperativeRef={imperativeRef}\n      />\n    </>\n  )\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

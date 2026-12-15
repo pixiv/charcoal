@@ -1,0 +1,47 @@
+{
+  "components": {
+    "theme-token-v2-demo": {
+      "id": "theme-token-v2-demo",
+      "name": "TokenV2Styled",
+      "path": "./packages/react/docs/TokenV2Demo.story.tsx",
+      "import": "import { TokenV2Styled } from '@charcoal-ui/react';",
+      "stories": {
+        "theme-token-v2-demo--styled": {
+          "id": "theme-token-v2-demo--styled",
+          "name": "Styled",
+          "snippet": "const Styled = () => <TokenV2Styled />;",
+          "template": [
+            "const Styled = () => <TokenV2Styled",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "theme-token-v2-demo--tailwind": {
+          "id": "theme-token-v2-demo--tailwind",
+          "name": "Tailwind",
+          "snippet": "const Tailwind = () => <TokenV2Styled />;",
+          "template": [
+            "const Tailwind = () => <TokenV2Styled",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

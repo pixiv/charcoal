@@ -1,0 +1,18 @@
+{
+  "components": {
+    "styled-addthemeutils--docs": {
+      "id": "styled-addthemeutils--docs",
+      "name": "styled-addthemeutils--docs",
+      "docs": {
+        "styled-addthemeutils--docs": {
+          "id": "styled-addthemeutils--docs",
+          "name": "Docs",
+          "path": "./packages/styled/src/addThemeUtils.mdx",
+          "title": "styled/addThemeUtils",
+          "content": "import { Canvas, Meta } from '@storybook/addon-docs/blocks'\n\nimport * as Stories from './addThemeUtils.story'\n\n<Meta title=\"styled/addThemeUtils\" />\n\n# Theme Utils\n\nWe offer utilities for spacing and common classes through `theme.utils`, which enable type-safe spacing.\n\n## Setup\n\nYou can add utilities using `addThemeUtils` by passing the object to the ThemeProvider.\n\n```tsx\n// ...\nimport { addThemeUtils } from '@charcoal-ui/styled'\n\nconst ExampleProvider: FC<{ children: ReactNode }> = ({ children }) => {\n  const [theme] = useTheme()\n  const themeWithUtils = addThemeUtils(theme === 'dark' ? dark : light)\n  useThemeSetter()\n  return (\n    <ThemeProvider theme={themeWithUtils}>\n      {...}\n    </ThemeProvider>\n  )\n}\n```\n\n## Usage\n\nYou can access the theme object using [styled theming](https://styled-components.com/docs/advanced#theming).\n\n```tsx\nconst AssertiveRingDiv = styled.div`\n  ${({ theme }) => [theme.utils.assertiveRingCss, theme.utils.margin(8)]}\n  transition: 0.2s box-shadow;\n`\n```\n\n### Example\n\n<Canvas of={Stories.Example} />\n",
+          "summary": "# Theme Utils We offer utilities for spacing and common classes through `theme.utils`, whi..."
+        }
+      }
+    }
+  }
+}

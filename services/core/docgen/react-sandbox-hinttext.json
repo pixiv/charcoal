@@ -1,0 +1,137 @@
+{
+  "components": {
+    "react-sandbox-hinttext": {
+      "id": "react-sandbox-hinttext",
+      "path": "./packages/react-sandbox/src/components/HintText/index.story.tsx",
+      "name": "HintText",
+      "jsDocTags": {
+        "deprecated": [
+          "use HintText from"
+        ],
+        "charcoal-ui": [
+          "/react"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "HintText",
+        "exportName": "default",
+        "filePath": "packages/react-sandbox/src/components/HintText/index.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/react-sandbox/src/components/HintText/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "packages/react-sandbox/src/components/HintText/index.tsx"
+              }
+            ]
+          },
+          "context": {
+            "name": "context",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"page\" | \"section\"",
+              "value": [
+                {
+                  "value": "\"page\""
+                },
+                {
+                  "value": "\"section\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/react-sandbox/src/components/HintText/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "packages/react-sandbox/src/components/HintText/index.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/react-sandbox/src/components/HintText/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "packages/react-sandbox/src/components/HintText/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "context": {
+          "name": "context",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"page\" | \"section\"",
+            "name": "enum",
+            "value": [
+              "page",
+              "section"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"page\" | \"section\""
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

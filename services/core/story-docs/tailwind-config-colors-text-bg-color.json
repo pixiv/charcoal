@@ -1,0 +1,21 @@
+{
+  "components": {
+    "tailwind-config-colors-text-bg-color": {
+      "id": "tailwind-config-colors-text-bg-color",
+      "name": "TextBgColor",
+      "path": "./packages/tailwind-config/src/docs/colors/TextBgColor.story.tsx",
+      "import": "import { TextBgColor } from '@charcoal-ui/tailwind-config';",
+      "stories": {
+        "tailwind-config-colors-text-bg-color--playground": {
+          "id": "tailwind-config-colors-text-bg-color--playground",
+          "name": "Playground",
+          "snippet": "const Playground = ({ bgColorClass, textColorClass }) => (\n  <TextBgColor bgColorClass={bgColorClass} textColorClass={textColorClass} />\n);",
+          "template": [
+            "const Playground = ({ bgColorClass, textColorClass }) => (\n  <TextBgColor bgColorClass={bgColorClass} textColorClass={textColorClass} />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

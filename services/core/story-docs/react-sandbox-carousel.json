@@ -1,0 +1,21 @@
+{
+  "components": {
+    "react-sandbox-carousel": {
+      "id": "react-sandbox-carousel",
+      "name": "Carousel",
+      "path": "./packages/react-sandbox/src/components/Carousel/index.story.tsx",
+      "import": "import { Carousel } from '@charcoal-ui/react-sandbox';",
+      "stories": {
+        "react-sandbox-carousel--default": {
+          "id": "react-sandbox-carousel--default",
+          "name": "Default",
+          "snippet": "const Default = (props) => (\n  <Carousel {...props}>\n    <div\n      style={{\n        display: 'flex',\n        gap: '8px',\n      }}\n    >\n      {items.map((item) => (\n        <div\n          key={item}\n          style={{\n            width: '200px',\n            height: '100px',\n            backgroundColor: 'var(--charcoal-brand)',\n            filter: `hue-rotate(0.${item}turn)`,\n          }}\n        />\n      ))}\n    </div>\n  </Carousel>\n);",
+          "template": [
+            "const Default = (props) => (\n  <Carousel {...props}>\n    <div\n      style={{\n        display: 'flex',\n        gap: '8px',\n      }}\n    >\n      {items.map((item) => (\n        <div\n          key={item}\n          style={{\n            width: '200px',\n            height: '100px',\n            backgroundColor: 'var(--charcoal-brand)',\n            filter: `hue-rotate(0.${item}turn)`,\n          }}\n        />\n      ))}\n    </div>\n  </Carousel>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

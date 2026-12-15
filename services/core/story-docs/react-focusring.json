@@ -1,0 +1,20 @@
+{
+  "components": {
+    "react-focusring": {
+      "id": "react-focusring",
+      "name": "FocusRing",
+      "path": "./packages/react/src/components/FocusRing/index.story.tsx",
+      "stories": {
+        "react-focusring--default": {
+          "id": "react-focusring--default",
+          "name": "Default",
+          "snippet": "const Default = () => <FocusRingExample />;",
+          "template": [
+            "const Default = () => <FocusRingExample />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

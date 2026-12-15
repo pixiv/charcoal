@@ -1,0 +1,323 @@
+{
+  "components": {
+    "react-tagitem": {
+      "id": "react-tagitem",
+      "path": "./packages/react/src/components/TagItem/index.story.tsx",
+      "name": "TagItem",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TagItem",
+        "exportName": "default",
+        "filePath": "packages/react/src/components/TagItem/index.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagItemProps",
+              "fileName": "packages/react/src/components/TagItem/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/TagItem/index.tsx"
+              }
+            ]
+          },
+          "translatedLabel": {
+            "name": "translatedLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagItemProps",
+              "fileName": "packages/react/src/components/TagItem/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/TagItem/index.tsx"
+              }
+            ]
+          },
+          "bgColor": {
+            "name": "bgColor",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'#7ACCB1'"
+            },
+            "parent": {
+              "name": "TagItemProps",
+              "fileName": "packages/react/src/components/TagItem/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/TagItem/index.tsx"
+              }
+            ]
+          },
+          "bgImage": {
+            "name": "bgImage",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagItemProps",
+              "fileName": "packages/react/src/components/TagItem/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/TagItem/index.tsx"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"active\" | \"inactive\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"active\""
+                },
+                {
+                  "value": "\"inactive\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'default'"
+            },
+            "parent": {
+              "name": "TagItemProps",
+              "fileName": "packages/react/src/components/TagItem/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/TagItem/index.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"M\" | \"S\"",
+              "value": [
+                {
+                  "value": "\"M\""
+                },
+                {
+                  "value": "\"S\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'M'"
+            },
+            "parent": {
+              "name": "TagItemProps",
+              "fileName": "packages/react/src/components/TagItem/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/TagItem/index.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagItemProps",
+              "fileName": "packages/react/src/components/TagItem/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/TagItem/index.tsx"
+              }
+            ]
+          },
+          "component": {
+            "name": "component",
+            "required": false,
+            "type": {
+              "name": "ElementType<any, keyof IntrinsicElements> | undefined"
+            },
+            "description": "The component used for root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagItemProps",
+              "fileName": "packages/react/src/components/TagItem/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/TagItem/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "translatedLabel": {
+          "name": "translatedLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "bgColor": {
+          "name": "bgColor",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'#7ACCB1'"
+            }
+          }
+        },
+        "bgImage": {
+          "name": "bgImage",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"active\" | \"inactive\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "active",
+              "inactive"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"active\" | \"inactive\""
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"M\" | \"S\"",
+            "name": "enum",
+            "value": [
+              "M",
+              "S"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"M\" | \"S\""
+            },
+            "defaultValue": {
+              "summary": "'M'"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "component": {
+          "name": "component",
+          "description": "The component used for root element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ElementType<any, keyof IntrinsicElements> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ElementType<any, keyof IntrinsicElements> | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "react-sandbox-filter": {
+      "id": "react-sandbox-filter",
+      "name": "FilterButton",
+      "path": "./packages/react-sandbox/src/components/Filter/index.story.tsx",
+      "import": "import { FilterButton, FilterIconButton, FilterLink } from '@charcoal-ui/react-sandbox';",
+      "stories": {
+        "react-sandbox-filter--default": {
+          "id": "react-sandbox-filter--default",
+          "name": "Default",
+          "snippet": "const Default = (props) => {\n  return (\n    <>\n      FilterButton: <FilterButton {...props}>test</FilterButton>\n      FilterLink: <FilterLink {...props}>test</FilterLink>\n      FilterIconButton:{' '}\n      <FilterIconButton width={40} height={40} {...props}>\n        test\n      </FilterIconButton>\n    </>\n  )\n};",
+          "template": [
+            "const Default = (props) => {\n  return (\n    <>\n      FilterButton: <FilterButton {...props}>test</FilterButton>\n      FilterLink: <FilterLink {...props}>test</FilterLink>\n      FilterIconButton:{' '}\n      <FilterIconButton width={40} height={40} {...props}>\n        test\n      </FilterIconButton>\n    </>\n  )\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

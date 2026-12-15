@@ -1,0 +1,168 @@
+{
+  "components": {
+    "react-button": {
+      "id": "react-button",
+      "name": "Button",
+      "path": "./packages/react/src/components/Button/index.story.tsx",
+      "import": "import { Button } from '@charcoal-ui/react';",
+      "stories": {
+        "react-button--default": {
+          "id": "react-button--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Button>Button</Button>;",
+          "template": [
+            "const Default = () => <Button",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">Button</Button>;"
+          ]
+        },
+        "react-button--primary": {
+          "id": "react-button--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Button variant=\"Primary\">Primary</Button>;",
+          "template": [
+            "const Primary = () => <Button variant=\"Primary\">Primary</Button>;"
+          ]
+        },
+        "react-button--navigation": {
+          "id": "react-button--navigation",
+          "name": "Navigation",
+          "snippet": "const Navigation = () => <Button variant=\"Navigation\">Navigation</Button>;",
+          "template": [
+            "const Navigation = () => <Button variant=\"Navigation\">Navigation</Button>;"
+          ]
+        },
+        "react-button--overlay": {
+          "id": "react-button--overlay",
+          "name": "Overlay",
+          "snippet": "const Overlay = () => <Button variant=\"Overlay\">Overlay</Button>;",
+          "template": [
+            "const Overlay = () => <Button variant=\"Overlay\">Overlay</Button>;"
+          ]
+        },
+        "react-button--danger": {
+          "id": "react-button--danger",
+          "name": "Danger",
+          "snippet": "const Danger = () => <Button variant=\"Danger\">Danger</Button>;",
+          "template": [
+            "const Danger = () => <Button variant=\"Danger\">Danger</Button>;"
+          ]
+        },
+        "react-button--token-v-2": {
+          "id": "react-button--token-v-2",
+          "name": "Token V 2",
+          "snippet": "const TokenV2 = () => (\n  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>\n    <Button>Default</Button>\n    <Button variant=\"Primary\">Primary</Button>\n    <Button variant=\"Navigation\">Navigation</Button>\n    <Button variant=\"Overlay\">Overlay</Button>\n    <Button variant=\"Danger\">Danger</Button>\n    <Button isActive>Active</Button>\n    <Button disabled>Disabled</Button>\n    <Button size=\"S\">Small</Button>\n  </div>\n);",
+          "template": [
+            "const TokenV2 = () => (\n  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>\n    <Button>Default</Button>\n    <Button variant=\"Primary\">Primary</Button>\n    <Button variant=\"Navigation\">Navigation</Button>\n    <Button variant=\"Overlay\">Overlay</Button>\n    <Button variant=\"Danger\">Danger</Button>\n    <Button isActive>Active</Button>\n    <Button disabled>Disabled</Button>\n    <Button size=\"S\">Small</Button>\n  </div>\n);"
+          ]
+        },
+        "react-button--small": {
+          "id": "react-button--small",
+          "name": "Small",
+          "snippet": "const Small = () => <Button size=\"S\">Small</Button>;",
+          "template": [
+            "const Small = () => <Button size=\"S\">Small</Button>;"
+          ]
+        },
+        "react-button--full-width": {
+          "id": "react-button--full-width",
+          "name": "Full Width",
+          "snippet": "const FullWidth = () => <Button fullWidth>Full width</Button>;",
+          "template": [
+            "const FullWidth = () => <Button fullWidth>Full width</Button>;"
+          ]
+        },
+        "react-button--disabled": {
+          "id": "react-button--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Button disabled>Disabled</Button>;",
+          "template": [
+            "const Disabled = () => <Button disabled>Disabled</Button>;"
+          ]
+        },
+        "react-button--is-active": {
+          "id": "react-button--is-active",
+          "name": "Is Active",
+          "snippet": "const IsActive = () => <Button isActive>Active</Button>;",
+          "template": [
+            "const IsActive = () => <Button isActive>Active</Button>;"
+          ]
+        },
+        "react-button--component-a": {
+          "id": "react-button--component-a",
+          "name": "Component A",
+          "snippet": "const ComponentA = () => (\n  <Button component=\"a\" href=\"#\">\n    Button\n  </Button>\n);",
+          "template": [
+            "const ComponentA = () => (\n  <Button component=\"a\" href=\"#\">\n    Button\n  </Button>\n);"
+          ]
+        },
+        "react-button--component-a-disabled": {
+          "id": "react-button--component-a-disabled",
+          "name": "Component A Disabled",
+          "snippet": "const ComponentADisabled = () => (\n  <Button component=\"a\" href=\"#\" aria-disabled>\n    Button\n  </Button>\n);",
+          "template": [
+            "const ComponentADisabled = () => (\n  <Button component=\"a\" href=\"#\" aria-disabled>\n    Button\n  </Button>\n);"
+          ]
+        },
+        "react-button--component-a-primary-disabled": {
+          "id": "react-button--component-a-primary-disabled",
+          "name": "Component A Primary Disabled",
+          "snippet": "const ComponentAPrimaryDisabled = () => (\n  <Button component=\"a\" href=\"#\" variant=\"Primary\" aria-disabled>\n    Button\n  </Button>\n);",
+          "template": [
+            "const ComponentAPrimaryDisabled = () => (\n  <Button component=\"a\" href=\"#\" variant=\"Primary\" aria-disabled>\n    Button\n  </Button>\n);"
+          ]
+        },
+        "react-button--component-a-overlay-disabled": {
+          "id": "react-button--component-a-overlay-disabled",
+          "name": "Component A Overlay Disabled",
+          "snippet": "const ComponentAOverlayDisabled = () => (\n  <Button component=\"a\" href=\"#\" variant=\"Overlay\" aria-disabled>\n    Button\n  </Button>\n);",
+          "template": [
+            "const ComponentAOverlayDisabled = () => (\n  <Button component=\"a\" href=\"#\" variant=\"Overlay\" aria-disabled>\n    Button\n  </Button>\n);"
+          ]
+        },
+        "react-button--component-a-danger-disabled": {
+          "id": "react-button--component-a-danger-disabled",
+          "name": "Component A Danger Disabled",
+          "snippet": "const ComponentADangerDisabled = () => (\n  <Button component=\"a\" href=\"#\" variant=\"Danger\" aria-disabled>\n    Button\n  </Button>\n);",
+          "template": [
+            "const ComponentADangerDisabled = () => (\n  <Button component=\"a\" href=\"#\" variant=\"Danger\" aria-disabled>\n    Button\n  </Button>\n);"
+          ]
+        },
+        "react-button--component-a-navigation-disabled": {
+          "id": "react-button--component-a-navigation-disabled",
+          "name": "Component A Navigation Disabled",
+          "snippet": "const ComponentANavigationDisabled = () => (\n  <Button component=\"a\" href=\"#\" variant=\"Navigation\" aria-disabled>\n    Button\n  </Button>\n);",
+          "template": [
+            "const ComponentANavigationDisabled = () => (\n  <Button component=\"a\" href=\"#\" variant=\"Navigation\" aria-disabled>\n    Button\n  </Button>\n);"
+          ]
+        },
+        "react-button--component-a-small-disabled": {
+          "id": "react-button--component-a-small-disabled",
+          "name": "Component A Small Disabled",
+          "snippet": "const ComponentASmallDisabled = () => (\n  <Button component=\"a\" href=\"#\" size=\"S\" aria-disabled>\n    Button\n  </Button>\n);",
+          "template": [
+            "const ComponentASmallDisabled = () => (\n  <Button component=\"a\" href=\"#\" size=\"S\" aria-disabled>\n    Button\n  </Button>\n);"
+          ]
+        },
+        "react-button--aria-disabled": {
+          "id": "react-button--aria-disabled",
+          "name": "Aria Disabled",
+          "snippet": "const AriaDisabled = () => (\n  <>\n    <h2>disabled指定なし</h2>\n    <div style={{ display: 'flex', gap: '8px' }}>\n      <div>\n        <Button>属性なし</Button>\n      </div>\n      <div>\n        <Button aria-disabled>aria-disabled</Button>\n      </div>\n      <div>\n        <Button aria-disabled=\"true\">{`aria-disabled=\"true\"`}</Button>\n      </div>\n      <div>\n        <Button aria-disabled=\"false\">{`aria-disabled=\"false\"`}</Button>\n      </div>\n    </div>\n\n    <h2>{`disabled={false}`}</h2>\n    <div style={{ display: 'flex', gap: '8px' }}>\n      <div>\n        <Button disabled={false}>属性なし</Button>\n      </div>\n      <div>\n        <Button aria-disabled disabled={false}>\n          aria-disabled\n        </Button>\n      </div>\n      <div>\n        <Button\n          aria-disabled=\"true\"\n          disabled={false}\n        >{`aria-disabled=\"true\"`}</Button>\n      </div>\n      <div>\n        <Button\n          aria-disabled=\"false\"\n          disabled={false}\n        >{`aria-disabled=\"false\"`}</Button>\n      </div>\n    </div>\n\n    <h2>{`disabled={true}`}</h2>\n    <div style={{ display: 'flex', gap: '8px' }}>\n      <div>\n        <Button disabled>属性なし</Button>\n      </div>\n      <div>\n        <Button aria-disabled disabled>\n          aria-disabled\n        </Button>\n      </div>\n      <div>\n        <Button\n          aria-disabled=\"true\"\n          disabled\n        >{`aria-disabled=\"true\"`}</Button>\n      </div>\n      <div>\n        <Button\n          aria-disabled=\"false\"\n          disabled\n        >{`aria-disabled=\"false\"`}</Button>\n      </div>\n    </div>\n  </>\n);",
+          "template": [
+            "const AriaDisabled = () => (\n  <>\n    <h2>disabled指定なし</h2>\n    <div style={{ display: 'flex', gap: '8px' }}>\n      <div>\n        <Button>属性なし</Button>\n      </div>\n      <div>\n        <Button aria-disabled>aria-disabled</Button>\n      </div>\n      <div>\n        <Button aria-disabled=\"true\">{`aria-disabled=\"true\"`}</Button>\n      </div>\n      <div>\n        <Button aria-disabled=\"false\">{`aria-disabled=\"false\"`}</Button>\n      </div>\n    </div>\n\n    <h2>{`disabled={false}`}</h2>\n    <div style={{ display: 'flex', gap: '8px' }}>\n      <div>\n        <Button disabled={false}>属性なし</Button>\n      </div>\n      <div>\n        <Button aria-disabled disabled={false}>\n          aria-disabled\n        </Button>\n      </div>\n      <div>\n        <Button\n          aria-disabled=\"true\"\n          disabled={false}\n        >{`aria-disabled=\"true\"`}</Button>\n      </div>\n      <div>\n        <Button\n          aria-disabled=\"false\"\n          disabled={false}\n        >{`aria-disabled=\"false\"`}</Button>\n      </div>\n    </div>\n\n    <h2>{`disabled={true}`}</h2>\n    <div style={{ display: 'flex', gap: '8px' }}>\n      <div>\n        <Button disabled>属性なし</Button>\n      </div>\n      <div>\n        <Button aria-disabled disabled>\n          aria-disabled\n        </Button>\n      </div>\n      <div>\n        <Button\n          aria-disabled=\"true\"\n          disabled\n        >{`aria-disabled=\"true\"`}</Button>\n      </div>\n      <div>\n        <Button\n          aria-disabled=\"false\"\n          disabled\n        >{`aria-disabled=\"false\"`}</Button>\n      </div>\n    </div>\n  </>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

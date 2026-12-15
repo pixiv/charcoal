@@ -1,0 +1,18 @@
+{
+  "components": {
+    "tailwind-config-icons-2-0--docs": {
+      "id": "tailwind-config-icons-2-0--docs",
+      "name": "tailwind-config-icons-2-0--docs",
+      "docs": {
+        "tailwind-config-icons-2-0--docs": {
+          "id": "tailwind-config-icons-2-0--docs",
+          "name": "Docs",
+          "path": "./packages/tailwind-config/src/docs/icons/iconsV2.mdx",
+          "title": "tailwind-config/Icons 2.0",
+          "content": "import { Meta, Story } from '@storybook/addon-docs/blocks'\nimport { Unstyled } from '@storybook/addon-docs/blocks'\nimport { IconV2Classes } from './IconClasses'\n\n<Meta title=\"tailwind-config/Icons 2.0\" component={[IconV2Classes]} />\n\n# Icons 2.0\n\n<br />\n\n`createTailwindConfig({iconsV2: true})` を設定したときに生成されるクラス名一覧です。\n\n<br />\n\n## Usage\n\n```tsx\n<i className=\"icon-name\" />\n```\n\n## Icon Classes\n\n<br />\n\n<Unstyled>\n  <IconV2Classes />\n</Unstyled>\n",
+          "summary": "# Icons 2.0 `createTailwindConfig()` を設定したときに生成されるクラス名一覧です。 ## Usage ```tsx ``` ## Icon Cl..."
+        }
+      }
+    }
+  }
+}

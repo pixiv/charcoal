@@ -1,0 +1,242 @@
+{
+  "components": {
+    "react-textellipsis": {
+      "id": "react-textellipsis",
+      "path": "./packages/react/src/components/TextEllipsis/TextEllipsis.story.tsx",
+      "name": "TextEllipsis",
+      "description": "複数行のテキストに表示行数制限を設けて`...`で省略する",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TextEllipsis",
+        "exportName": "default",
+        "filePath": "packages/react/src/components/TextEllipsis/index.tsx",
+        "props": {
+          "lineHeight": {
+            "name": "lineHeight",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextEllipsisProps",
+              "fileName": "packages/react/src/components/TextEllipsis/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/TextEllipsis/index.tsx"
+              }
+            ]
+          },
+          "lineLimit": {
+            "name": "lineLimit",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "TextEllipsisProps",
+              "fileName": "packages/react/src/components/TextEllipsis/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/TextEllipsis/index.tsx"
+              }
+            ]
+          },
+          "hyphens": {
+            "name": "hyphens",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"-moz-initial\" | \"auto\" | \"inherit\" | \"initial\" | \"manual\" | \"none\" | \"revert\" | \"revert-layer\" | \"unset\"",
+              "value": [
+                {
+                  "value": "\"-moz-initial\""
+                },
+                {
+                  "value": "\"auto\""
+                },
+                {
+                  "value": "\"inherit\""
+                },
+                {
+                  "value": "\"initial\""
+                },
+                {
+                  "value": "\"manual\""
+                },
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"revert\""
+                },
+                {
+                  "value": "\"revert-layer\""
+                },
+                {
+                  "value": "\"unset\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'auto'"
+            },
+            "parent": {
+              "name": "TextEllipsisProps",
+              "fileName": "packages/react/src/components/TextEllipsis/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/TextEllipsis/index.tsx"
+              }
+            ]
+          },
+          "showTooltip": {
+            "name": "showTooltip",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "html title属性を付与。false のときは付与せず、空文字のときは表示しない",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "TextEllipsisProps",
+              "fileName": "packages/react/src/components/TextEllipsis/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/TextEllipsis/index.tsx"
+              }
+            ]
+          },
+          "useNowrap": {
+            "name": "useNowrap",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TextEllipsisProps",
+              "fileName": "packages/react/src/components/TextEllipsis/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/TextEllipsis/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "lineHeight": {
+          "name": "lineHeight",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "lineLimit": {
+          "name": "lineLimit",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        },
+        "hyphens": {
+          "name": "hyphens",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"-moz-initial\" | \"auto\" | \"inherit\" | \"initial\" | \"manual\" | \"none\" | \"revert\" | \"revert-layer\" | \"unset\"",
+            "name": "enum",
+            "value": [
+              "-moz-initial",
+              "auto",
+              "inherit",
+              "initial",
+              "manual",
+              "none",
+              "revert",
+              "revert-layer",
+              "unset"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"-moz-initial\" | \"auto\" | \"inherit\" | \"initial\" | \"manual\" | \"none\" | \"revert\" | \"revert-layer\" | \"unset\""
+            },
+            "defaultValue": {
+              "summary": "'auto'"
+            }
+          }
+        },
+        "showTooltip": {
+          "name": "showTooltip",
+          "description": "html title属性を付与。false のときは付与せず、空文字のときは表示しない",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "useNowrap": {
+          "name": "useNowrap",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

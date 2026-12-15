@@ -1,0 +1,18 @@
+{
+  "components": {
+    "tailwind-config-typography--docs": {
+      "id": "tailwind-config-typography--docs",
+      "name": "tailwind-config-typography--docs",
+      "docs": {
+        "tailwind-config-typography--docs": {
+          "id": "tailwind-config-typography--docs",
+          "name": "Docs",
+          "path": "./packages/tailwind-config/src/docs/typography/index.mdx",
+          "title": "tailwind-config/Typography",
+          "content": "import { Meta, Story } from '@storybook/addon-docs/blocks'\nimport { Unstyled } from '@storybook/addon-docs/blocks'\nimport { Sizes, HalfLeading, TextDensity } from '.'\n\n<Meta title=\"tailwind-config/Typography\" component={[Sizes]} />\n\n# Typography\n\n<br />\n\n## Sizes\n\n<br />\n\n<Unstyled>\n  <Sizes />\n</Unstyled>\n\n<br />\n\n## Half leading cancellation\n\n<br />\n\n<Unstyled>\n  <HalfLeading />\n</Unstyled>\n\n<br />\n\n## Text density (Design Token 2.0)\n\n<br />\n\n<Unstyled>\n  <TextDensity />\n</Unstyled>\n",
+          "summary": "# Typography ## Sizes ## Half leading cancellation ## Text density (Design Token 2.0)"
+        }
+      }
+    }
+  }
+}

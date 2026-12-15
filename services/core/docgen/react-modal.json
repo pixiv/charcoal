@@ -1,0 +1,814 @@
+{
+  "components": {
+    "react-modal": {
+      "id": "react-modal",
+      "path": "./packages/react/src/components/Modal/index.story.tsx",
+      "name": "Modal",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Modal",
+        "exportName": "default",
+        "filePath": "packages/react/src/components/Modal/index.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "packages/react/src/components/Modal/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Modal/index.tsx"
+              }
+            ]
+          },
+          "zIndex": {
+            "name": "zIndex",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "10"
+            },
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "packages/react/src/components/Modal/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Modal/index.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "packages/react/src/components/Modal/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Modal/index.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"S\" | \"M\" | \"L\"",
+              "value": [
+                {
+                  "value": "\"S\""
+                },
+                {
+                  "value": "\"M\""
+                },
+                {
+                  "value": "\"L\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "packages/react/src/components/Modal/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Modal/index.tsx"
+              }
+            ]
+          },
+          "bottomSheet": {
+            "name": "bottomSheet",
+            "required": false,
+            "type": {
+              "name": "BottomSheet | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "packages/react/src/components/Modal/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Modal/index.tsx"
+              }
+            ]
+          },
+          "scroll": {
+            "name": "scroll",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"outside\" | \"inside\"",
+              "value": [
+                {
+                  "value": "\"outside\""
+                },
+                {
+                  "value": "\"inside\""
+                }
+              ]
+            },
+            "description": "`inside` にするとダイアログの高さを画面内に収め、`ModalBody` だけをスクロールさせる。\n`ModalButtons` を `ModalBody` の外（後ろ）に置くとボタンは下に固定される",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "packages/react/src/components/Modal/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Modal/index.tsx"
+              }
+            ]
+          },
+          "isOpen": {
+            "name": "isOpen",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "packages/react/src/components/Modal/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Modal/index.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "packages/react/src/components/Modal/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Modal/index.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "packages/react/src/components/Modal/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Modal/index.tsx"
+              }
+            ]
+          },
+          "closeButtonAriaLabel": {
+            "name": "closeButtonAriaLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "packages/react/src/components/Modal/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Modal/index.tsx"
+              }
+            ]
+          },
+          "portalContainer": {
+            "name": "portalContainer",
+            "required": false,
+            "type": {
+              "name": "HTMLElement"
+            },
+            "description": "https://github.com/adobe/react-spectrum/issues/3787\nNext.jsで使用する際に発生するエラーの一時的な回避策でdocument.bodyを指定する必要がある",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "packages/react/src/components/Modal/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Modal/index.tsx"
+              }
+            ]
+          },
+          "key": {
+            "name": "key",
+            "required": false,
+            "type": {
+              "name": "Key | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Attributes",
+              "fileName": "node_modules/.pnpm/@types+react@18.3.20/node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Attributes",
+                "fileName": "node_modules/.pnpm/@types+react@18.3.20/node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DOMProps",
+              "fileName": "node_modules/.pnpm/@react-types+shared@3.34.0_react@18.3.1/node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DOMProps",
+                "fileName": "node_modules/.pnpm/@react-types+shared@3.34.0_react@18.3.1/node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "role": {
+            "name": "role",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"dialog\" | \"alertdialog\"",
+              "value": [
+                {
+                  "value": "\"dialog\""
+                },
+                {
+                  "value": "\"alertdialog\""
+                }
+              ]
+            },
+            "description": "The accessibility role for the dialog.",
+            "defaultValue": {
+              "value": "'dialog'"
+            },
+            "parent": {
+              "name": "AriaDialogProps",
+              "fileName": "node_modules/.pnpm/react-aria@3.48.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/react-aria/dist/types/src/dialog/useDialog.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaDialogProps",
+                "fileName": "node_modules/.pnpm/react-aria@3.48.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/react-aria/dist/types/src/dialog/useDialog.d.ts"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Defines a string value that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/.pnpm/@react-types+shared@3.34.0_react@18.3.1/node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/.pnpm/@react-types+shared@3.34.0_react@18.3.1/node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/.pnpm/@react-types+shared@3.34.0_react@18.3.1/node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/.pnpm/@react-types+shared@3.34.0_react@18.3.1/node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that describes the object.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/.pnpm/@react-types+shared@3.34.0_react@18.3.1/node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/.pnpm/@react-types+shared@3.34.0_react@18.3.1/node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-details": {
+            "name": "aria-details",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/.pnpm/@react-types+shared@3.34.0_react@18.3.1/node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/.pnpm/@react-types+shared@3.34.0_react@18.3.1/node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "shouldCloseOnInteractOutside": {
+            "name": "shouldCloseOnInteractOutside",
+            "required": false,
+            "type": {
+              "name": "(element: Element) => boolean"
+            },
+            "description": "When user interacts with the argument element outside of the overlay ref,\nreturn true if onClose should be called.  This gives you a chance to filter\nout interaction with elements that should not dismiss the overlay.\nBy default, onClose will always be called on interaction outside the overlay ref.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaOverlayProps",
+              "fileName": "node_modules/.pnpm/react-aria@3.48.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/react-aria/dist/types/src/overlays/useOverlay.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaOverlayProps",
+                "fileName": "node_modules/.pnpm/react-aria@3.48.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/react-aria/dist/types/src/overlays/useOverlay.d.ts"
+              }
+            ]
+          },
+          "isDismissable": {
+            "name": "isDismissable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to close the modal when the user interacts outside it.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AriaModalOverlayProps",
+              "fileName": "node_modules/.pnpm/react-aria@3.48.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/react-aria/dist/types/src/overlays/useModalOverlay.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaModalOverlayProps",
+                "fileName": "node_modules/.pnpm/react-aria@3.48.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/react-aria/dist/types/src/overlays/useModalOverlay.d.ts"
+              }
+            ]
+          },
+          "isKeyboardDismissDisabled": {
+            "name": "isKeyboardDismissDisabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether pressing the escape key to close the modal should be disabled.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AriaModalOverlayProps",
+              "fileName": "node_modules/.pnpm/react-aria@3.48.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/react-aria/dist/types/src/overlays/useModalOverlay.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaModalOverlayProps",
+                "fileName": "node_modules/.pnpm/react-aria@3.48.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/react-aria/dist/types/src/overlays/useModalOverlay.d.ts"
+              }
+            ]
+          },
+          "overflowClip": {
+            "name": "overflowClip",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CharcoalModalOverlayProps",
+              "fileName": "packages/react/src/components/Modal/useCustomModalOverlay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Modal/useCustomModalOverlay.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "((instance: HTMLDivElement | null) => void) | RefObject<HTMLDivElement> | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PropsWithRef",
+              "fileName": "node_modules/.pnpm/@types+react@18.3.20/node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@types+react@18.3.20/node_modules/@types/react/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "zIndex": {
+          "name": "zIndex",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "10"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"S\" | \"M\" | \"L\"",
+            "name": "enum",
+            "value": [
+              "S",
+              "M",
+              "L"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"S\" | \"M\" | \"L\""
+            }
+          }
+        },
+        "bottomSheet": {
+          "name": "bottomSheet",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "BottomSheet | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "BottomSheet | undefined"
+            }
+          }
+        },
+        "scroll": {
+          "name": "scroll",
+          "description": "`inside` にするとダイアログの高さを画面内に収め、`ModalBody` だけをスクロールさせる。\n`ModalButtons` を `ModalBody` の外（後ろ）に置くとボタンは下に固定される",
+          "type": {
+            "required": false,
+            "raw": "\"outside\" | \"inside\"",
+            "name": "enum",
+            "value": [
+              "outside",
+              "inside"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"outside\" | \"inside\""
+            }
+          }
+        },
+        "isOpen": {
+          "name": "isOpen",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "closeButtonAriaLabel": {
+          "name": "closeButtonAriaLabel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "portalContainer": {
+          "name": "portalContainer",
+          "description": "https://github.com/adobe/react-spectrum/issues/3787\nNext.jsで使用する際に発生するエラーの一時的な回避策でdocument.bodyを指定する必要がある",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "HTMLElement"
+          },
+          "table": {
+            "type": {
+              "summary": "HTMLElement"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "role": {
+          "name": "role",
+          "description": "The accessibility role for the dialog.",
+          "type": {
+            "required": false,
+            "raw": "\"dialog\" | \"alertdialog\"",
+            "name": "enum",
+            "value": [
+              "dialog",
+              "alertdialog"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"dialog\" | \"alertdialog\""
+            },
+            "defaultValue": {
+              "summary": "'dialog'"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Defines a string value that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "Identifies the element (or elements) that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "Identifies the element (or elements) that describes the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-details": {
+          "name": "aria-details",
+          "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "shouldCloseOnInteractOutside": {
+          "name": "shouldCloseOnInteractOutside",
+          "description": "When user interacts with the argument element outside of the overlay ref,\nreturn true if onClose should be called.  This gives you a chance to filter\nout interaction with elements that should not dismiss the overlay.\nBy default, onClose will always be called on interaction outside the overlay ref.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(element: Element) => boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "(element: Element) => boolean"
+            }
+          }
+        },
+        "isDismissable": {
+          "name": "isDismissable",
+          "description": "Whether to close the modal when the user interacts outside it.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "isKeyboardDismissDisabled": {
+          "name": "isKeyboardDismissDisabled",
+          "description": "Whether pressing the escape key to close the modal should be disabled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "overflowClip": {
+          "name": "overflowClip",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "ref": {
+          "name": "ref",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "((instance: HTMLDivElement | null) => void) | RefObject<HTMLDivElement> | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "((instance: HTMLDivElement | null) => void) | RefObject<HTMLDivElement> | null | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

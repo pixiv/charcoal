@@ -1,0 +1,62 @@
+{
+  "components": {
+    "react-internals-checkboxinput": {
+      "id": "react-internals-checkboxinput",
+      "name": "CheckboxInput",
+      "path": "./packages/react/src/components/Checkbox/CheckboxInput/index.story.tsx",
+      "import": "import { CheckboxInput } from '@charcoal-ui/react';",
+      "stories": {
+        "react-internals-checkboxinput--default": {
+          "id": "react-internals-checkboxinput--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  return <CheckboxInput />\n};",
+          "template": [
+            "const Default = () => {\n  return <CheckboxInput",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n};"
+          ]
+        },
+        "react-internals-checkboxinput--checked": {
+          "id": "react-internals-checkboxinput--checked",
+          "name": "Checked",
+          "snippet": "const Checked = function Render() {\n  const [checked, setChecked] = useState(true)\n  return <CheckboxInput checked={checked} onChange={setChecked} />\n};",
+          "template": [
+            "const Checked = function Render() {\n  const [checked, setChecked] = useState(true)\n  return <CheckboxInput checked={checked} onChange={setChecked} />\n};"
+          ]
+        },
+        "react-internals-checkboxinput--disabled": {
+          "id": "react-internals-checkboxinput--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = function Render() {\n  const [checked, setChecked] = useState(false)\n  return <CheckboxInput checked={checked} onChange={setChecked} disabled />\n};",
+          "template": [
+            "const Disabled = function Render() {\n  const [checked, setChecked] = useState(false)\n  return <CheckboxInput checked={checked} onChange={setChecked} disabled />\n};"
+          ]
+        },
+        "react-internals-checkboxinput--invalid": {
+          "id": "react-internals-checkboxinput--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = function Render() {\n  const [checked, setChecked] = useState(false)\n  return <CheckboxInput checked={checked} onChange={setChecked} invalid />\n};",
+          "template": [
+            "const Invalid = function Render() {\n  const [checked, setChecked] = useState(false)\n  return <CheckboxInput checked={checked} onChange={setChecked} invalid />\n};"
+          ]
+        },
+        "react-internals-checkboxinput--rounded": {
+          "id": "react-internals-checkboxinput--rounded",
+          "name": "Rounded",
+          "snippet": "const Rounded = function Render() {\n  const [checked, setChecked] = useState(false)\n  return (\n    <div\n      style={{ padding: 8, backgroundColor: 'var(--charcoal-background2)' }}\n    >\n      <CheckboxInput checked={checked} onChange={setChecked} rounded />\n    </div>\n  )\n};",
+          "template": [
+            "const Rounded = function Render() {\n  const [checked, setChecked] = useState(false)\n  return (\n    <div\n      style={{ padding: 8, backgroundColor: 'var(--charcoal-background2)' }}\n    >\n      <CheckboxInput checked={checked} onChange={setChecked} rounded />\n    </div>\n  )\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

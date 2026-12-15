@@ -1,0 +1,45 @@
+{
+  "components": {
+    "react-sandbox-pager": {
+      "id": "react-sandbox-pager",
+      "name": "Pager",
+      "path": "./packages/react-sandbox/src/components/Pager/index.story.tsx",
+      "import": "import { Pager } from '@charcoal-ui/react-sandbox';",
+      "stories": {
+        "react-sandbox-pager--default": {
+          "id": "react-sandbox-pager--default",
+          "name": "Default",
+          "snippet": "const Default = () => <PagerWithState page={5} pageCount={10} />;",
+          "template": [
+            "const Default = () => <PagerWithState",
+            {
+              "kind": "attr",
+              "arg": "page",
+              "text": " page={5}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pageCount",
+              "text": " pageCount={10}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "page",
+                "pageCount"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

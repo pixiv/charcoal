@@ -1,0 +1,18 @@
+{
+  "components": {
+    "icons-custom--docs": {
+      "id": "icons-custom--docs",
+      "name": "icons-custom--docs",
+      "docs": {
+        "icons-custom--docs": {
+          "id": "icons-custom--docs",
+          "name": "Docs",
+          "path": "./packages/icons/src/CustomIcon.mdx",
+          "title": "icons/Custom",
+          "content": "import { Meta, Story, Canvas } from '@storybook/addon-docs/blocks'\n\n<Meta title=\"icons/Custom\" />\n\n# 独自のアイコンを登録する\n\n`<pixiv-icon>` に収録されていないアイコンを登録する方法が 2 つ用意されています。\n\n## .js ファイルを登録する\n\n`<pixiv-icon>` に収録されているアイコン同様の処理系を利用してアイコンをレンダリングします。\n\n### 1. SVG タグ文字列を返す .js ファイルを作成する\n\n表示したい SVG が文字列として返される `.js` のファイルを作成してください。\n\n```javascript\n// ExampleCustomIcon.js\nexport default '<svg width=\"16\" height=\"16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\"><rect width=\"16\" height=\"16\" x=\"0\" y=\"0\" fill=\"currentColor\"></rect></svg>'\n```\n\n`d.ts` も作成するならば以下のようになります。\n\n```typescript\n// ExampleCustomIcon.d.ts\ndeclare const _default: string\nexport default _default\n```\n\n### 2. `PixivIcon.extend()` で登録する\n\n作成した object を `PixivIcon.extend()` の引数へ与えて登録します。  \n名前の形式は `{size}/{name}` である必要があります。  \nTypeScript 環境では、`KnownIconType` という型を拡張することで、カスタムアイコンに対しても補完が効くようになります。\n\n```typescript\nimport { PixivIcon } from '@charcoal-ui/icons'\n\nPixivIcon.extend({\n  '16/ExampleCustomIcon': () =>\n    import('./path/to/ExampleCustomIcon.js').then((m) => m.default),\n})\n\ndeclare module '@charcoal-ui/icons' {\n  export interface KnownIconType {\n    '16/ExampleCustomIcon': unknown\n  }\n}\n```\n\n```html\n<pixiv-icon name=\"16/ExampleCustomIcon\" />\n```\n\n## SVG ファイルを登録する\n\n`<pixiv-icon>` の `name` に存在しない SVG をアイコンとして登録することができます。\n\n```typescript\nimport { PixivIcon } from '@charcoal-ui/icons'\nimport NewFeature from './icons/16/NewFeature.svg'\n\nPixivIcon.extend({\n  '16/NewFeature': require('./icons/16/NewFeature.svg'),\n  '24/NewFeature': 'https://example.com/hoge.svg',\n  '32/NewFeature': NewFeature,\n})\n\ndeclare module '@charcoal-ui/icons' {\n  export interface KnownIconType {\n    '16/NewFeature': unknown\n    '24/NewFeature': unknown\n    '32/NewFeature': unknown\n  }\n}\n```\n\nその場合も名前の形式は `{size}/{name}` である必要があります。  \nTypeScript 環境では、`KnownIconType` という型を拡張することで、カスタムアイコンに対しても補完が効くようになります。\n\n### SVG ファイルアイコンのためのバンドラ設定\n\n`PixivIcon.extend()` に渡すオブジェクトはキーがアイコン名、値が SVG ファイルに対するパス名または URL である必要があります（内部的には、ここで渡した文字列に対して `fetch()` が走ります）。\n\nSVG ファイルを `import` して渡す場合、プロジェクトのバンドラが `*.svg` を **パス文字列として**（ファイルの内容の文字列ではなく）ロードする設定になっていることを確認してください。\n\n例えば Webpack の場合、当該アイコンファイルに対するルールの type は [`asset/resource`](https://webpack.js.org/guides/asset-modules/) であるべきです。\n[svgr](https://react-svgr.com/) など、SVG ファイルを文字列以外の値にトランスフォームするツールを使っているプロジェクトでは、`PixivIcon.extend()` に渡す用の `*.svg` ファイルをその対象から除いてください。\n",
+          "summary": "# 独自のアイコンを登録する `` に収録されていないアイコンを登録する方法が 2 つ用意されています。 ## .js ファイルを登録する `` に収録されているアイコン同様の処理..."
+        }
+      }
+    }
+  }
+}

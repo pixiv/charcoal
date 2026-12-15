@@ -1,0 +1,21 @@
+{
+  "components": {
+    "react-sandbox-withicon": {
+      "id": "react-sandbox-withicon",
+      "name": "WithIcon",
+      "path": "./packages/react-sandbox/src/components/WithIcon/index.story.tsx",
+      "import": "import { WithIcon } from '@charcoal-ui/react-sandbox';",
+      "stories": {
+        "react-sandbox-withicon--default": {
+          "id": "react-sandbox-withicon--default",
+          "name": "Default",
+          "snippet": "const Default = (props) => {\n  return (\n    <WithIcon {...props} icon={<pixiv-icon name=\"16/Like\" />}>\n      children\n    </WithIcon>\n  )\n};",
+          "template": [
+            "const Default = (props) => {\n  return (\n    <WithIcon {...props} icon={<pixiv-icon name=\"16/Like\" />}>\n      children\n    </WithIcon>\n  )\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

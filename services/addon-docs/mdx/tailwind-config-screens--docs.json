@@ -1,0 +1,18 @@
+{
+  "components": {
+    "tailwind-config-screens--docs": {
+      "id": "tailwind-config-screens--docs",
+      "name": "tailwind-config-screens--docs",
+      "docs": {
+        "tailwind-config-screens--docs": {
+          "id": "tailwind-config-screens--docs",
+          "name": "Docs",
+          "path": "./packages/tailwind-config/src/docs/screens/index.mdx",
+          "title": "tailwind-config/Screens",
+          "content": "import { Meta, Story } from '@storybook/addon-docs/blocks'\nimport { Unstyled } from '@storybook/addon-docs/blocks'\nimport { Screens } from '.'\n\n<Meta title=\"tailwind-config/Screens\" component={[Screens]} />\n\n# Screens\n\n<br />\n\n<Unstyled>\n  <Screens />\n</Unstyled>\n",
+          "summary": "# Screens"
+        }
+      }
+    }
+  }
+}

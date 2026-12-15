@@ -1,0 +1,117 @@
+{
+  "components": {
+    "react-internals-menulist": {
+      "id": "react-internals-menulist",
+      "path": "./packages/react/src/components/DropdownSelector/MenuList/index.story.tsx",
+      "name": "MenuList",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "MenuList",
+        "exportName": "default",
+        "filePath": "packages/react/src/components/DropdownSelector/MenuList/index.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "MenuListChildren"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuListProps",
+              "fileName": "packages/react/src/components/DropdownSelector/MenuList/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/DropdownSelector/MenuList/index.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuListProps",
+              "fileName": "packages/react/src/components/DropdownSelector/MenuList/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/DropdownSelector/MenuList/index.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(v: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuListProps",
+              "fileName": "packages/react/src/components/DropdownSelector/MenuList/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/DropdownSelector/MenuList/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "MenuListChildren"
+          },
+          "table": {
+            "type": {
+              "summary": "MenuListChildren"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(v: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(v: string) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,549 @@
+{
+  "components": {
+    "react-segmentedcontrol": {
+      "id": "react-segmentedcontrol",
+      "name": "SegmentedControl",
+      "path": "./packages/react/src/components/SegmentedControl/index.story.tsx",
+      "import": "import { SegmentedControl } from '@charcoal-ui/react';",
+      "stories": {
+        "react-segmentedcontrol--string-segments": {
+          "id": "react-segmentedcontrol--string-segments",
+          "name": "String Segments",
+          "snippet": "const StringSegments = () => (\n  <SegmentedControl\n    name=\"test\"\n    data={['option1', 'option2', 'option3']}\n    disabled={false}\n    readonly={false}\n    required={false}\n    uniformSegmentWidth={false}\n    fullWidth={false}\n  />\n);",
+          "template": [
+            "const StringSegments = () => (\n  <SegmentedControl",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": "\n    name=\"test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={['option1', 'option2', 'option3']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "readonly",
+              "text": "\n    readonly={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "required",
+              "text": "\n    required={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "uniformSegmentWidth",
+              "text": "\n    uniformSegmentWidth={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n    fullWidth={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "data",
+                "disabled",
+                "readonly",
+                "required",
+                "uniformSegmentWidth",
+                "fullWidth"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "react-segmentedcontrol--object-segments": {
+          "id": "react-segmentedcontrol--object-segments",
+          "name": "Object Segments",
+          "snippet": "const ObjectSegments = () => (\n  <SegmentedControl\n    name=\"test\"\n    data={[\n      { label: '選択肢1', value: 'option1' },\n      { label: '選択肢2', value: 'option2' },\n      { label: '選択肢3', value: 'option3' },\n      { label: '選択肢4', value: 'option4', disabled: true },\n    ]}\n    disabled={false}\n    readonly={false}\n    required={false}\n    uniformSegmentWidth={false}\n    fullWidth={false}\n  />\n);",
+          "template": [
+            "const ObjectSegments = () => (\n  <SegmentedControl",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": "\n    name=\"test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { label: '選択肢1', value: 'option1' },\n      { label: '選択肢2', value: 'option2' },\n      { label: '選択肢3', value: 'option3' },\n      { label: '選択肢4', value: 'option4', disabled: true },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "readonly",
+              "text": "\n    readonly={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "required",
+              "text": "\n    required={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "uniformSegmentWidth",
+              "text": "\n    uniformSegmentWidth={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n    fullWidth={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "data",
+                "disabled",
+                "readonly",
+                "required",
+                "uniformSegmentWidth",
+                "fullWidth"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "react-segmentedcontrol--random-length-segments": {
+          "id": "react-segmentedcontrol--random-length-segments",
+          "name": "Random Length Segments",
+          "snippet": "const RandomLengthSegments = () => (\n  <SegmentedControl\n    name=\"test\"\n    data={[\n      { label: 'なが〜〜い選択肢', value: 'option1' },\n      { label: '選', value: 'option2' },\n      { label: '選択肢', value: 'option3' },\n    ]}\n    disabled={false}\n    readonly={false}\n    required={false}\n    uniformSegmentWidth={false}\n    fullWidth={false}\n  />\n);",
+          "template": [
+            "const RandomLengthSegments = () => (\n  <SegmentedControl",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": "\n    name=\"test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { label: 'なが〜〜い選択肢', value: 'option1' },\n      { label: '選', value: 'option2' },\n      { label: '選択肢', value: 'option3' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "readonly",
+              "text": "\n    readonly={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "required",
+              "text": "\n    required={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "uniformSegmentWidth",
+              "text": "\n    uniformSegmentWidth={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n    fullWidth={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "data",
+                "disabled",
+                "readonly",
+                "required",
+                "uniformSegmentWidth",
+                "fullWidth"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "react-segmentedcontrol--uniform-width-segments": {
+          "id": "react-segmentedcontrol--uniform-width-segments",
+          "name": "Uniform Width Segments",
+          "snippet": "const UniformWidthSegments = () => (\n  <SegmentedControl\n    name=\"test\"\n    data={[\n      { label: 'なが〜〜い選択肢', value: 'option1' },\n      { label: '選', value: 'option2' },\n      { label: '選択肢', value: 'option3' },\n    ]}\n    disabled={false}\n    readonly={false}\n    required={false}\n    uniformSegmentWidth\n    fullWidth={false}\n  />\n);",
+          "template": [
+            "const UniformWidthSegments = () => (\n  <SegmentedControl",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": "\n    name=\"test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { label: 'なが〜〜い選択肢', value: 'option1' },\n      { label: '選', value: 'option2' },\n      { label: '選択肢', value: 'option3' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "readonly",
+              "text": "\n    readonly={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "required",
+              "text": "\n    required={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "uniformSegmentWidth",
+              "text": "\n    uniformSegmentWidth",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n    fullWidth={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "data",
+                "disabled",
+                "readonly",
+                "required",
+                "uniformSegmentWidth",
+                "fullWidth"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "react-segmentedcontrol--uniform-width-segments-when-short-label": {
+          "id": "react-segmentedcontrol--uniform-width-segments-when-short-label",
+          "name": "Uniform Width Segments When Short Label",
+          "snippet": "const UniformWidthSegmentsWhenShortLabel = () => (\n  <SegmentedControl\n    name=\"test\"\n    data={[\n      { label: '選', value: 'option1' },\n      { label: '択', value: 'option2' },\n      { label: '肢', value: 'option3' },\n    ]}\n    disabled={false}\n    readonly={false}\n    required={false}\n    uniformSegmentWidth\n    fullWidth={false}\n  />\n);",
+          "template": [
+            "const UniformWidthSegmentsWhenShortLabel = () => (\n  <SegmentedControl",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": "\n    name=\"test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { label: '選', value: 'option1' },\n      { label: '択', value: 'option2' },\n      { label: '肢', value: 'option3' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "readonly",
+              "text": "\n    readonly={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "required",
+              "text": "\n    required={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "uniformSegmentWidth",
+              "text": "\n    uniformSegmentWidth",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n    fullWidth={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "data",
+                "disabled",
+                "readonly",
+                "required",
+                "uniformSegmentWidth",
+                "fullWidth"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "react-segmentedcontrol--full-width-segments": {
+          "id": "react-segmentedcontrol--full-width-segments",
+          "name": "Full Width Segments",
+          "snippet": "const FullWidthSegments = () => (\n  <SegmentedControl\n    name=\"test\"\n    data={[\n      { label: '選択肢1', value: 'option1' },\n      { label: '選択肢2', value: 'option2' },\n      { label: '選択肢3', value: 'option3' },\n    ]}\n    disabled={false}\n    readonly={false}\n    required={false}\n    uniformSegmentWidth={false}\n    fullWidth\n  />\n);",
+          "template": [
+            "const FullWidthSegments = () => (\n  <SegmentedControl",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": "\n    name=\"test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { label: '選択肢1', value: 'option1' },\n      { label: '選択肢2', value: 'option2' },\n      { label: '選択肢3', value: 'option3' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "readonly",
+              "text": "\n    readonly={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "required",
+              "text": "\n    required={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "uniformSegmentWidth",
+              "text": "\n    uniformSegmentWidth={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n    fullWidth",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "data",
+                "disabled",
+                "readonly",
+                "required",
+                "uniformSegmentWidth",
+                "fullWidth"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "react-segmentedcontrol--uniform-width-and-full-width-segments": {
+          "id": "react-segmentedcontrol--uniform-width-and-full-width-segments",
+          "name": "Uniform Width And Full Width Segments",
+          "snippet": "const UniformWidthAndFullWidthSegments = () => (\n  <SegmentedControl\n    name=\"test\"\n    data={[\n      { label: 'なが〜〜い選択肢', value: 'option1' },\n      { label: '選', value: 'option2' },\n      { label: '選択肢', value: 'option3' },\n    ]}\n    disabled={false}\n    readonly={false}\n    required={false}\n    uniformSegmentWidth\n    fullWidth\n  />\n);",
+          "template": [
+            "const UniformWidthAndFullWidthSegments = () => (\n  <SegmentedControl",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": "\n    name=\"test\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { label: 'なが〜〜い選択肢', value: 'option1' },\n      { label: '選', value: 'option2' },\n      { label: '選択肢', value: 'option3' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "readonly",
+              "text": "\n    readonly={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "required",
+              "text": "\n    required={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "uniformSegmentWidth",
+              "text": "\n    uniformSegmentWidth",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n    fullWidth",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "data",
+                "disabled",
+                "readonly",
+                "required",
+                "uniformSegmentWidth",
+                "fullWidth"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "react-segmentedcontrol--token-v-2": {
+          "id": "react-segmentedcontrol--token-v-2",
+          "name": "Token V 2",
+          "snippet": "const TokenV2 = () => (\n  <SegmentedControl\n    name=\"token-v2\"\n    data={[\n      { label: '選択肢1', value: 'option1' },\n      { label: '選択肢2', value: 'option2' },\n      { label: '選択肢3', value: 'option3' },\n      { label: 'Disabled', value: 'option4', disabled: true },\n    ]}\n    disabled={false}\n    readonly={false}\n    required={false}\n    uniformSegmentWidth\n    fullWidth={false}\n  />\n);",
+          "template": [
+            "const TokenV2 = () => (\n  <SegmentedControl",
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": "\n    name=\"token-v2\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { label: '選択肢1', value: 'option1' },\n      { label: '選択肢2', value: 'option2' },\n      { label: '選択肢3', value: 'option3' },\n      { label: 'Disabled', value: 'option4', disabled: true },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "readonly",
+              "text": "\n    readonly={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "required",
+              "text": "\n    required={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "uniformSegmentWidth",
+              "text": "\n    uniformSegmentWidth",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n    fullWidth={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "name",
+                "data",
+                "disabled",
+                "readonly",
+                "required",
+                "uniformSegmentWidth",
+                "fullWidth"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,18 @@
+{
+  "components": {
+    "tailwind-config-borderradius--docs": {
+      "id": "tailwind-config-borderradius--docs",
+      "name": "tailwind-config-borderradius--docs",
+      "docs": {
+        "tailwind-config-borderradius--docs": {
+          "id": "tailwind-config-borderradius--docs",
+          "name": "Docs",
+          "path": "./packages/tailwind-config/src/docs/borderRadius/index.mdx",
+          "title": "tailwind-config/BorderRadius",
+          "content": "import { Meta, Story } from '@storybook/addon-docs/blocks'\nimport { Unstyled } from '@storybook/addon-docs/blocks'\nimport { BorderRadius } from '.'\n\n<Meta title=\"tailwind-config/BorderRadius\" component={[BorderRadius]} />\n\n# Border radius\n\n<br />\n\n<Unstyled>\n  <BorderRadius />\n</Unstyled>\n",
+          "summary": "# Border radius"
+        }
+      }
+    }
+  }
+}

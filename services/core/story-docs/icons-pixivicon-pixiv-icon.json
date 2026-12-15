@@ -1,0 +1,66 @@
+{
+  "components": {
+    "icons-pixivicon-pixiv-icon": {
+      "id": "icons-pixivicon-pixiv-icon",
+      "name": "PixivIcon(<pixiv-icon>)",
+      "path": "./packages/icons/src/PixivIcon.story.tsx",
+      "stories": {
+        "icons-pixivicon-pixiv-icon--default": {
+          "id": "icons-pixivicon-pixiv-icon--default",
+          "name": "Default",
+          "snippet": "const Default = (props) => {\n  return (\n    <>\n      <IconGroup {...props} />\n      <hr />\n      <h2>Icons V2</h2>\n      <IconGroup {...props} group={groupedIconsV2} />\n    </>\n  )\n};",
+          "template": [
+            "const Default = (props) => {\n  return (\n    <>\n      <IconGroup {...props} />\n      <hr />\n      <h2>Icons V2</h2>\n      <IconGroup {...props} group={groupedIconsV2} />\n    </>\n  )\n};"
+          ]
+        },
+        "icons-pixivicon-pixiv-icon--with-attributes": {
+          "id": "icons-pixivicon-pixiv-icon--with-attributes",
+          "name": "With Attributes",
+          "snippet": "const WithAttributes = ({ color, name, scale }) => (\n  <div>\n    <IconDef color={color}>\n      <pixiv-icon class=\"icon-class\" name={name} scale={scale} />\n      <div>アイコンと文字</div>\n    </IconDef>\n    <Global />\n  </div>\n);",
+          "template": [
+            "const WithAttributes = ({ color, name, scale }) => (\n  <div>\n    <IconDef color={color}>\n      <pixiv-icon class=\"icon-class\" name={name} scale={scale} />\n      <div>アイコンと文字</div>\n    </IconDef>\n    <Global />\n  </div>\n);"
+          ]
+        },
+        "icons-pixivicon-pixiv-icon--with-fixed-size": {
+          "id": "icons-pixivicon-pixiv-icon--with-fixed-size",
+          "name": "With Fixed Size",
+          "snippet": "const WithFixedSize = () => {\n  return (\n    <>\n      <IconDef color={color}>\n        <pixiv-icon\n          fixed-size=\"60\"\n          name={name}\n          scale={scale}\n        />\n        アイコンと文字\n      </IconDef>\n      <Global />\n    </>\n  )\n};",
+          "template": [
+            "const WithFixedSize = () => {\n  return (\n    <>\n      <IconDef color={color}>\n        <pixiv-icon",
+            {
+              "kind": "attr",
+              "arg": "fixed-size",
+              "text": "\n          fixed-size=\"60\"",
+              "space": "\n          "
+            },
+            "\n          name={name}\n          scale={scale}\n        />\n        アイコンと文字\n      </IconDef>\n      <Global />\n    </>\n  )\n};"
+          ]
+        },
+        "icons-pixivicon-pixiv-icon--with-unsafe-non-guideline-scale": {
+          "id": "icons-pixivicon-pixiv-icon--with-unsafe-non-guideline-scale",
+          "name": "With Unsafe Non Guideline Scale",
+          "snippet": "const WithUnsafeNonGuidelineScale = () => {\n  return (\n    <>\n      <IconDef color={color}>\n        <pixiv-icon\n          unsafe-non-guideline-scale=\"3.75\"\n          name={name}\n          scale={scale}\n        />\n        アイコンと文字 (deprecated)\n      </IconDef>\n      <Global />\n    </>\n  )\n};",
+          "template": [
+            "const WithUnsafeNonGuidelineScale = () => {\n  return (\n    <>\n      <IconDef color={color}>\n        <pixiv-icon",
+            {
+              "kind": "attr",
+              "arg": "unsafe-non-guideline-scale",
+              "text": "\n          unsafe-non-guideline-scale=\"3.75\"",
+              "space": "\n          "
+            },
+            "\n          name={name}\n          scale={scale}\n        />\n        アイコンと文字 (deprecated)\n      </IconDef>\n      <Global />\n    </>\n  )\n};"
+          ]
+        },
+        "icons-pixivicon-pixiv-icon--raw-icon-file": {
+          "id": "icons-pixivicon-pixiv-icon--raw-icon-file",
+          "name": "Raw Icon File",
+          "snippet": "const RawIconFile = ({ color, name, scale }) => {\n  return (\n    <>\n      <IconDef color={color}>\n        <pixiv-icon name={name} scale={scale} />\n        アイコンと文字\n      </IconDef>\n      <Global />\n    </>\n  )\n};",
+          "template": [
+            "const RawIconFile = ({ color, name, scale }) => {\n  return (\n    <>\n      <IconDef color={color}>\n        <pixiv-icon name={name} scale={scale} />\n        アイコンと文字\n      </IconDef>\n      <Global />\n    </>\n  )\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

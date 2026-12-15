@@ -1,0 +1,116 @@
+{
+  "components": {
+    "react-internals-checkboxinput": {
+      "id": "react-internals-checkboxinput",
+      "path": "./packages/react/src/components/Checkbox/CheckboxInput/index.story.tsx",
+      "name": "CheckboxInput",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CheckboxInput",
+        "exportName": "default",
+        "filePath": "packages/react/src/components/Checkbox/CheckboxInput/index.tsx",
+        "props": {
+          "invalid": {
+            "name": "invalid",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CharcoalCheckboxInputProps",
+              "fileName": "packages/react/src/components/Checkbox/CheckboxInput/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Checkbox/CheckboxInput/index.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(checked: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CharcoalCheckboxInputProps",
+              "fileName": "packages/react/src/components/Checkbox/CheckboxInput/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Checkbox/CheckboxInput/index.tsx"
+              }
+            ]
+          },
+          "rounded": {
+            "name": "rounded",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CharcoalCheckboxInputProps",
+              "fileName": "packages/react/src/components/Checkbox/CheckboxInput/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Checkbox/CheckboxInput/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "invalid": {
+          "name": "invalid",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(checked: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(checked: boolean) => void"
+            }
+          }
+        },
+        "rounded": {
+          "name": "rounded",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

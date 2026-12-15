@@ -1,0 +1,37 @@
+{
+  "components": {
+    "react-clickable": {
+      "id": "react-clickable",
+      "name": "Clickable",
+      "path": "./packages/react/src/components/Clickable/index.story.tsx",
+      "import": "import { Clickable } from '@charcoal-ui/react';",
+      "stories": {
+        "react-clickable--button": {
+          "id": "react-clickable--button",
+          "name": "Button",
+          "snippet": "const Button = () => <Clickable onClick={action('click')}>button</Clickable>;",
+          "template": [
+            "const Button = () => <Clickable onClick={action('click')}>button</Clickable>;"
+          ]
+        },
+        "react-clickable--link": {
+          "id": "react-clickable--link",
+          "name": "Link",
+          "snippet": "const Link = () => (\n  <Clickable component=\"a\" href=\"#\" onClick={action('click')}>\n    link\n  </Clickable>\n);",
+          "template": [
+            "const Link = () => (\n  <Clickable component=\"a\" href=\"#\" onClick={action('click')}>\n    link\n  </Clickable>\n);"
+          ]
+        },
+        "react-clickable--token-v-2": {
+          "id": "react-clickable--token-v-2",
+          "name": "Token V 2",
+          "snippet": "const TokenV2 = () => (\n  <div style={{ display: 'flex', gap: 16 }}>\n    <Clickable onClick={action('click')}>button</Clickable>\n    <Clickable component=\"a\" href=\"#\" onClick={action('click')}>\n      link\n    </Clickable>\n  </div>\n);",
+          "template": [
+            "const TokenV2 = () => (\n  <div style={{ display: 'flex', gap: 16 }}>\n    <Clickable onClick={action('click')}>button</Clickable>\n    <Clickable component=\"a\" href=\"#\" onClick={action('click')}>\n      link\n    </Clickable>\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

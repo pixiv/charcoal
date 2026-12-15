@@ -1,0 +1,148 @@
+{
+  "components": {
+    "react-sandbox-pager": {
+      "id": "react-sandbox-pager",
+      "path": "./packages/react-sandbox/src/components/Pager/index.story.tsx",
+      "name": "Pager",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Pager",
+        "exportName": "default",
+        "filePath": "packages/react-sandbox/src/components/Pager/index.tsx",
+        "props": {
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(newPage: number) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PagerProps",
+              "fileName": "packages/react-sandbox/src/components/Pager/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagerProps",
+                "fileName": "packages/react-sandbox/src/components/Pager/index.tsx"
+              }
+            ]
+          },
+          "page": {
+            "name": "page",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommonProps",
+              "fileName": "packages/react-sandbox/src/components/Pager/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommonProps",
+                "fileName": "packages/react-sandbox/src/components/Pager/index.tsx"
+              }
+            ]
+          },
+          "pageCount": {
+            "name": "pageCount",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommonProps",
+              "fileName": "packages/react-sandbox/src/components/Pager/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommonProps",
+                "fileName": "packages/react-sandbox/src/components/Pager/index.tsx"
+              }
+            ]
+          },
+          "pageRangeDisplayed": {
+            "name": "pageRangeDisplayed",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CommonProps",
+              "fileName": "packages/react-sandbox/src/components/Pager/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommonProps",
+                "fileName": "packages/react-sandbox/src/components/Pager/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(newPage: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(newPage: number) => void"
+            }
+          }
+        },
+        "page": {
+          "name": "page",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "pageCount": {
+          "name": "pageCount",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "pageRangeDisplayed": {
+          "name": "pageRangeDisplayed",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

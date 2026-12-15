@@ -1,0 +1,1337 @@
+{
+  "components": {
+    "react-carousel": {
+      "id": "react-carousel",
+      "name": "Carousel",
+      "path": "./packages/react/src/components/Carousel/index.story.tsx",
+      "import": "import { Carousel } from '@charcoal-ui/react';",
+      "stories": {
+        "react-carousel--size-m": {
+          "id": "react-carousel--size-m",
+          "name": "Size M",
+          "snippet": "const SizeM = () => (\n  <Carousel\n    size=\"M\"\n    hasGradient={false}\n    fullWidth={false}\n    scrollStep={0.75}\n    gap={24}\n  >\n    {makeSampleImages({ width: 280, height: 210 })}\n  </Carousel>\n);",
+          "template": [
+            "const SizeM = () => (\n  <Carousel",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"M\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasGradient",
+              "text": "\n    hasGradient={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n    fullWidth={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scrollStep",
+              "text": "\n    scrollStep={0.75}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": "\n    gap={24}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "hasGradient",
+                "fullWidth",
+                "scrollStep",
+                "gap",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {makeSampleImages({ width: 280, height: 210 })}",
+              "space": "\n    "
+            },
+            "\n  </Carousel>\n);"
+          ],
+          "warning": "Incomplete snippet: `makeSampleImages` could not be resolved statically."
+        },
+        "react-carousel--size-s": {
+          "id": "react-carousel--size-s",
+          "name": "Size S",
+          "snippet": "const SizeS = () => (\n  <Carousel\n    size=\"S\"\n    hasGradient={false}\n    fullWidth={false}\n    scrollStep={0.75}\n    gap={0}\n  >\n    {makeSampleImages({ width: '100%', height: '100%' })}\n  </Carousel>\n);",
+          "template": [
+            "const SizeS = () => (\n  <Carousel",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"S\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasGradient",
+              "text": "\n    hasGradient={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n    fullWidth={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scrollStep",
+              "text": "\n    scrollStep={0.75}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": "\n    gap={0}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "hasGradient",
+                "fullWidth",
+                "scrollStep",
+                "gap",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {makeSampleImages({ width: '100%', height: '100%' })}",
+              "space": "\n    "
+            },
+            "\n  </Carousel>\n);"
+          ],
+          "warning": "Incomplete snippet: `makeSampleImages` could not be resolved statically."
+        },
+        "react-carousel--with-gradient": {
+          "id": "react-carousel--with-gradient",
+          "name": "With Gradient",
+          "snippet": "const WithGradient = () => (\n  <Carousel size=\"M\" hasGradient fullWidth={false} scrollStep={0.75} gap={24}>\n    {makeSampleImages({ width: 280, height: 210 })}\n  </Carousel>\n);",
+          "template": [
+            "const WithGradient = () => (\n  <Carousel",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"M\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasGradient",
+              "text": " hasGradient",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "scrollStep",
+              "text": " scrollStep={0.75}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": " gap={24}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "hasGradient",
+                "fullWidth",
+                "scrollStep",
+                "gap",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {makeSampleImages({ width: 280, height: 210 })}",
+              "space": "\n    "
+            },
+            "\n  </Carousel>\n);"
+          ],
+          "warning": "Incomplete snippet: `makeSampleImages` could not be resolved statically."
+        },
+        "react-carousel--full-width": {
+          "id": "react-carousel--full-width",
+          "name": "Full Width",
+          "snippet": "const FullWidth = () => (\n  <Carousel size=\"M\" hasGradient={false} fullWidth scrollStep={0.75} gap={24}>\n    {makeSampleImages({ width: 280, height: 210 })}\n  </Carousel>\n);",
+          "template": [
+            "const FullWidth = () => (\n  <Carousel",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"M\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasGradient",
+              "text": " hasGradient={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "scrollStep",
+              "text": " scrollStep={0.75}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": " gap={24}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "hasGradient",
+                "fullWidth",
+                "scrollStep",
+                "gap",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {makeSampleImages({ width: 280, height: 210 })}",
+              "space": "\n    "
+            },
+            "\n  </Carousel>\n);"
+          ],
+          "warning": "Incomplete snippet: `makeSampleImages` could not be resolved statically."
+        },
+        "react-carousel--navigation-buttons-on-size-s": {
+          "id": "react-carousel--navigation-buttons-on-size-s",
+          "name": "Navigation Buttons On Size S",
+          "snippet": "const NavigationButtonsOnSizeS = () => (\n  <Carousel\n    size=\"S\"\n    hasGradient={false}\n    fullWidth={false}\n    scrollStep={0.75}\n    gap={0}\n    navigationButtons\n  >\n    {makeSampleImages({ width: '100%', height: '100%' })}\n  </Carousel>\n);",
+          "template": [
+            "const NavigationButtonsOnSizeS = () => (\n  <Carousel",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"S\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasGradient",
+              "text": "\n    hasGradient={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n    fullWidth={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scrollStep",
+              "text": "\n    scrollStep={0.75}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": "\n    gap={0}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "navigationButtons",
+              "text": "\n    navigationButtons",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "hasGradient",
+                "fullWidth",
+                "scrollStep",
+                "gap",
+                "navigationButtons",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {makeSampleImages({ width: '100%', height: '100%' })}",
+              "space": "\n    "
+            },
+            "\n  </Carousel>\n);"
+          ],
+          "warning": "Incomplete snippet: `makeSampleImages` could not be resolved statically."
+        },
+        "react-carousel--indicator-on-size-m": {
+          "id": "react-carousel--indicator-on-size-m",
+          "name": "Indicator On Size M",
+          "snippet": "const IndicatorOnSizeM = () => (\n  <Carousel\n    size=\"M\"\n    hasGradient={false}\n    fullWidth={false}\n    scrollStep={0.75}\n    gap={24}\n    indicator\n  >\n    {makeSampleImages({ width: 280, height: 210 })}\n  </Carousel>\n);",
+          "template": [
+            "const IndicatorOnSizeM = () => (\n  <Carousel",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"M\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasGradient",
+              "text": "\n    hasGradient={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n    fullWidth={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scrollStep",
+              "text": "\n    scrollStep={0.75}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": "\n    gap={24}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "indicator",
+              "text": "\n    indicator",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "hasGradient",
+                "fullWidth",
+                "scrollStep",
+                "gap",
+                "indicator",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {makeSampleImages({ width: 280, height: 210 })}",
+              "space": "\n    "
+            },
+            "\n  </Carousel>\n);"
+          ],
+          "warning": "Incomplete snippet: `makeSampleImages` could not be resolved statically."
+        },
+        "react-carousel--default-scroll-center": {
+          "id": "react-carousel--default-scroll-center",
+          "name": "Default Scroll Center",
+          "snippet": "const DefaultScrollCenter = () => (\n  <Carousel\n    size=\"M\"\n    hasGradient={false}\n    fullWidth={false}\n    scrollStep={0.75}\n    gap={24}\n    defaultScroll={{ align: 'center' }}\n  >\n    {Array.from({ length: 20 }, (_, i) => (\n      <div\n        key={`num-${i + 1}`}\n        style={{\n          width: 200,\n          height: 120,\n          display: 'flex',\n          alignItems: 'center',\n          justifyContent: 'center',\n          background: i % 2 === 0 ? '#cfe3ff' : '#ffe3cf',\n          borderRadius: 8,\n          font: 'bold 32px sans-serif',\n          color: '#333',\n        }}\n      >\n        {i + 1}\n      </div>\n    ))}\n  </Carousel>\n);",
+          "template": [
+            "const DefaultScrollCenter = () => (\n  <Carousel",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"M\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasGradient",
+              "text": "\n    hasGradient={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n    fullWidth={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scrollStep",
+              "text": "\n    scrollStep={0.75}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": "\n    gap={24}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultScroll",
+              "text": "\n    defaultScroll={{ align: 'center' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "hasGradient",
+                "fullWidth",
+                "scrollStep",
+                "gap",
+                "defaultScroll",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {Array.from({ length: 20 }, (_, i) => (\n      <div\n        key={`num-${i + 1}`}\n        style={{\n          width: 200,\n          height: 120,\n          display: 'flex',\n          alignItems: 'center',\n          justifyContent: 'center',\n          background: i % 2 === 0 ? '#cfe3ff' : '#ffe3cf',\n          borderRadius: 8,\n          font: 'bold 32px sans-serif',\n          color: '#333',\n        }}\n      >\n        {i + 1}\n      </div>\n    ))}",
+              "space": "\n    "
+            },
+            "\n  </Carousel>\n);"
+          ]
+        },
+        "react-carousel--default-scroll-right": {
+          "id": "react-carousel--default-scroll-right",
+          "name": "Default Scroll Right",
+          "snippet": "const DefaultScrollRight = () => (\n  <Carousel\n    size=\"M\"\n    hasGradient={false}\n    fullWidth={false}\n    scrollStep={0.75}\n    gap={24}\n    defaultScroll={{ align: 'right' }}\n  >\n    {Array.from({ length: 20 }, (_, i) => (\n      <div\n        key={`num-${i + 1}`}\n        style={{\n          width: 200,\n          height: 120,\n          display: 'flex',\n          alignItems: 'center',\n          justifyContent: 'center',\n          background: i % 2 === 0 ? '#cfe3ff' : '#ffe3cf',\n          borderRadius: 8,\n          font: 'bold 32px sans-serif',\n          color: '#333',\n        }}\n      >\n        {i + 1}\n      </div>\n    ))}\n  </Carousel>\n);",
+          "template": [
+            "const DefaultScrollRight = () => (\n  <Carousel",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"M\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasGradient",
+              "text": "\n    hasGradient={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n    fullWidth={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scrollStep",
+              "text": "\n    scrollStep={0.75}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": "\n    gap={24}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultScroll",
+              "text": "\n    defaultScroll={{ align: 'right' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "hasGradient",
+                "fullWidth",
+                "scrollStep",
+                "gap",
+                "defaultScroll",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {Array.from({ length: 20 }, (_, i) => (\n      <div\n        key={`num-${i + 1}`}\n        style={{\n          width: 200,\n          height: 120,\n          display: 'flex',\n          alignItems: 'center',\n          justifyContent: 'center',\n          background: i % 2 === 0 ? '#cfe3ff' : '#ffe3cf',\n          borderRadius: 8,\n          font: 'bold 32px sans-serif',\n          color: '#333',\n        }}\n      >\n        {i + 1}\n      </div>\n    ))}",
+              "space": "\n    "
+            },
+            "\n  </Carousel>\n);"
+          ]
+        },
+        "react-carousel--default-scroll-center-async-images": {
+          "id": "react-carousel--default-scroll-center-async-images",
+          "name": "Default Scroll Center Async Images",
+          "snippet": "const DefaultScrollCenterAsyncImages = () => (\n  <Carousel\n    size=\"M\"\n    hasGradient={false}\n    fullWidth={false}\n    scrollStep={0.75}\n    gap={24}\n    defaultScroll={{ align: 'center' }}\n  >\n    {makeSampleImages({ width: 280, height: 210 })}\n  </Carousel>\n);",
+          "template": [
+            "const DefaultScrollCenterAsyncImages = () => (\n  <Carousel",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"M\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasGradient",
+              "text": "\n    hasGradient={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n    fullWidth={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scrollStep",
+              "text": "\n    scrollStep={0.75}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": "\n    gap={24}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultScroll",
+              "text": "\n    defaultScroll={{ align: 'center' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "hasGradient",
+                "fullWidth",
+                "scrollStep",
+                "gap",
+                "defaultScroll",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {makeSampleImages({ width: 280, height: 210 })}",
+              "space": "\n    "
+            },
+            "\n  </Carousel>\n);"
+          ],
+          "warning": "Incomplete snippet: `makeSampleImages` could not be resolved statically."
+        },
+        "react-carousel--gradient-on-dark-content": {
+          "id": "react-carousel--gradient-on-dark-content",
+          "name": "Gradient On Dark Content",
+          "snippet": "const GradientOnDarkContent = () => (\n  <Carousel size=\"M\" hasGradient fullWidth={false} scrollStep={0.75} gap={24}>\n    {Array.from({ length: 10 }, (_, i) => (\n      <div\n        key={`dark-${i + 1}`}\n        style={{\n          width: 220,\n          height: 140,\n          display: 'flex',\n          alignItems: 'center',\n          justifyContent: 'center',\n          background: '#2a3b8f',\n          color: '#fff',\n          borderRadius: 4,\n          font: 'bold 28px sans-serif',\n        }}\n      >\n        {i + 1}\n      </div>\n    ))}\n  </Carousel>\n);",
+          "template": [
+            "const GradientOnDarkContent = () => (\n  <Carousel",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"M\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasGradient",
+              "text": " hasGradient",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "scrollStep",
+              "text": " scrollStep={0.75}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": " gap={24}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "hasGradient",
+                "fullWidth",
+                "scrollStep",
+                "gap",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {Array.from({ length: 10 }, (_, i) => (\n      <div\n        key={`dark-${i + 1}`}\n        style={{\n          width: 220,\n          height: 140,\n          display: 'flex',\n          alignItems: 'center',\n          justifyContent: 'center',\n          background: '#2a3b8f',\n          color: '#fff',\n          borderRadius: 4,\n          font: 'bold 28px sans-serif',\n        }}\n      >\n        {i + 1}\n      </div>\n    ))}",
+              "space": "\n    "
+            },
+            "\n  </Carousel>\n);"
+          ]
+        },
+        "react-carousel--scroll-step-function": {
+          "id": "react-carousel--scroll-step-function",
+          "name": "Scroll Step Function",
+          "snippet": "const ScrollStepFunction = () => (\n  <Carousel\n    size=\"M\"\n    hasGradient={false}\n    fullWidth={false}\n    scrollStep={({ clientWidth }) => clientWidth - 48}\n    gap={24}\n  >\n    {Array.from({ length: 20 }, (_, i) => (\n      <div\n        key={`num-${i + 1}`}\n        style={{\n          width: 200,\n          height: 120,\n          display: 'flex',\n          alignItems: 'center',\n          justifyContent: 'center',\n          background: i % 2 === 0 ? '#cfe3ff' : '#ffe3cf',\n          borderRadius: 8,\n          font: 'bold 32px sans-serif',\n          color: '#333',\n        }}\n      >\n        {i + 1}\n      </div>\n    ))}\n  </Carousel>\n);",
+          "template": [
+            "const ScrollStepFunction = () => (\n  <Carousel",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"M\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasGradient",
+              "text": "\n    hasGradient={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n    fullWidth={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scrollStep",
+              "text": "\n    scrollStep={({ clientWidth }) => clientWidth - 48}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": "\n    gap={24}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "hasGradient",
+                "fullWidth",
+                "scrollStep",
+                "gap",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {Array.from({ length: 20 }, (_, i) => (\n      <div\n        key={`num-${i + 1}`}\n        style={{\n          width: 200,\n          height: 120,\n          display: 'flex',\n          alignItems: 'center',\n          justifyContent: 'center',\n          background: i % 2 === 0 ? '#cfe3ff' : '#ffe3cf',\n          borderRadius: 8,\n          font: 'bold 32px sans-serif',\n          color: '#333',\n        }}\n      >\n        {i + 1}\n      </div>\n    ))}",
+              "space": "\n    "
+            },
+            "\n  </Carousel>\n);"
+          ]
+        },
+        "react-carousel--scroll-snap-per-item": {
+          "id": "react-carousel--scroll-snap-per-item",
+          "name": "Scroll Snap Per Item",
+          "snippet": "const ScrollSnapPerItem = () => (\n  <Carousel\n    size=\"M\"\n    hasGradient={false}\n    fullWidth={false}\n    scrollStep={0.75}\n    gap={24}\n    scrollSnap={{ type: 'mandatory', align: 'start' }}\n  >\n    {Array.from({ length: 20 }, (_, i) => (\n      <div\n        key={`num-${i + 1}`}\n        style={{\n          width: 200,\n          height: 120,\n          display: 'flex',\n          alignItems: 'center',\n          justifyContent: 'center',\n          background: i % 2 === 0 ? '#cfe3ff' : '#ffe3cf',\n          borderRadius: 8,\n          font: 'bold 32px sans-serif',\n          color: '#333',\n        }}\n      >\n        {i + 1}\n      </div>\n    ))}\n  </Carousel>\n);",
+          "template": [
+            "const ScrollSnapPerItem = () => (\n  <Carousel",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"M\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasGradient",
+              "text": "\n    hasGradient={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n    fullWidth={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scrollStep",
+              "text": "\n    scrollStep={0.75}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": "\n    gap={24}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scrollSnap",
+              "text": "\n    scrollSnap={{ type: 'mandatory', align: 'start' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "hasGradient",
+                "fullWidth",
+                "scrollStep",
+                "gap",
+                "scrollSnap",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {Array.from({ length: 20 }, (_, i) => (\n      <div\n        key={`num-${i + 1}`}\n        style={{\n          width: 200,\n          height: 120,\n          display: 'flex',\n          alignItems: 'center',\n          justifyContent: 'center',\n          background: i % 2 === 0 ? '#cfe3ff' : '#ffe3cf',\n          borderRadius: 8,\n          font: 'bold 32px sans-serif',\n          color: '#333',\n        }}\n      >\n        {i + 1}\n      </div>\n    ))}",
+              "space": "\n    "
+            },
+            "\n  </Carousel>\n);"
+          ]
+        },
+        "react-carousel--loop-center-first-item": {
+          "id": "react-carousel--loop-center-first-item",
+          "name": "Loop Center First Item",
+          "snippet": "const LoopCenterFirstItem = () => (\n  <Carousel\n    size=\"M\"\n    hasGradient={false}\n    fullWidth={false}\n    scrollStep={0.75}\n    gap={24}\n    loop\n    centerItem={0}\n    indicator\n  >\n    {Array.from({ length: 20 }, (_, i) => (\n      <div\n        key={`num-${i + 1}`}\n        style={{\n          width: 200,\n          height: 120,\n          display: 'flex',\n          alignItems: 'center',\n          justifyContent: 'center',\n          background: i % 2 === 0 ? '#cfe3ff' : '#ffe3cf',\n          borderRadius: 8,\n          font: 'bold 32px sans-serif',\n          color: '#333',\n        }}\n      >\n        {i + 1}\n      </div>\n    ))}\n  </Carousel>\n);",
+          "template": [
+            "const LoopCenterFirstItem = () => (\n  <Carousel",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"M\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasGradient",
+              "text": "\n    hasGradient={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n    fullWidth={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scrollStep",
+              "text": "\n    scrollStep={0.75}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": "\n    gap={24}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "loop",
+              "text": "\n    loop",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "centerItem",
+              "text": "\n    centerItem={0}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "indicator",
+              "text": "\n    indicator",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "hasGradient",
+                "fullWidth",
+                "scrollStep",
+                "gap",
+                "loop",
+                "centerItem",
+                "indicator",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {Array.from({ length: 20 }, (_, i) => (\n      <div\n        key={`num-${i + 1}`}\n        style={{\n          width: 200,\n          height: 120,\n          display: 'flex',\n          alignItems: 'center',\n          justifyContent: 'center',\n          background: i % 2 === 0 ? '#cfe3ff' : '#ffe3cf',\n          borderRadius: 8,\n          font: 'bold 32px sans-serif',\n          color: '#333',\n        }}\n      >\n        {i + 1}\n      </div>\n    ))}",
+              "space": "\n    "
+            },
+            "\n  </Carousel>\n);"
+          ]
+        },
+        "react-carousel--loop-without-center-item": {
+          "id": "react-carousel--loop-without-center-item",
+          "name": "Loop Without Center Item",
+          "snippet": "const LoopWithoutCenterItem = () => (\n  <Carousel\n    size=\"M\"\n    hasGradient={false}\n    fullWidth={false}\n    scrollStep={0.75}\n    gap={24}\n    loop\n  >\n    {Array.from({ length: 20 }, (_, i) => (\n      <div\n        key={`num-${i + 1}`}\n        style={{\n          width: 200,\n          height: 120,\n          display: 'flex',\n          alignItems: 'center',\n          justifyContent: 'center',\n          background: i % 2 === 0 ? '#cfe3ff' : '#ffe3cf',\n          borderRadius: 8,\n          font: 'bold 32px sans-serif',\n          color: '#333',\n        }}\n      >\n        {i + 1}\n      </div>\n    ))}\n  </Carousel>\n);",
+          "template": [
+            "const LoopWithoutCenterItem = () => (\n  <Carousel",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"M\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasGradient",
+              "text": "\n    hasGradient={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n    fullWidth={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scrollStep",
+              "text": "\n    scrollStep={0.75}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": "\n    gap={24}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "loop",
+              "text": "\n    loop",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "hasGradient",
+                "fullWidth",
+                "scrollStep",
+                "gap",
+                "loop",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {Array.from({ length: 20 }, (_, i) => (\n      <div\n        key={`num-${i + 1}`}\n        style={{\n          width: 200,\n          height: 120,\n          display: 'flex',\n          alignItems: 'center',\n          justifyContent: 'center',\n          background: i % 2 === 0 ? '#cfe3ff' : '#ffe3cf',\n          borderRadius: 8,\n          font: 'bold 32px sans-serif',\n          color: '#333',\n        }}\n      >\n        {i + 1}\n      </div>\n    ))}",
+              "space": "\n    "
+            },
+            "\n  </Carousel>\n);"
+          ]
+        },
+        "react-carousel--loop-size-s": {
+          "id": "react-carousel--loop-size-s",
+          "name": "Loop Size S",
+          "snippet": "const LoopSizeS = () => (\n  <Carousel\n    size=\"S\"\n    hasGradient={false}\n    fullWidth={false}\n    scrollStep={0.75}\n    gap={0}\n    loop\n  >\n    {makeSampleImages({ width: '100%', height: '100%' })}\n  </Carousel>\n);",
+          "template": [
+            "const LoopSizeS = () => (\n  <Carousel",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"S\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasGradient",
+              "text": "\n    hasGradient={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n    fullWidth={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scrollStep",
+              "text": "\n    scrollStep={0.75}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": "\n    gap={0}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "loop",
+              "text": "\n    loop",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "hasGradient",
+                "fullWidth",
+                "scrollStep",
+                "gap",
+                "loop",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {makeSampleImages({ width: '100%', height: '100%' })}",
+              "space": "\n    "
+            },
+            "\n  </Carousel>\n);"
+          ],
+          "warning": "Incomplete snippet: `makeSampleImages` could not be resolved statically."
+        },
+        "react-carousel--loop-banner": {
+          "id": "react-carousel--loop-banner",
+          "name": "Loop Banner",
+          "snippet": "const LoopBanner = () => (\n  <Carousel\n    size=\"M\"\n    hasGradient={false}\n    fullWidth={false}\n    scrollStep={() => 656}\n    gap={16}\n    loop\n    centerItem={0}\n    indicator\n    scrollSnap={{ type: 'mandatory', align: 'center' }}\n  >\n    {Array.from({ length: 5 }, (_, i) => (\n      <div\n        key={`banner-${i + 1}`}\n        style={{\n          width: 640,\n          height: 160,\n          display: 'flex',\n          alignItems: 'center',\n          justifyContent: 'center',\n          background: ['#2a3b8f', '#8f2a6b', '#2a8f5f', '#8f6b2a', '#5f2a8f'][i],\n          color: '#fff',\n          borderRadius: 8,\n          font: 'bold 32px sans-serif',\n        }}\n      >\n        Banner {i + 1}\n      </div>\n    ))}\n  </Carousel>\n);",
+          "template": [
+            "const LoopBanner = () => (\n  <Carousel",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"M\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasGradient",
+              "text": "\n    hasGradient={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n    fullWidth={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scrollStep",
+              "text": "\n    scrollStep={() => 656}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": "\n    gap={16}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "loop",
+              "text": "\n    loop",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "centerItem",
+              "text": "\n    centerItem={0}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "indicator",
+              "text": "\n    indicator",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scrollSnap",
+              "text": "\n    scrollSnap={{ type: 'mandatory', align: 'center' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "hasGradient",
+                "fullWidth",
+                "scrollStep",
+                "gap",
+                "loop",
+                "centerItem",
+                "indicator",
+                "scrollSnap",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {Array.from({ length: 5 }, (_, i) => (\n      <div\n        key={`banner-${i + 1}`}\n        style={{\n          width: 640,\n          height: 160,\n          display: 'flex',\n          alignItems: 'center',\n          justifyContent: 'center',\n          background: ['#2a3b8f', '#8f2a6b', '#2a8f5f', '#8f6b2a', '#5f2a8f'][i],\n          color: '#fff',\n          borderRadius: 8,\n          font: 'bold 32px sans-serif',\n        }}\n      >\n        Banner {i + 1}\n      </div>\n    ))}",
+              "space": "\n    "
+            },
+            "\n  </Carousel>\n);"
+          ]
+        },
+        "react-carousel--loop-clickable-slides": {
+          "id": "react-carousel--loop-clickable-slides",
+          "name": "Loop Clickable Slides",
+          "snippet": "const LoopClickableSlides = () => <LoopClickableSlidesDemo\n  size=\"M\"\n  hasGradient={false}\n  fullWidth\n  scrollStep={0.75}\n  gap={24}\n  loop\n  centerItem={0}\n  scrollSnap={{ type: 'proximity', align: 'center' }}\n>\n  {makeSampleImages({ width: 280, height: 210 })}\n</LoopClickableSlidesDemo>;",
+          "template": [
+            "const LoopClickableSlides = () => <LoopClickableSlidesDemo",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n  size=\"M\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasGradient",
+              "text": "\n  hasGradient={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n  fullWidth",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "scrollStep",
+              "text": "\n  scrollStep={0.75}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": "\n  gap={24}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "loop",
+              "text": "\n  loop",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "centerItem",
+              "text": "\n  centerItem={0}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "scrollSnap",
+              "text": "\n  scrollSnap={{ type: 'proximity', align: 'center' }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "hasGradient",
+                "fullWidth",
+                "scrollStep",
+                "gap",
+                "loop",
+                "centerItem",
+                "scrollSnap",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  {makeSampleImages({ width: 280, height: 210 })}",
+              "space": "\n  "
+            },
+            "\n</LoopClickableSlidesDemo>;"
+          ],
+          "warning": "Incomplete snippet: `makeSampleImages` could not be resolved statically."
+        },
+        "react-carousel--loop-autoplay": {
+          "id": "react-carousel--loop-autoplay",
+          "name": "Loop Autoplay",
+          "snippet": "const LoopAutoplay = () => (\n  <Carousel\n    size=\"S\"\n    hasGradient={false}\n    fullWidth={false}\n    scrollStep={0.75}\n    gap={0}\n    loop\n    autoplay={{ interval: 5000 }}\n  >\n    {makeSampleImages({ width: '100%', height: '100%' })}\n  </Carousel>\n);",
+          "template": [
+            "const LoopAutoplay = () => (\n  <Carousel",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"S\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasGradient",
+              "text": "\n    hasGradient={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n    fullWidth={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scrollStep",
+              "text": "\n    scrollStep={0.75}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": "\n    gap={0}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "loop",
+              "text": "\n    loop",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "autoplay",
+              "text": "\n    autoplay={{ interval: 5000 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "hasGradient",
+                "fullWidth",
+                "scrollStep",
+                "gap",
+                "loop",
+                "autoplay",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {makeSampleImages({ width: '100%', height: '100%' })}",
+              "space": "\n    "
+            },
+            "\n  </Carousel>\n);"
+          ],
+          "warning": "Incomplete snippet: `makeSampleImages` could not be resolved statically."
+        },
+        "react-carousel--all-controls": {
+          "id": "react-carousel--all-controls",
+          "name": "All Controls",
+          "snippet": "const AllControls = () => (\n  <Carousel\n    size=\"M\"\n    hasGradient\n    fullWidth={false}\n    scrollStep={0.75}\n    gap={24}\n    navigationButtons\n    indicator\n  >\n    {makeSampleImages({ width: 280, height: 210 })}\n  </Carousel>\n);",
+          "template": [
+            "const AllControls = () => (\n  <Carousel",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"M\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasGradient",
+              "text": "\n    hasGradient",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n    fullWidth={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scrollStep",
+              "text": "\n    scrollStep={0.75}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": "\n    gap={24}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "navigationButtons",
+              "text": "\n    navigationButtons",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "indicator",
+              "text": "\n    indicator",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "hasGradient",
+                "fullWidth",
+                "scrollStep",
+                "gap",
+                "navigationButtons",
+                "indicator",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {makeSampleImages({ width: 280, height: 210 })}",
+              "space": "\n    "
+            },
+            "\n  </Carousel>\n);"
+          ],
+          "warning": "Incomplete snippet: `makeSampleImages` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

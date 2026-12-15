@@ -1,0 +1,313 @@
+{
+  "components": {
+    "react-toast": {
+      "id": "react-toast",
+      "name": "unstable_Toast",
+      "path": "./packages/react/src/components/Notification/Toast/index.story.tsx",
+      "import": "import { Button, unstable_Toast } from '@charcoal-ui/react';",
+      "stories": {
+        "react-toast--default": {
+          "id": "react-toast--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ToastDemo\n  message=\"保存しました\"\n  position=\"top\"\n  duration={5000}\n  order=\"queue\"\n  zIndex={20}\n  type=\"success\"\n/>;",
+          "template": [
+            "const Default = () => <ToastDemo",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": "\n  message=\"保存しました\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": "\n  position=\"top\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "duration",
+              "text": "\n  duration={5000}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "order",
+              "text": "\n  order=\"queue\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "zIndex",
+              "text": "\n  zIndex={20}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n  type=\"success\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "position",
+                "duration",
+                "order",
+                "zIndex",
+                "type"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "react-toast--error": {
+          "id": "react-toast--error",
+          "name": "Error",
+          "snippet": "const Error = () => <ToastDemo\n  message=\"保存に失敗しました\"\n  position=\"top\"\n  duration={5000}\n  order=\"queue\"\n  zIndex={20}\n  type=\"error\"\n/>;",
+          "template": [
+            "const Error = () => <ToastDemo",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": "\n  message=\"保存に失敗しました\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": "\n  position=\"top\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "duration",
+              "text": "\n  duration={5000}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "order",
+              "text": "\n  order=\"queue\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "zIndex",
+              "text": "\n  zIndex={20}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n  type=\"error\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "position",
+                "duration",
+                "order",
+                "zIndex",
+                "type"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "react-toast--long-message": {
+          "id": "react-toast--long-message",
+          "name": "Long Message",
+          "snippet": "const LongMessage = () => <ToastDemo\n  message=\"保存した内容はすべての端末に同期され、あとから設定画面で変更できます。長いメッセージは2行を超えると省略されます\"\n  position=\"top\"\n  duration={5000}\n  order=\"queue\"\n  zIndex={20}\n  type=\"success\"\n/>;",
+          "template": [
+            "const LongMessage = () => <ToastDemo",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": "\n  message=\"保存した内容はすべての端末に同期され、あとから設定画面で変更できます。長いメッセージは2行を超えると省略されます\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": "\n  position=\"top\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "duration",
+              "text": "\n  duration={5000}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "order",
+              "text": "\n  order=\"queue\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "zIndex",
+              "text": "\n  zIndex={20}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n  type=\"success\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "position",
+                "duration",
+                "order",
+                "zIndex",
+                "type"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "react-toast--with-line-break": {
+          "id": "react-toast--with-line-break",
+          "name": "With Line Break",
+          "snippet": "const WithLineBreak = () => <ToastDemo\n  message={<>\n    保存に失敗しました\n    <br />\n    通信環境を確認してください\n  </>}\n  position=\"top\"\n  duration={5000}\n  order=\"queue\"\n  zIndex={20}\n  type=\"success\"\n/>;",
+          "template": [
+            "const WithLineBreak = () => <ToastDemo",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": "\n  message={<>\n    保存に失敗しました\n    <br />\n    通信環境を確認してください\n  </>}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": "\n  position=\"top\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "duration",
+              "text": "\n  duration={5000}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "order",
+              "text": "\n  order=\"queue\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "zIndex",
+              "text": "\n  zIndex={20}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n  type=\"success\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "position",
+                "duration",
+                "order",
+                "zIndex",
+                "type"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "react-toast--bottom": {
+          "id": "react-toast--bottom",
+          "name": "Bottom",
+          "snippet": "const Bottom = () => <ToastDemo\n  message=\"下部に表示します\"\n  position=\"bottom\"\n  duration={5000}\n  order=\"queue\"\n  zIndex={20}\n  type=\"success\"\n/>;",
+          "template": [
+            "const Bottom = () => <ToastDemo",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": "\n  message=\"下部に表示します\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": "\n  position=\"bottom\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "duration",
+              "text": "\n  duration={5000}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "order",
+              "text": "\n  order=\"queue\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "zIndex",
+              "text": "\n  zIndex={20}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n  type=\"success\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "position",
+                "duration",
+                "order",
+                "zIndex",
+                "type"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

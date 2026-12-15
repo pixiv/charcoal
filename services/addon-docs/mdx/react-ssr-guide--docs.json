@@ -1,0 +1,18 @@
+{
+  "components": {
+    "react-ssr-guide--docs": {
+      "id": "react-ssr-guide--docs",
+      "name": "react-ssr-guide--docs",
+      "docs": {
+        "react-ssr-guide--docs": {
+          "id": "react-ssr-guide--docs",
+          "name": "Docs",
+          "path": "./packages/react/src/SSR.mdx",
+          "title": "react/SSR Guide",
+          "content": "import { Meta } from '@storybook/addon-docs/blocks'\n\n<Meta title=\"react/SSR Guide\" />\n\n# サーバーサイドレンダリング\n\ncharcoal は [Next.js](https://nextjs.org/) などのサーバーサイドレンダリングをサポートしています。\n\n## SSRProvider\n\nReact18 以下で SSR を利用する際は`SSRProvider`をアプリケーションに適用してください。[react-aria の SSRProvider について](https://react-spectrum.adobe.com/react-aria/SSRProvider.html)\n\n```typescript\nimport { FC, ReactNode } from 'react'\nimport { SSRProvider } from '@charcoal-ui/react'\n\nconst YourAppProvider: FC<{ children: ReactNode }> = ({ children }) => {\n  return <SSRProvider>{children}</SSRProvider>\n}\n```\n\n## ダークテーマ\n\nダークテーマを利用する場合は、`makeSetThemeScriptCode`を用いてアプリケーションの起動前にテーマを変更するスクリプトを実行してください。これによりクライアントサイドのレンダリングによるテーマのチラつきを抑えることができます。Next.js の場合は `_document.tsx` に下記のように記述することができます（[Next.js の document.tsx について](https://nextjs.org/docs/advanced-features/custom-document)）。\n\n```typescript\nexport default class MyDocument extends Document {\n  render() {\n    const setThemeScript = makeSetThemeScriptCode()\n    return (\n      <Html>\n        <Head>\n          <Script id=\"set-theme-script\" strategy=\"beforeInteractive\">\n            {setThemeScript}\n          </Script>\n        </Head>\n        <body>\n          <Main />\n          <NextScript />\n        </body>\n      </Html>\n    )\n  }\n}\n```\n\n## Modal\n\n[Modal](/docs/react-modal--docs) を利用する際は `portalContainer`に `document.body`を適用してください。このとき、サーバサイドでは`isOpen`を `true` にしないでください。`document`を参照できずにエラーになります。\n\n```typescript\nimport { FC, ReactNode } from 'react'\nimport { Modal } from '@charcoal-ui/react'\n\nconst Example: FC<{ children: ReactNode }> = ({ children }) => {\n  return (\n    <Modal\n      title=\"modal\"\n      isOpen={isOpen}\n      onClose={() => setIsOpen(false)}\n      portalContainer={document.body}\n    >\n      {children}\n    </Modal>\n  )\n}\n```\n",
+          "summary": "# サーバーサイドレンダリング charcoal は [Next.js](https://nextjs.org/) などのサーバーサイドレンダリングをサポートしています。 ## S..."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "components": {
+    "react-sandbox-textellipsis": {
+      "id": "react-sandbox-textellipsis",
+      "name": "TextEllipsis",
+      "path": "./packages/react-sandbox/src/components/TextEllipsis/TextEllipsis.story.tsx",
+      "import": "import { TextEllipsis } from '@charcoal-ui/react-sandbox';",
+      "stories": {
+        "react-sandbox-textellipsis--default": {
+          "id": "react-sandbox-textellipsis--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  return (\n    <div style={{ width: 200 }}>\n      <TextEllipsis lineHeight={24} lineLimit={1}>これは非常に長いテキストです。1行で収まらない場合に省略記号（...）で表示が切り詰められます。ホバーすると全文がツールチップで表示されます。</TextEllipsis>\n    </div>\n  )\n};",
+          "template": [
+            "const Default = () => {\n  return (\n    <div style={{ width: 200 }}>\n      <TextEllipsis",
+            {
+              "kind": "attr",
+              "arg": "lineHeight",
+              "text": " lineHeight={24}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "lineLimit",
+              "text": " lineLimit={1}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lineHeight",
+                "lineLimit",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "これは非常に長いテキストです。1行で収まらない場合に省略記号（...）で表示が切り詰められます。ホバーすると全文がツールチップで表示されます。"
+            },
+            "</TextEllipsis>\n    </div>\n  )\n};"
+          ]
+        },
+        "react-sandbox-textellipsis--single-line": {
+          "id": "react-sandbox-textellipsis--single-line",
+          "name": "Single Line",
+          "snippet": "const SingleLine = () => {\n  return (\n    <div style={{ width: 200 }}>\n      <TextEllipsis lineHeight={24} lineLimit={1}>Single line ellipsis. This long text will be truncated with an ellipsis at the end.</TextEllipsis>\n    </div>\n  )\n};",
+          "template": [
+            "const SingleLine = () => {\n  return (\n    <div style={{ width: 200 }}>\n      <TextEllipsis",
+            {
+              "kind": "attr",
+              "arg": "lineHeight",
+              "text": " lineHeight={24}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "lineLimit",
+              "text": " lineLimit={1}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lineHeight",
+                "lineLimit",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Single line ellipsis. This long text will be truncated with an ellipsis at the end."
+            },
+            "</TextEllipsis>\n    </div>\n  )\n};"
+          ]
+        },
+        "react-sandbox-textellipsis--multi-line": {
+          "id": "react-sandbox-textellipsis--multi-line",
+          "name": "Multi Line",
+          "snippet": "const MultiLine = () => {\n  return (\n    <div style={{ width: 200 }}>\n      <TextEllipsis lineHeight={24} lineLimit={2}>複数行の省略表示です。lineLimit で指定した行数まで表示し、それ以降は...で省略されます。</TextEllipsis>\n    </div>\n  )\n};",
+          "template": [
+            "const MultiLine = () => {\n  return (\n    <div style={{ width: 200 }}>\n      <TextEllipsis",
+            {
+              "kind": "attr",
+              "arg": "lineHeight",
+              "text": " lineHeight={24}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "lineLimit",
+              "text": " lineLimit={2}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lineHeight",
+                "lineLimit",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "複数行の省略表示です。lineLimit で指定した行数まで表示し、それ以降は...で省略されます。"
+            },
+            "</TextEllipsis>\n    </div>\n  )\n};"
+          ]
+        },
+        "react-sandbox-textellipsis--custom-title": {
+          "id": "react-sandbox-textellipsis--custom-title",
+          "name": "Custom Title",
+          "snippet": "const CustomTitle = () => {\n  return (\n    <div style={{ width: 200 }}>\n      <TextEllipsis lineHeight={24} lineLimit={1} title=\"カスタムのツールチップ文言\">title を渡すとツールチップはその文言になります。</TextEllipsis>\n    </div>\n  )\n};",
+          "template": [
+            "const CustomTitle = () => {\n  return (\n    <div style={{ width: 200 }}>\n      <TextEllipsis",
+            {
+              "kind": "attr",
+              "arg": "lineHeight",
+              "text": " lineHeight={24}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "lineLimit",
+              "text": " lineLimit={1}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"カスタムのツールチップ文言\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lineHeight",
+                "lineLimit",
+                "title",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "title を渡すとツールチップはその文言になります。"
+            },
+            "</TextEllipsis>\n    </div>\n  )\n};"
+          ]
+        },
+        "react-sandbox-textellipsis--empty-title": {
+          "id": "react-sandbox-textellipsis--empty-title",
+          "name": "Empty Title",
+          "snippet": "const EmptyTitle = () => {\n  return (\n    <div style={{ width: 200 }}>\n      <TextEllipsis lineHeight={24} lineLimit={1} title=\"\">title=\"\" を渡すとツールチップは表示されません。ホバーしても何も出ません。</TextEllipsis>\n    </div>\n  )\n};",
+          "template": [
+            "const EmptyTitle = () => {\n  return (\n    <div style={{ width: 200 }}>\n      <TextEllipsis",
+            {
+              "kind": "attr",
+              "arg": "lineHeight",
+              "text": " lineHeight={24}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "lineLimit",
+              "text": " lineLimit={1}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "lineHeight",
+                "lineLimit",
+                "title",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "title=\"\" を渡すとツールチップは表示されません。ホバーしても何も出ません。"
+            },
+            "</TextEllipsis>\n    </div>\n  )\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

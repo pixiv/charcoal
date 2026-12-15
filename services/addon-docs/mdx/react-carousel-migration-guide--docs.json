@@ -1,0 +1,17 @@
+{
+  "components": {
+    "react-carousel-migration-guide--docs": {
+      "id": "react-carousel-migration-guide--docs",
+      "name": "react-carousel-migration-guide--docs",
+      "docs": {
+        "react-carousel-migration-guide--docs": {
+          "id": "react-carousel-migration-guide--docs",
+          "name": "Docs",
+          "path": "./packages/react/src/components/Carousel/Migration.mdx",
+          "title": "react/Carousel/Migration Guide",
+          "content": "import { Meta, Markdown } from '@storybook/addon-docs/blocks'\nimport migration from './MIGRATION.md?raw'\n\n{/* 本文は MIGRATION.md を単一ソースとして ?raw で読み込み、ここで描画する */}\n\n<Meta title=\"react/Carousel/Migration Guide\" />\n\n<Markdown>{migration}</Markdown>\n"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "components": {
+    "react-focusring": {
+      "id": "react-focusring",
+      "path": "./packages/react/src/components/FocusRing/index.story.tsx",
+      "name": "FocusRing",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\npackages/react/src/components/FocusRing/index.story.tsx: (3:0)\n> 3 | const meta = {\n    | ^\n\n./packages/react/src/components/FocusRing/index.story.tsx:\nimport { Meta, StoryObj } from '@storybook/react-vite'\n\nconst meta = {\n  title: 'react/FocusRing',\n  parameters: {\n    layout: 'centered',\n  },\n} satisfies Meta\n\nexport default meta\n\ntype Story = StoryObj<typeof meta>\n\nfunction FocusRingExample() {\n  return (\n    <div\n      className=\"charcoal-focus-ring\"\n      style={{\n        backgroundColor: 'var(--charcoal-surface3)',\n        borderRadius: 8,\n        color: 'var(--charcoal-text2)',\n        padding: '16px 24px',\n      }}\n      tabIndex={0}\n    >\n      FocusRing\n    </div>\n  )\n}\n\nexport const Default: Story = {\n  render: () => <FocusRingExample />,\n}\n"
+      }
+    }
+  }
+}

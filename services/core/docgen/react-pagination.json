@@ -1,0 +1,400 @@
+{
+  "components": {
+    "react-pagination": {
+      "id": "react-pagination",
+      "path": "./packages/react/src/components/Pagination/Pagination.story.tsx",
+      "name": "Pagination",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Pagination",
+        "exportName": "default",
+        "filePath": "packages/react/src/components/Pagination/index.tsx",
+        "props": {
+          "page": {
+            "name": "page",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PaginationCommonProps",
+              "fileName": "packages/react/src/components/Pagination/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationCommonProps",
+                "fileName": "packages/react/src/components/Pagination/index.tsx"
+              }
+            ]
+          },
+          "pageCount": {
+            "name": "pageCount",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PaginationCommonProps",
+              "fileName": "packages/react/src/components/Pagination/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationCommonProps",
+                "fileName": "packages/react/src/components/Pagination/index.tsx"
+              }
+            ]
+          },
+          "pageRangeDisplayed": {
+            "name": "pageRangeDisplayed",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "5 | 7",
+              "value": [
+                {
+                  "value": "5"
+                },
+                {
+                  "value": "7"
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PaginationCommonProps",
+              "fileName": "packages/react/src/components/Pagination/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationCommonProps",
+                "fileName": "packages/react/src/components/Pagination/index.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"S\" | \"M\"",
+              "value": [
+                {
+                  "value": "\"S\""
+                },
+                {
+                  "value": "\"M\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'M'"
+            },
+            "parent": {
+              "name": "PaginationCommonProps",
+              "fileName": "packages/react/src/components/Pagination/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationCommonProps",
+                "fileName": "packages/react/src/components/Pagination/index.tsx"
+              }
+            ]
+          },
+          "ariaLabelPrev": {
+            "name": "ariaLabelPrev",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'Previous'"
+            },
+            "parent": {
+              "name": "PaginationCommonProps",
+              "fileName": "packages/react/src/components/Pagination/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationCommonProps",
+                "fileName": "packages/react/src/components/Pagination/index.tsx"
+              }
+            ]
+          },
+          "ariaLabelNext": {
+            "name": "ariaLabelNext",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'Next'"
+            },
+            "parent": {
+              "name": "PaginationCommonProps",
+              "fileName": "packages/react/src/components/Pagination/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PaginationCommonProps",
+                "fileName": "packages/react/src/components/Pagination/index.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "((newPage: number) => void) | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "packages/react/src/components/Pagination/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Pagination/index.tsx"
+              }
+            ]
+          },
+          "makeUrl": {
+            "name": "makeUrl",
+            "required": false,
+            "type": {
+              "name": "((page: number) => string) | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "packages/react/src/components/Pagination/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Pagination/index.tsx"
+              }
+            ]
+          },
+          "component": {
+            "name": "component",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"a\"",
+              "value": [
+                {
+                  "value": "\"a\""
+                }
+              ]
+            },
+            "description": "The component used for link elements. Receives `href`, `className`, and `children`.",
+            "defaultValue": {
+              "value": "'a' as T"
+            },
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "packages/react/src/components/Pagination/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Pagination/index.tsx"
+              }
+            ]
+          },
+          "linkProps": {
+            "name": "linkProps",
+            "required": false,
+            "type": {
+              "name": "Omit<Omit<DetailedHTMLProps<AnchorHTMLAttributes<HTMLAnchorElement>, HTMLAnchorElement>, \"ref\">, \"children\" | \"href\">"
+            },
+            "description": "Additional props passed to all link elements (e.g. Next.js Link's scroll, prefetch).",
+            "defaultValue": null,
+            "parent": {
+              "name": "PaginationProps",
+              "fileName": "packages/react/src/components/Pagination/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Pagination/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "page": {
+          "name": "page",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "pageCount": {
+          "name": "pageCount",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "pageRangeDisplayed": {
+          "name": "pageRangeDisplayed",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "5 | 7",
+            "name": "enum",
+            "value": [
+              5,
+              7
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "5 | 7"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"S\" | \"M\"",
+            "name": "enum",
+            "value": [
+              "S",
+              "M"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"S\" | \"M\""
+            },
+            "defaultValue": {
+              "summary": "'M'"
+            }
+          }
+        },
+        "ariaLabelPrev": {
+          "name": "ariaLabelPrev",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Previous'"
+            }
+          }
+        },
+        "ariaLabelNext": {
+          "name": "ariaLabelNext",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Next'"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "((newPage: number) => void) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "((newPage: number) => void) | undefined"
+            }
+          }
+        },
+        "makeUrl": {
+          "name": "makeUrl",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "((page: number) => string) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "((page: number) => string) | undefined"
+            }
+          }
+        },
+        "component": {
+          "name": "component",
+          "description": "The component used for link elements. Receives `href`, `className`, and `children`.",
+          "type": {
+            "required": false,
+            "raw": "\"a\"",
+            "name": "enum",
+            "value": [
+              "a"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"a\""
+            },
+            "defaultValue": {
+              "summary": "'a' as T"
+            }
+          }
+        },
+        "linkProps": {
+          "name": "linkProps",
+          "description": "Additional props passed to all link elements (e.g. Next.js Link's scroll, prefetch).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Omit<Omit<DetailedHTMLProps<AnchorHTMLAttributes<HTMLAnchorElement>, HTMLAnchorElement>, \"ref\">, \"children\" | \"href\">"
+          },
+          "table": {
+            "type": {
+              "summary": "Omit<Omit<DetailedHTMLProps<AnchorHTMLAttributes<HTMLAnchorElement>, HTMLAnchorElement>, \"ref\">, \"children\" | \"href\">"
+            }
+          }
+        }
+      }
+    }
+  }
+}

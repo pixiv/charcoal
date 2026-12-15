@@ -1,0 +1,18 @@
+{
+  "components": {
+    "styled-readme--docs": {
+      "id": "styled-readme--docs",
+      "name": "styled-readme--docs",
+      "docs": {
+        "styled-readme--docs": {
+          "id": "styled-readme--docs",
+          "name": "Docs",
+          "path": "./packages/styled/src/README.mdx",
+          "title": "styled/README",
+          "content": "import { Meta, Story } from '@storybook/addon-docs/blocks'\n\n<Meta title=\"styled/README\" />\n\n# @charcoal-ui/styled クイックスタート\n\n[![npmバッジ](https://img.shields.io/npm/v/@charcoal-ui/styled?label=%40charcoal-ui%2Ficons&style=flat-square&logo=npm)](https://www.npmjs.com/package/@charcoal-ui/styled)\n\n## インストール\n\n```bash\nnpm install @charcoal-ui/styled\n```\n\n### yarn\n\n```bash\nyarn add @charcoal-ui/stlyed\n```\n\n### pnpm\n\n```bash\npnpm add @charcoal-ui/styled\n```\n\n### bun\n\n```bash\nbun add @charcoal-ui/styled\n```\n\n## 使い方\n\n`ThemeProvider` `TokenInjector` を使用してください。\n\n```tsx\nimport { FC, ReactNode } from 'react'\nimport { light, dark } from '@charcoal-ui/theme'\nimport {\n  TokenInjector,\n  useTheme,\n  useThemeSetter,\n  themeSelector,\n  prefersColorScheme,\n} from '@charcoal-ui/styled'\n\nconst ExampleProvider: FC<{ children: ReactNode }> = ({ children }) => {\n  const [theme] = useTheme()\n  useThemeSetter()\n  return (\n    <ThemeProvider theme={theme === 'dark' ? dark : light}>\n      <TokenInjector\n        theme={{\n          ':root': light,\n          [themeSelector('light')]: light,\n          [themeSelector('dark')]: dark,\n          [prefersColorScheme('dark')]: dark,\n        }}\n        background=\"background1\"\n      />\n      {children}\n    </ThemeProvider>\n  )\n}\n```\n",
+          "summary": "# @charcoal-ui/styled クイックスタート [![npmバッジ](https://img.shields.io/npm/v/@charcoal-ui/styled..."
+        }
+      }
+    }
+  }
+}

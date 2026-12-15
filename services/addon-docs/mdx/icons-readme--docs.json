@@ -1,0 +1,18 @@
+{
+  "components": {
+    "icons-readme--docs": {
+      "id": "icons-readme--docs",
+      "name": "icons-readme--docs",
+      "docs": {
+        "icons-readme--docs": {
+          "id": "icons-readme--docs",
+          "name": "Docs",
+          "path": "./packages/icons/src/README.mdx",
+          "title": "icons/README",
+          "content": "import { Meta, Story, Canvas } from '@storybook/addon-docs/blocks'\n\n<Meta title=\"icons/README\" />\n\n# @charcoal-ui/icons クイックスタート\n\n[![npmバッジ](https://img.shields.io/npm/v/@charcoal-ui/icons?label=%40charcoal-ui%2Ficons&style=flat-square&logo=npm)](https://www.npmjs.com/package/@charcoal-ui/icons)\n\n## インストール\n\n以下のいずれかのパッケージマネージャーを使用してインストールしてください\n\n### npm\n\n```bash\nnpm install @charcoal-ui/icons\n```\n\n### yarn\n\n```bash\nyarn add @charcoal-ui/icons\n```\n\n### pnpm\n\n```bash\npnpm add @charcoal-ui/icons\n```\n\n### bun\n\n```bash\nbun add @charcoal-ui/icons\n```\n\n## 概要\n\n`@charcoal-ui/icons` は、SVG アイコンを [Web Components](https://developer.mozilla.org/ja/docs/Web/API/Web_components) の [Custom Elements](https://developer.mozilla.org/ja/docs/Web/API/Web_components/Using_custom_elements) として利用できるライブラリです。\n\n## 使い方\n\nアプリケーションのエントリポイントで以下の 2 つを `import` します。\nStorybook の場合は `preview.(js|ts)` に書くと良いでしょう。\n\n**`@charcoal-ui/react` の [`<Icon>`](/docs/react-icon--docs) コンポーネントを利用している場合、両方の `import` は内部で自動的に行われます。**\n\n```typescript\n// Custom Element 本体の登録と型定義\nimport '@charcoal-ui/icons'\n// レイアウトシフト防止 CSS (SSR / 初期描画時にアイコンの寸法を確保する)\nimport '@charcoal-ui/icons/css/icon.css'\n```\n\nこれだけで、`<pixiv-icon>` という HTML タグが利用可能になります。\nTypeScript の型定義がグローバルにインストールされるので、JSX で `<pixiv-icon>` を書く際にも型チェックが効きます。\n\n`icon.css` の役割と、レイアウトシフト対策の詳細は [SSR Guide](/docs/icons-ssr-guide--docs) を参照してください。\n\n## 収録アイコン\n\n[PixivIcon](/docs/icons-pixivicon-pixiv-icon--docs) のページを見てください。\n\n## 各種バンドラとの組み合わせ\n\n`@charcoal-ui/icons@v2.0.0` 以前、このライブラリはアイコンを `.svg` ファイルとしてエクスポートしていました。\nしたがって、利用の際は各種バンドラで `.svg` ファイルを `import` できるように設定ファイルを変更する必要がありました。\n\n`v2.0.0` 以降、アイコンは JavaScript の文字列としてエクスポートされるようになっています。\nしたがって、`@charcoal-ui/icons` に収録されたアイコンを利用するだけなら、バンドラの設定は必要ありません。\n\nプロジェクト内の SVG ファイルをアイコンとして登録したい場合は、[必要に応じて .svg を import できるように設定してください](/docs/icons-custom-icon--docs)。\n\n## React と組み合わせて使う\n\n`@charcoal-ui/react` に `<Icon>` コンポーネントが収録されているので、基本的にはそちらを利用してください。\n\n### `@charcoal-ui/react` を使わない場合\n\nCustom Element は `className` という props を受け取ることが通常できません。\n\n> Custom elements accept `class` rather than `className`, and `for` rather than `htmlFor`.\n> [React 公式ドキュメントより](https://reactjs.org/docs/web-components.html#using-web-components-in-react)\n\nもし `styled-components` などを使っていて `className` を渡せないと困るケースでは、ラッパーコンポーネントを作ることができます。\n\n```typescript\nimport { Props as IconProps } from '@charcoal-ui/icons'\n\ninterface Props extends Omit<IconProps, 'class'> {\n  className?: string\n}\n\nexport const Icon: React.FC<Props> = ({ className, ...props }) => (\n  <pixiv-icon class={className} {...props} />\n)\n```\n",
+          "summary": "# @charcoal-ui/icons クイックスタート [![npmバッジ](https://img.shields.io/npm/v/@charcoal-ui/icons?l..."
+        }
+      }
+    }
+  }
+}

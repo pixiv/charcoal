@@ -1,0 +1,91 @@
+{
+  "components": {
+    "react-sandbox-leftmenu": {
+      "id": "react-sandbox-leftmenu",
+      "path": "./packages/react-sandbox/src/components/LeftMenu/index.story.tsx",
+      "name": "LeftMenu",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "LeftMenu",
+        "exportName": "default",
+        "filePath": "packages/react-sandbox/src/components/LeftMenu/index.tsx",
+        "props": {
+          "links": {
+            "name": "links",
+            "required": true,
+            "type": {
+              "name": "readonly { text: string; to: string; id: string; }[]",
+              "element": {
+                "name": "{ text: string; to: string; id: string; }"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/react-sandbox/src/components/LeftMenu/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "packages/react-sandbox/src/components/LeftMenu/index.tsx"
+              }
+            ]
+          },
+          "active": {
+            "name": "active",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/react-sandbox/src/components/LeftMenu/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "packages/react-sandbox/src/components/LeftMenu/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "links": {
+          "name": "links",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "readonly { text: string; to: string; id: string; }[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "{ text: string; to: string; id: string; }"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly { text: string; to: string; id: string; }[]"
+            }
+          }
+        },
+        "active": {
+          "name": "active",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

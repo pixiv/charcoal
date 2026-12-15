@@ -1,0 +1,21 @@
+{
+  "components": {
+    "react-sandbox-layout": {
+      "id": "react-sandbox-layout",
+      "name": "Layout",
+      "path": "./packages/react-sandbox/src/components/Layout/index.story.tsx",
+      "import": "import { Layout } from '@charcoal-ui/react-sandbox';",
+      "stories": {
+        "react-sandbox-layout--default": {
+          "id": "react-sandbox-layout--default",
+          "name": "Default",
+          "snippet": "const Default = (props) => {\n  return (\n    <Layout {...props} menu={<>menu</>} header={<>header</>}>\n      children\n    </Layout>\n  )\n};",
+          "template": [
+            "const Default = (props) => {\n  return (\n    <Layout {...props} menu={<>menu</>} header={<>header</>}>\n      children\n    </Layout>\n  )\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

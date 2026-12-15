@@ -1,0 +1,21 @@
+{
+  "components": {
+    "react-sandbox-leftmenu": {
+      "id": "react-sandbox-leftmenu",
+      "name": "LeftMenu",
+      "path": "./packages/react-sandbox/src/components/LeftMenu/index.story.tsx",
+      "import": "import { LeftMenu } from '@charcoal-ui/react-sandbox';",
+      "stories": {
+        "react-sandbox-leftmenu--default": {
+          "id": "react-sandbox-leftmenu--default",
+          "name": "Default",
+          "snippet": "const Default = (props) => {\n  return (\n    <LeftMenu {...props} links={links} active=\"1\">\n      children\n    </LeftMenu>\n  )\n};",
+          "template": [
+            "const Default = (props) => {\n  return (\n    <LeftMenu {...props} links={links} active=\"1\">\n      children\n    </LeftMenu>\n  )\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

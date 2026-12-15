@@ -1,0 +1,433 @@
+{
+  "components": {
+    "react-sandbox-carousel": {
+      "id": "react-sandbox-carousel",
+      "path": "./packages/react-sandbox/src/components/Carousel/index.story.tsx",
+      "name": "Carousel",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Carousel",
+        "exportName": "default",
+        "filePath": "packages/react-sandbox/src/components/Carousel/index.tsx",
+        "props": {
+          "buttonOffset": {
+            "name": "buttonOffset",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "CarouselBaseAppearanceProps",
+              "fileName": "packages/react-sandbox/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CarouselBaseAppearanceProps",
+                "fileName": "packages/react-sandbox/src/components/Carousel/index.tsx"
+              }
+            ]
+          },
+          "buttonPadding": {
+            "name": "buttonPadding",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "16"
+            },
+            "parent": {
+              "name": "CarouselBaseAppearanceProps",
+              "fileName": "packages/react-sandbox/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CarouselBaseAppearanceProps",
+                "fileName": "packages/react-sandbox/src/components/Carousel/index.tsx"
+              }
+            ]
+          },
+          "bottomOffset": {
+            "name": "bottomOffset",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "CarouselBaseAppearanceProps",
+              "fileName": "packages/react-sandbox/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CarouselBaseAppearanceProps",
+                "fileName": "packages/react-sandbox/src/components/Carousel/index.tsx"
+              }
+            ]
+          },
+          "defaultScroll": {
+            "name": "defaultScroll",
+            "required": false,
+            "type": {
+              "name": "ScrollProps"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "{}"
+            },
+            "parent": {
+              "name": "CarouselBaseAppearanceProps",
+              "fileName": "packages/react-sandbox/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CarouselBaseAppearanceProps",
+                "fileName": "packages/react-sandbox/src/components/Carousel/index.tsx"
+              }
+            ]
+          },
+          "hasGradient": {
+            "name": "hasGradient",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CarouselGradientProps",
+              "fileName": "packages/react-sandbox/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react-sandbox/src/components/Carousel/index.tsx"
+              }
+            ]
+          },
+          "onScroll": {
+            "name": "onScroll",
+            "required": false,
+            "type": {
+              "name": "(left: number) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/react-sandbox/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react-sandbox/src/components/Carousel/index.tsx"
+              }
+            ]
+          },
+          "onResize": {
+            "name": "onResize",
+            "required": false,
+            "type": {
+              "name": "(width: number) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/react-sandbox/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react-sandbox/src/components/Carousel/index.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/react-sandbox/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react-sandbox/src/components/Carousel/index.tsx"
+              }
+            ]
+          },
+          "centerItems": {
+            "name": "centerItems",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/react-sandbox/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react-sandbox/src/components/Carousel/index.tsx"
+              }
+            ]
+          },
+          "onScrollStateChange": {
+            "name": "onScrollStateChange",
+            "required": false,
+            "type": {
+              "name": "(canScroll: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/react-sandbox/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react-sandbox/src/components/Carousel/index.tsx"
+              }
+            ]
+          },
+          "scrollAmountCoef": {
+            "name": "scrollAmountCoef",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "0.75"
+            },
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/react-sandbox/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react-sandbox/src/components/Carousel/index.tsx"
+              }
+            ]
+          },
+          "fadeInGradient": {
+            "name": "fadeInGradient",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CarouselGradientProps",
+              "fileName": "packages/react-sandbox/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react-sandbox/src/components/Carousel/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "buttonOffset": {
+          "name": "buttonOffset",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "buttonPadding": {
+          "name": "buttonPadding",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "16"
+            }
+          }
+        },
+        "bottomOffset": {
+          "name": "bottomOffset",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "defaultScroll": {
+          "name": "defaultScroll",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ScrollProps"
+          },
+          "table": {
+            "type": {
+              "summary": "ScrollProps"
+            },
+            "defaultValue": {
+              "summary": "{  }"
+            }
+          }
+        },
+        "hasGradient": {
+          "name": "hasGradient",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onScroll": {
+          "name": "onScroll",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(left: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(left: number) => void"
+            }
+          }
+        },
+        "onResize": {
+          "name": "onResize",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(width: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(width: number) => void"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "centerItems": {
+          "name": "centerItems",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onScrollStateChange": {
+          "name": "onScrollStateChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(canScroll: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(canScroll: boolean) => void"
+            }
+          }
+        },
+        "scrollAmountCoef": {
+          "name": "scrollAmountCoef",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0.75"
+            }
+          }
+        },
+        "fadeInGradient": {
+          "name": "fadeInGradient",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

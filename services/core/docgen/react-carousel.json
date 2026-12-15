@@ -1,0 +1,701 @@
+{
+  "components": {
+    "react-carousel": {
+      "id": "react-carousel",
+      "path": "./packages/react/src/components/Carousel/index.story.tsx",
+      "name": "Carousel",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Carousel",
+        "exportName": "default",
+        "filePath": "packages/react/src/components/Carousel/index.tsx",
+        "props": {
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "packages/react/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Carousel/index.tsx"
+              }
+            ]
+          },
+          "hasGradient": {
+            "name": "hasGradient",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "packages/react/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Carousel/index.tsx"
+              }
+            ]
+          },
+          "fullWidth": {
+            "name": "fullWidth",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "packages/react/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Carousel/index.tsx"
+              }
+            ]
+          },
+          "navigationButtons": {
+            "name": "navigationButtons",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "packages/react/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Carousel/index.tsx"
+              }
+            ]
+          },
+          "indicator": {
+            "name": "indicator",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "packages/react/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Carousel/index.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"S\" | \"M\"",
+              "value": [
+                {
+                  "value": "\"S\""
+                },
+                {
+                  "value": "\"M\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'M'"
+            },
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "packages/react/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Carousel/index.tsx"
+              }
+            ]
+          },
+          "scrollStep": {
+            "name": "scrollStep",
+            "required": false,
+            "type": {
+              "name": "ScrollStep | undefined"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "0.75"
+            },
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "packages/react/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Carousel/index.tsx"
+              }
+            ]
+          },
+          "scrollSnap": {
+            "name": "scrollSnap",
+            "required": false,
+            "type": {
+              "name": "Readonly<{ type?: ScrollSnapType | undefined; align?: ScrollSnapAlign | undefined; }>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "packages/react/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Carousel/index.tsx"
+              }
+            ]
+          },
+          "onScroll": {
+            "name": "onScroll",
+            "required": false,
+            "type": {
+              "name": "(left: number) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "packages/react/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Carousel/index.tsx"
+              }
+            ]
+          },
+          "onResize": {
+            "name": "onResize",
+            "required": false,
+            "type": {
+              "name": "(width: number) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "packages/react/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Carousel/index.tsx"
+              }
+            ]
+          },
+          "onScrollStateChange": {
+            "name": "onScrollStateChange",
+            "required": false,
+            "type": {
+              "name": "(canScroll: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "packages/react/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Carousel/index.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(e: Readonly<{ index: number; source: CarouselChangeSource; }>) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "packages/react/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Carousel/index.tsx"
+              }
+            ]
+          },
+          "autoplay": {
+            "name": "autoplay",
+            "required": false,
+            "type": {
+              "name": "boolean | Readonly<{ interval?: number | undefined; pauseOnHover?: boolean | undefined; }> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "packages/react/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Carousel/index.tsx"
+              }
+            ]
+          },
+          "gap": {
+            "name": "gap",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "packages/react/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Carousel/index.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "packages/react/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Carousel/index.tsx"
+              }
+            ]
+          },
+          "key": {
+            "name": "key",
+            "required": false,
+            "type": {
+              "name": "Key | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Attributes",
+              "fileName": "node_modules/.pnpm/@types+react@18.3.20/node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Attributes",
+                "fileName": "node_modules/.pnpm/@types+react@18.3.20/node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "loop": {
+            "name": "loop",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CarouselLoopProps",
+              "fileName": "packages/react/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Carousel/index.tsx"
+              }
+            ]
+          },
+          "defaultScroll": {
+            "name": "defaultScroll",
+            "required": false,
+            "type": {
+              "name": "Readonly<{ align?: ScrollAlign | undefined; offset?: number | undefined; }>"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "{}"
+            },
+            "parent": {
+              "name": "CarouselLoopProps",
+              "fileName": "packages/react/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Carousel/index.tsx"
+              }
+            ]
+          },
+          "centerItem": {
+            "name": "centerItem",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CarouselLoopProps",
+              "fileName": "packages/react/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Carousel/index.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "((instance: CarouselHandlerRef | null) => void) | RefObject<CarouselHandlerRef> | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PropsWithRef",
+              "fileName": "node_modules/.pnpm/@types+react@18.3.20/node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/.pnpm/@types+react@18.3.20/node_modules/@types/react/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "hasGradient": {
+          "name": "hasGradient",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "fullWidth": {
+          "name": "fullWidth",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "navigationButtons": {
+          "name": "navigationButtons",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "indicator": {
+          "name": "indicator",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"S\" | \"M\"",
+            "name": "enum",
+            "value": [
+              "S",
+              "M"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"S\" | \"M\""
+            },
+            "defaultValue": {
+              "summary": "'M'"
+            }
+          }
+        },
+        "scrollStep": {
+          "name": "scrollStep",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ScrollStep | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ScrollStep | undefined"
+            },
+            "defaultValue": {
+              "summary": "0.75"
+            }
+          }
+        },
+        "scrollSnap": {
+          "name": "scrollSnap",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Readonly<{ type?: ScrollSnapType | undefined; align?: ScrollSnapAlign | undefined; }>"
+          },
+          "table": {
+            "type": {
+              "summary": "Readonly<{ type?: ScrollSnapType | undefined; align?: ScrollSnapAlign | undefined; }>"
+            }
+          }
+        },
+        "onScroll": {
+          "name": "onScroll",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(left: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(left: number) => void"
+            }
+          }
+        },
+        "onResize": {
+          "name": "onResize",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(width: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(width: number) => void"
+            }
+          }
+        },
+        "onScrollStateChange": {
+          "name": "onScrollStateChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(canScroll: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(canScroll: boolean) => void"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: Readonly<{ index: number; source: CarouselChangeSource; }>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: Readonly<{ index: number; source: CarouselChangeSource; }>) => void"
+            }
+          }
+        },
+        "autoplay": {
+          "name": "autoplay",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | Readonly<{ interval?: number | undefined; pauseOnHover?: boolean | undefined; }> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | Readonly<{ interval?: number | undefined; pauseOnHover?: boolean | undefined; }> | undefined"
+            }
+          }
+        },
+        "gap": {
+          "name": "gap",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "loop": {
+          "name": "loop",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "defaultScroll": {
+          "name": "defaultScroll",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Readonly<{ align?: ScrollAlign | undefined; offset?: number | undefined; }>"
+          },
+          "table": {
+            "type": {
+              "summary": "Readonly<{ align?: ScrollAlign | undefined; offset?: number | undefined; }>"
+            },
+            "defaultValue": {
+              "summary": "{  }"
+            }
+          }
+        },
+        "centerItem": {
+          "name": "centerItem",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "ref": {
+          "name": "ref",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "((instance: CarouselHandlerRef | null) => void) | RefObject<CarouselHandlerRef> | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "((instance: CarouselHandlerRef | null) => void) | RefObject<CarouselHandlerRef> | null | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

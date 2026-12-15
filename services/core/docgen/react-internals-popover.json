@@ -1,0 +1,221 @@
+{
+  "components": {
+    "react-internals-popover": {
+      "id": "react-internals-popover",
+      "path": "./packages/react/src/components/DropdownSelector/Popover/index.story.tsx",
+      "name": "Popover",
+      "description": "画面の全面に動的に開くことができるコンテナ要素\n外の要素をクリックしたり、内部からフォーカスを移動した場合に自動的に閉じる\n\ntriggerRefの付近に画面内に収まるように表示される",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Popover",
+        "exportName": "default",
+        "filePath": "packages/react/src/components/DropdownSelector/Popover/index.tsx",
+        "props": {
+          "isOpen": {
+            "name": "isOpen",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "packages/react/src/components/DropdownSelector/Popover/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/DropdownSelector/Popover/index.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "packages/react/src/components/DropdownSelector/Popover/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/DropdownSelector/Popover/index.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "packages/react/src/components/DropdownSelector/Popover/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/DropdownSelector/Popover/index.tsx"
+              }
+            ]
+          },
+          "triggerRef": {
+            "name": "triggerRef",
+            "required": true,
+            "type": {
+              "name": "RefObject<Element | null>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "packages/react/src/components/DropdownSelector/Popover/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/DropdownSelector/Popover/index.tsx"
+              }
+            ]
+          },
+          "popoverRef": {
+            "name": "popoverRef",
+            "required": false,
+            "type": {
+              "name": "RefObject<HTMLDivElement | null>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "packages/react/src/components/DropdownSelector/Popover/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/DropdownSelector/Popover/index.tsx"
+              }
+            ]
+          },
+          "inertWorkaround": {
+            "name": "inertWorkaround",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "A tmp workaround for react-aria above 3.27.3 setting overlay element to inert and causing background to be clickable.\nThis may become default at next major.\nhttps://github.com/adobe/react-spectrum/pull/8796\nhttps://github.com/adobe/react-spectrum/issues/8784",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "packages/react/src/components/DropdownSelector/Popover/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/DropdownSelector/Popover/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "isOpen": {
+          "name": "isOpen",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "triggerRef": {
+          "name": "triggerRef",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "RefObject<Element | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "RefObject<Element | null>"
+            }
+          }
+        },
+        "popoverRef": {
+          "name": "popoverRef",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RefObject<HTMLDivElement | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "RefObject<HTMLDivElement | null>"
+            }
+          }
+        },
+        "inertWorkaround": {
+          "name": "inertWorkaround",
+          "description": "A tmp workaround for react-aria above 3.27.3 setting overlay element to inert and causing background to be clickable.\nThis may become default at next major.\nhttps://github.com/adobe/react-spectrum/pull/8796\nhttps://github.com/adobe/react-spectrum/issues/8784",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

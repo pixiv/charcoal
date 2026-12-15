@@ -1,0 +1,227 @@
+{
+  "components": {
+    "react-modal": {
+      "id": "react-modal",
+      "name": "Modal",
+      "path": "./packages/react/src/components/Modal/index.story.tsx",
+      "import": "import {\n  Button,\n  Checkbox,\n  DropdownMenuItem,\n  DropdownSelector,\n  Modal,\n  ModalAlign,\n  ModalBody,\n  ModalButtons,\n  ModalDismissButton,\n  ModalHeader,\n  TextField,\n} from '@charcoal-ui/react';\nimport { OverlayProvider } from 'react-aria';",
+      "stories": {
+        "react-modal--default": {
+          "id": "react-modal--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const state = useOverlayTriggerState({ defaultOpen })\n  return (\n    // Application must be wrapped in an OverlayProvider so that it can be\n    // hidden from screen readers when a modal opens.\n    <OverlayProvider>\n      <Button onClick={() => state.open()}>Open Modal</Button>\n      <M\n        title=\"react/Title\"\n        isDismissable\n        isOpen={state.isOpen}\n        onClose={() => state.close()}\n      />\n    </OverlayProvider>\n  )\n};",
+          "template": [
+            "const Default = () => {\n  const state = useOverlayTriggerState({ defaultOpen })\n  return (\n    // Application must be wrapped in an OverlayProvider so that it can be\n    // hidden from screen readers when a modal opens.\n    <OverlayProvider>\n      <Button onClick={() => state.open()}>Open Modal</Button>\n      <M",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n        title=\"react/Title\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isDismissable",
+                "isOpen",
+                "onClose",
+                "title"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        isDismissable\n        isOpen={state.isOpen}\n        onClose={() => state.close()}\n      />\n    </OverlayProvider>\n  )\n};"
+          ]
+        },
+        "react-modal--token-v-2": {
+          "id": "react-modal--token-v-2",
+          "name": "Token V 2",
+          "snippet": "const TokenV2 = () => {\n  const state = useOverlayTriggerState({ defaultOpen: true })\n  return (\n    <OverlayProvider>\n      <Button onClick={() => state.open()}>Open Modal</Button>\n      <M\n        title=\"react/Title\"\n        isDismissable\n        isOpen={state.isOpen}\n        onClose={() => state.close()}\n      />\n    </OverlayProvider>\n  )\n};",
+          "template": [
+            "const TokenV2 = () => {\n  const state = useOverlayTriggerState({ defaultOpen: true })\n  return (\n    <OverlayProvider>\n      <Button onClick={() => state.open()}>Open Modal</Button>\n      <M",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n        title=\"react/Title\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isDismissable",
+                "isOpen",
+                "onClose",
+                "title"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        isDismissable\n        isOpen={state.isOpen}\n        onClose={() => state.close()}\n      />\n    </OverlayProvider>\n  )\n};"
+          ]
+        },
+        "react-modal--full-bottom-sheet": {
+          "id": "react-modal--full-bottom-sheet",
+          "name": "Full Bottom Sheet",
+          "snippet": "const FullBottomSheet = () => {\n  const state = useOverlayTriggerState({ defaultOpen })\n  return (\n    // Application must be wrapped in an OverlayProvider so that it can be\n    // hidden from screen readers when a modal opens.\n    <OverlayProvider>\n      <Button onClick={() => state.open()}>Open Modal</Button>\n      <Modal\n        title=\"react/Title\" bottomSheet=\"full\"\n        isDismissable\n        isOpen={state.isOpen}\n        onClose={() => state.close()}\n      >\n        <ModalHeader />\n        <ModalBody>\n          <ModalVStack>\n            <StyledModalText>\n              Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod\n              placeat tenetur, necessitatibus laudantium cumque exercitationem\n              provident. Quaerat iure enim, eveniet dolores earum odio quo\n              possimus fugiat aspernatur, numquam, commodi repellat.\n            </StyledModalText>\n            <ModalAlign>\n              <TextField showLabel label=\"Name\" placeholder=\"Nagisa\" />\n            </ModalAlign>\n            <ModalAlign>\n              <TextField showLabel label=\"Country\" placeholder=\"Tokyo\" />\n            </ModalAlign>\n          </ModalVStack>\n          <ModalButtons>\n            <Button variant=\"Primary\" onClick={() => state.close()} fullWidth>\n              Apply\n            </Button>\n            <Button onClick={() => state.close()} fullWidth>\n              Cancel\n            </Button>\n          </ModalButtons>\n        </ModalBody>\n      </Modal>\n    </OverlayProvider>\n  )\n};",
+          "template": [
+            "const FullBottomSheet = () => {\n  const state = useOverlayTriggerState({ defaultOpen })\n  return (\n    // Application must be wrapped in an OverlayProvider so that it can be\n    // hidden from screen readers when a modal opens.\n    <OverlayProvider>\n      <Button onClick={() => state.open()}>Open Modal</Button>\n      <Modal",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n        title=\"react/Title\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "bottomSheet",
+              "text": " bottomSheet=\"full\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isDismissable",
+                "isOpen",
+                "onClose",
+                "title",
+                "bottomSheet",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        isDismissable\n        isOpen={state.isOpen}\n        onClose={() => state.close()}\n      >\n        <ModalHeader />\n        <ModalBody>\n          <ModalVStack>\n            <StyledModalText>\n              Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod\n              placeat tenetur, necessitatibus laudantium cumque exercitationem\n              provident. Quaerat iure enim, eveniet dolores earum odio quo\n              possimus fugiat aspernatur, numquam, commodi repellat.\n            </StyledModalText>\n            <ModalAlign>\n              <TextField showLabel label=\"Name\" placeholder=\"Nagisa\" />\n            </ModalAlign>\n            <ModalAlign>\n              <TextField showLabel label=\"Country\" placeholder=\"Tokyo\" />\n            </ModalAlign>\n          </ModalVStack>\n          <ModalButtons>\n            <Button variant=\"Primary\" onClick={() => state.close()} fullWidth>\n              Apply\n            </Button>\n            <Button onClick={() => state.close()} fullWidth>\n              Cancel\n            </Button>\n          </ModalButtons>\n        </ModalBody>\n      </Modal>\n    </OverlayProvider>\n  )\n};"
+          ]
+        },
+        "react-modal--bottom-sheet": {
+          "id": "react-modal--bottom-sheet",
+          "name": "Bottom Sheet",
+          "snippet": "const BottomSheet = () => {\n  const state = useOverlayTriggerState({ defaultOpen })\n  return (\n    // Application must be wrapped in an OverlayProvider so that it can be\n    // hidden from screen readers when a modal opens.\n    <OverlayProvider>\n      <Button onClick={() => state.open()}>Open Modal</Button>\n      <Modal\n        title=\"react/Title\"\n        isOpen={state.isOpen}\n        onClose={() => state.close()}\n        bottomSheet\n        isDismissable\n      >\n        <ModalHeader />\n        <ModalBody>\n          <ModalVStack>\n            <StyledModalText>\n              Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod\n              placeat tenetur, necessitatibus laudantium cumque exercitationem\n              provident. Quaerat iure enim, eveniet dolores earum odio quo\n              possimus fugiat aspernatur, numquam, commodi repellat.\n            </StyledModalText>\n          </ModalVStack>\n          <ModalButtons>\n            <Checkbox checked>test checkbox</Checkbox>\n            <Button variant=\"Danger\" onClick={() => state.close()} fullWidth>\n              削除する\n            </Button>\n            <ModalDismissButton>キャンセル</ModalDismissButton>\n          </ModalButtons>\n        </ModalBody>\n      </Modal>\n    </OverlayProvider>\n  )\n};",
+          "template": [
+            "const BottomSheet = () => {\n  const state = useOverlayTriggerState({ defaultOpen })\n  return (\n    // Application must be wrapped in an OverlayProvider so that it can be\n    // hidden from screen readers when a modal opens.\n    <OverlayProvider>\n      <Button onClick={() => state.open()}>Open Modal</Button>\n      <Modal",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n        title=\"react/Title\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onClose",
+                "bottomSheet",
+                "isDismissable",
+                "title",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        isOpen={state.isOpen}\n        onClose={() => state.close()}\n        bottomSheet\n        isDismissable\n      >\n        <ModalHeader />\n        <ModalBody>\n          <ModalVStack>\n            <StyledModalText>\n              Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod\n              placeat tenetur, necessitatibus laudantium cumque exercitationem\n              provident. Quaerat iure enim, eveniet dolores earum odio quo\n              possimus fugiat aspernatur, numquam, commodi repellat.\n            </StyledModalText>\n          </ModalVStack>\n          <ModalButtons>\n            <Checkbox checked>test checkbox</Checkbox>\n            <Button variant=\"Danger\" onClick={() => state.close()} fullWidth>\n              削除する\n            </Button>\n            <ModalDismissButton>キャンセル</ModalDismissButton>\n          </ModalButtons>\n        </ModalBody>\n      </Modal>\n    </OverlayProvider>\n  )\n};"
+          ]
+        },
+        "react-modal--not-dismmissable-story": {
+          "id": "react-modal--not-dismmissable-story",
+          "name": "Not Dismmissable Story",
+          "snippet": "const NotDismmissableStory = () => {\n  const state = useOverlayTriggerState({ defaultOpen })\n  return (\n    <OverlayProvider>\n      <Button onClick={() => state.open()}>Open Modal</Button>\n\n      <Modal\n        title=\"react/Title\"\n        isOpen={state.isOpen}\n        onClose={() => state.close()}\n      >\n        <ModalHeader />\n        <ModalBody>\n          <ModalVStack>\n            <StyledModalText>\n              Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod\n              placeat tenetur, necessitatibus laudantium cumque exercitationem\n              provident. Quaerat iure enim, eveniet dolores earum odio quo\n              possimus fugiat aspernatur, numquam, commodi repellat.\n            </StyledModalText>\n          </ModalVStack>\n          <ModalButtons>\n            <Button variant=\"Primary\" onClick={() => state.close()} fullWidth>\n              OK\n            </Button>\n          </ModalButtons>\n        </ModalBody>\n      </Modal>\n    </OverlayProvider>\n  )\n};",
+          "template": [
+            "const NotDismmissableStory = () => {\n  const state = useOverlayTriggerState({ defaultOpen })\n  return (\n    <OverlayProvider>\n      <Button onClick={() => state.open()}>Open Modal</Button>\n\n      <Modal",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n        title=\"react/Title\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onClose",
+                "title",
+                "children"
+              ],
+              "separator": "\n        ",
+              "text": "",
+              "space": "\n        "
+            },
+            "\n        isOpen={state.isOpen}\n        onClose={() => state.close()}\n      >\n        <ModalHeader />\n        <ModalBody>\n          <ModalVStack>\n            <StyledModalText>\n              Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod\n              placeat tenetur, necessitatibus laudantium cumque exercitationem\n              provident. Quaerat iure enim, eveniet dolores earum odio quo\n              possimus fugiat aspernatur, numquam, commodi repellat.\n            </StyledModalText>\n          </ModalVStack>\n          <ModalButtons>\n            <Button variant=\"Primary\" onClick={() => state.close()} fullWidth>\n              OK\n            </Button>\n          </ModalButtons>\n        </ModalBody>\n      </Modal>\n    </OverlayProvider>\n  )\n};"
+          ]
+        },
+        "react-modal--background-scroll": {
+          "id": "react-modal--background-scroll",
+          "name": "Background Scroll",
+          "snippet": "const BackgroundScroll = () => {\n  const state = useOverlayTriggerState({ defaultOpen })\n  return (\n    <OverlayProvider>\n      <div\n        style={{\n          height: 1024,\n        }}\n      >\n        <Button onClick={() => state.open()}>Open Modal</Button>\n      </div>\n      <M\n        title=\"react/Title\"\n        isDismissable\n        isOpen={state.isOpen}\n        onClose={() => state.close()}\n      />\n    </OverlayProvider>\n  )\n};",
+          "template": [
+            "const BackgroundScroll = () => {\n  const state = useOverlayTriggerState({ defaultOpen })\n  return (\n    <OverlayProvider>\n      <div\n        style={{\n          height: 1024,\n        }}\n      >\n        <Button onClick={() => state.open()}>Open Modal</Button>\n      </div>\n      <M",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n        title=\"react/Title\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isDismissable",
+                "isOpen",
+                "onClose",
+                "title"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        isDismissable\n        isOpen={state.isOpen}\n        onClose={() => state.close()}\n      />\n    </OverlayProvider>\n  )\n};"
+          ]
+        },
+        "react-modal--scroll-inside": {
+          "id": "react-modal--scroll-inside",
+          "name": "Scroll Inside",
+          "snippet": "const ScrollInside = () => {\n  const state = useOverlayTriggerState({ defaultOpen })\n  return (\n    <OverlayProvider>\n      <Button onClick={() => state.open()}>Open Modal</Button>\n      <Modal\n        title=\"react/Title\" scroll=\"inside\"\n        isDismissable\n        isOpen={state.isOpen}\n        onClose={() => state.close()}\n      >\n        <ModalHeader />\n        <ModalBody>\n          <ModalVStack>\n            {Array.from({ length: 12 }, (_, i) => (\n              <StyledModalText key={i}>\n                {i + 1}. Lorem ipsum dolor sit amet consectetur adipisicing\n                elit. Quod placeat tenetur, necessitatibus laudantium cumque\n                exercitationem provident. Quaerat iure enim, eveniet dolores\n                earum odio quo possimus fugiat aspernatur, numquam, commodi\n                repellat.\n              </StyledModalText>\n            ))}\n          </ModalVStack>\n        </ModalBody>\n        <ModalButtons>\n          <Button variant=\"Primary\" onClick={() => state.close()} fullWidth>\n            Apply\n          </Button>\n          <ModalDismissButton>Cancel</ModalDismissButton>\n        </ModalButtons>\n      </Modal>\n    </OverlayProvider>\n  )\n};",
+          "template": [
+            "const ScrollInside = () => {\n  const state = useOverlayTriggerState({ defaultOpen })\n  return (\n    <OverlayProvider>\n      <Button onClick={() => state.open()}>Open Modal</Button>\n      <Modal",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n        title=\"react/Title\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "scroll",
+              "text": " scroll=\"inside\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isDismissable",
+                "isOpen",
+                "onClose",
+                "title",
+                "scroll",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        isDismissable\n        isOpen={state.isOpen}\n        onClose={() => state.close()}\n      >\n        <ModalHeader />\n        <ModalBody>\n          <ModalVStack>\n            {Array.from({ length: 12 }, (_, i) => (\n              <StyledModalText key={i}>\n                {i + 1}. Lorem ipsum dolor sit amet consectetur adipisicing\n                elit. Quod placeat tenetur, necessitatibus laudantium cumque\n                exercitationem provident. Quaerat iure enim, eveniet dolores\n                earum odio quo possimus fugiat aspernatur, numquam, commodi\n                repellat.\n              </StyledModalText>\n            ))}\n          </ModalVStack>\n        </ModalBody>\n        <ModalButtons>\n          <Button variant=\"Primary\" onClick={() => state.close()} fullWidth>\n            Apply\n          </Button>\n          <ModalDismissButton>Cancel</ModalDismissButton>\n        </ModalButtons>\n      </Modal>\n    </OverlayProvider>\n  )\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

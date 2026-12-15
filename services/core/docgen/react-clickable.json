@@ -1,0 +1,94 @@
+{
+  "components": {
+    "react-clickable": {
+      "id": "react-clickable",
+      "path": "./packages/react/src/components/Clickable/index.story.tsx",
+      "name": "Clickable",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Clickable",
+        "exportName": "default",
+        "filePath": "packages/react/src/components/Clickable/index.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ClickableProps",
+              "fileName": "packages/react/src/components/Clickable/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Clickable/index.tsx"
+              }
+            ]
+          },
+          "component": {
+            "name": "component",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"button\"",
+              "value": [
+                {
+                  "value": "\"button\""
+                }
+              ]
+            },
+            "description": "The component used for root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ClickableProps",
+              "fileName": "packages/react/src/components/Clickable/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Clickable/index.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "component": {
+          "name": "component",
+          "description": "The component used for root element.",
+          "type": {
+            "required": false,
+            "raw": "\"button\"",
+            "name": "enum",
+            "value": [
+              "button"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"button\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

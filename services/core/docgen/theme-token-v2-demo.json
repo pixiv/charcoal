@@ -1,0 +1,17 @@
+{
+  "components": {
+    "theme-token-v2-demo": {
+      "id": "theme-token-v2-demo",
+      "path": "./packages/react/docs/TokenV2Demo.story.tsx",
+      "name": "TokenV2Styled",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TokenV2Styled",
+        "exportName": "default",
+        "filePath": "packages/react/docs/TokenV2DemoStyled.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

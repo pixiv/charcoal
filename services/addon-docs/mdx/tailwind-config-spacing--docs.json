@@ -1,0 +1,18 @@
+{
+  "components": {
+    "tailwind-config-spacing--docs": {
+      "id": "tailwind-config-spacing--docs",
+      "name": "tailwind-config-spacing--docs",
+      "docs": {
+        "tailwind-config-spacing--docs": {
+          "id": "tailwind-config-spacing--docs",
+          "name": "Docs",
+          "path": "./packages/tailwind-config/src/docs/spacing/index.mdx",
+          "title": "tailwind-config/Spacing",
+          "content": "import { Meta, Story } from '@storybook/addon-docs/blocks'\nimport { Unstyled } from '@storybook/addon-docs/blocks'\nimport { Spacing } from '.'\n\n<Meta title=\"tailwind-config/Spacing\" component={[Spacing]} />\n\n# Spacing\n\n<br />\n\n<Unstyled>\n  <Spacing />\n</Unstyled>\n",
+          "summary": "# Spacing"
+        }
+      }
+    }
+  }
+}

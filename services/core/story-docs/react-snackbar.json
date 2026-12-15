@@ -1,0 +1,387 @@
+{
+  "components": {
+    "react-snackbar": {
+      "id": "react-snackbar",
+      "name": "SnackbarDemo",
+      "path": "./packages/react/src/components/Notification/Snackbar/index.story.tsx",
+      "import": "import { Button } from '@charcoal-ui/react';",
+      "stories": {
+        "react-snackbar--default": {
+          "id": "react-snackbar--default",
+          "name": "Default",
+          "snippet": "const Default = () => <SnackbarDemo\n  message=\"保存しました\"\n  position=\"bottom\"\n  duration={5000}\n  order=\"queue\"\n  dim={false}\n  zIndex={20}\n/>;",
+          "template": [
+            "const Default = () => <SnackbarDemo",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": "\n  message=\"保存しました\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": "\n  position=\"bottom\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "duration",
+              "text": "\n  duration={5000}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "order",
+              "text": "\n  order=\"queue\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "dim",
+              "text": "\n  dim={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "zIndex",
+              "text": "\n  zIndex={20}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "position",
+                "duration",
+                "order",
+                "dim",
+                "zIndex"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "react-snackbar--long-message": {
+          "id": "react-snackbar--long-message",
+          "name": "Long Message",
+          "snippet": "const LongMessage = () => <SnackbarDemo\n  message=\"保存した内容はすべての端末に同期され、あとから設定画面で変更できます。長いメッセージは2行を超えると省略されます\"\n  position=\"bottom\"\n  duration={5000}\n  order=\"queue\"\n  dim={false}\n  zIndex={20}\n/>;",
+          "template": [
+            "const LongMessage = () => <SnackbarDemo",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": "\n  message=\"保存した内容はすべての端末に同期され、あとから設定画面で変更できます。長いメッセージは2行を超えると省略されます\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": "\n  position=\"bottom\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "duration",
+              "text": "\n  duration={5000}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "order",
+              "text": "\n  order=\"queue\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "dim",
+              "text": "\n  dim={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "zIndex",
+              "text": "\n  zIndex={20}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "position",
+                "duration",
+                "order",
+                "dim",
+                "zIndex"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "react-snackbar--with-line-break": {
+          "id": "react-snackbar--with-line-break",
+          "name": "With Line Break",
+          "snippet": "const WithLineBreak = () => <SnackbarDemo\n  message={<>\n    保存に失敗しました\n    <br />\n    通信環境を確認してください\n  </>}\n  position=\"bottom\"\n  duration={5000}\n  order=\"queue\"\n  dim={false}\n  zIndex={20}\n/>;",
+          "template": [
+            "const WithLineBreak = () => <SnackbarDemo",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": "\n  message={<>\n    保存に失敗しました\n    <br />\n    通信環境を確認してください\n  </>}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": "\n  position=\"bottom\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "duration",
+              "text": "\n  duration={5000}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "order",
+              "text": "\n  order=\"queue\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "dim",
+              "text": "\n  dim={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "zIndex",
+              "text": "\n  zIndex={20}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "position",
+                "duration",
+                "order",
+                "dim",
+                "zIndex"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "react-snackbar--with-action": {
+          "id": "react-snackbar--with-action",
+          "name": "With Action",
+          "snippet": "const WithAction = () => <SnackbarDemo\n  message=\"保存しました\"\n  position=\"bottom\"\n  duration={5000}\n  order=\"queue\"\n  dim={false}\n  zIndex={20}\n  actionChildren=\"取り消す\"\n/>;",
+          "template": [
+            "const WithAction = () => <SnackbarDemo",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": "\n  message=\"保存しました\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": "\n  position=\"bottom\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "duration",
+              "text": "\n  duration={5000}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "order",
+              "text": "\n  order=\"queue\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "dim",
+              "text": "\n  dim={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "zIndex",
+              "text": "\n  zIndex={20}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "actionChildren",
+              "text": "\n  actionChildren=\"取り消す\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "position",
+                "duration",
+                "order",
+                "dim",
+                "zIndex",
+                "actionChildren"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "react-snackbar--top": {
+          "id": "react-snackbar--top",
+          "name": "Top",
+          "snippet": "const Top = () => <SnackbarDemo\n  message=\"上部に表示します\"\n  position=\"top\"\n  duration={5000}\n  order=\"queue\"\n  dim={false}\n  zIndex={20}\n/>;",
+          "template": [
+            "const Top = () => <SnackbarDemo",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": "\n  message=\"上部に表示します\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": "\n  position=\"top\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "duration",
+              "text": "\n  duration={5000}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "order",
+              "text": "\n  order=\"queue\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "dim",
+              "text": "\n  dim={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "zIndex",
+              "text": "\n  zIndex={20}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "position",
+                "duration",
+                "order",
+                "dim",
+                "zIndex"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "react-snackbar--dim": {
+          "id": "react-snackbar--dim",
+          "name": "Dim",
+          "snippet": "const Dim = () => <SnackbarDemo\n  message=\"Dim の Snackbar\"\n  position=\"bottom\"\n  duration={5000}\n  order=\"queue\"\n  dim\n  zIndex={20}\n  actionChildren=\"閉じる\"\n/>;",
+          "template": [
+            "const Dim = () => <SnackbarDemo",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": "\n  message=\"Dim の Snackbar\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": "\n  position=\"bottom\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "duration",
+              "text": "\n  duration={5000}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "order",
+              "text": "\n  order=\"queue\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "dim",
+              "text": "\n  dim",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "zIndex",
+              "text": "\n  zIndex={20}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "actionChildren",
+              "text": "\n  actionChildren=\"閉じる\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "position",
+                "duration",
+                "order",
+                "dim",
+                "zIndex",
+                "actionChildren"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

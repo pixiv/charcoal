@@ -1,0 +1,37 @@
+{
+  "components": {
+    "react-internals-menulist": {
+      "id": "react-internals-menulist",
+      "name": "MenuList",
+      "path": "./packages/react/src/components/DropdownSelector/MenuList/index.story.tsx",
+      "import": "import { MenuItem, MenuItemGroup, MenuList } from '@charcoal-ui/react';",
+      "stories": {
+        "react-internals-menulist--basic": {
+          "id": "react-internals-menulist--basic",
+          "name": "Basic",
+          "snippet": "const Basic = () => {\n  return (\n    <>\n      <MenuList onChange={action('onChange')}>{makeList(10)}</MenuList>\n    </>\n  )\n};",
+          "template": [
+            "const Basic = () => {\n  return (\n    <>\n      <MenuList onChange={action('onChange')}>{makeList(10)}</MenuList>\n    </>\n  )\n};"
+          ]
+        },
+        "react-internals-menulist--disabled": {
+          "id": "react-internals-menulist--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n  return (\n    <>\n      <MenuList onChange={action('onChange')}>\n        <MenuItem value=\"1\">MenuItem</MenuItem>\n        <MenuItem value=\"2\" disabled>\n          Disabled MenuItem\n        </MenuItem>\n      </MenuList>\n    </>\n  )\n};",
+          "template": [
+            "const Disabled = () => {\n  return (\n    <>\n      <MenuList onChange={action('onChange')}>\n        <MenuItem value=\"1\">MenuItem</MenuItem>\n        <MenuItem value=\"2\" disabled>\n          Disabled MenuItem\n        </MenuItem>\n      </MenuList>\n    </>\n  )\n};"
+          ]
+        },
+        "react-internals-menulist--group": {
+          "id": "react-internals-menulist--group",
+          "name": "Group",
+          "snippet": "const Group = () => {\n  return (\n    <MenuList onChange={action('onChange')} value=\"1\">\n      <MenuItemGroup text=\"Section1\">{makeList(5)}</MenuItemGroup>\n      <MenuItemGroup text=\"Section2\">{makeList(5, 5)}</MenuItemGroup>\n    </MenuList>\n  )\n};",
+          "template": [
+            "const Group = () => {\n  return (\n    <MenuList onChange={action('onChange')} value=\"1\">\n      <MenuItemGroup text=\"Section1\">{makeList(5)}</MenuItemGroup>\n      <MenuItemGroup text=\"Section2\">{makeList(5, 5)}</MenuItemGroup>\n    </MenuList>\n  )\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,262 @@
+{
+  "components": {
+    "react-sandbox-filter": {
+      "id": "react-sandbox-filter",
+      "path": "./packages/react-sandbox/src/components/Filter/index.story.tsx",
+      "name": "FilterButton",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FilterButton",
+        "exportName": "FilterButton",
+        "filePath": "packages/react-sandbox/src/components/Filter/index.tsx",
+        "props": {
+          "active": {
+            "name": "active",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/react-sandbox/src/components/Filter/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "packages/react-sandbox/src/components/Filter/index.tsx"
+              }
+            ]
+          },
+          "hover": {
+            "name": "hover",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/react-sandbox/src/components/Filter/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "packages/react-sandbox/src/components/Filter/index.tsx"
+              }
+            ]
+          },
+          "reactive": {
+            "name": "reactive",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/react-sandbox/src/components/Filter/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "packages/react-sandbox/src/components/Filter/index.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/react-sandbox/src/components/Filter/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "packages/react-sandbox/src/components/Filter/index.tsx"
+              }
+            ]
+          },
+          "onClick": {
+            "name": "onClick",
+            "required": false,
+            "type": {
+              "name": "MouseEventHandler<HTMLButtonElement>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Props",
+              "fileName": "packages/react-sandbox/src/components/Filter/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "Props",
+                "fileName": "packages/react-sandbox/src/components/Filter/index.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "LegacyRef<HTMLButtonElement> | undefined"
+            },
+            "description": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).",
+            "defaultValue": null,
+            "parent": {
+              "name": "RefAttributes",
+              "fileName": "node_modules/.pnpm/@types+react@18.3.20/node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RefAttributes",
+                "fileName": "node_modules/.pnpm/@types+react@18.3.20/node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "key": {
+            "name": "key",
+            "required": false,
+            "type": {
+              "name": "Key | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Attributes",
+              "fileName": "node_modules/.pnpm/@types+react@18.3.20/node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Attributes",
+                "fileName": "node_modules/.pnpm/@types+react@18.3.20/node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "css": {
+            "name": "css",
+            "required": false,
+            "type": {
+              "name": "CSSProp<DefaultTheme> | ThemeProp<DefaultTheme> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Attributes",
+              "fileName": "packages/react-sandbox/src/type.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Attributes",
+                "fileName": "packages/react-sandbox/src/type.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "active": {
+          "name": "active",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "hover": {
+          "name": "hover",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "reactive": {
+          "name": "reactive",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "onClick": {
+          "name": "onClick",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "MouseEventHandler<HTMLButtonElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "MouseEventHandler<HTMLButtonElement>"
+            }
+          }
+        },
+        "css": {
+          "name": "css",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProp<DefaultTheme> | ThemeProp<DefaultTheme> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProp<DefaultTheme> | ThemeProp<DefaultTheme> | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

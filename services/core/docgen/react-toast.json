@@ -1,0 +1,367 @@
+{
+  "components": {
+    "react-toast": {
+      "id": "react-toast",
+      "path": "./packages/react/src/components/Notification/Toast/index.story.tsx",
+      "name": "unstable_Toast",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Toast",
+        "exportName": "default",
+        "filePath": "packages/react/src/components/Notification/Toast/index.tsx",
+        "props": {
+          "zIndex": {
+            "name": "zIndex",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NotificationProps",
+              "fileName": "packages/react/src/components/Notification/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Notification/types.ts"
+              }
+            ]
+          },
+          "portalContainer": {
+            "name": "portalContainer",
+            "required": false,
+            "type": {
+              "name": "HTMLElement"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NotificationProps",
+              "fileName": "packages/react/src/components/Notification/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Notification/types.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NotificationProps",
+              "fileName": "packages/react/src/components/Notification/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Notification/types.ts"
+              }
+            ]
+          },
+          "offset": {
+            "name": "offset",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "画面端からの距離（ピクセル）",
+            "defaultValue": {
+              "value": "16"
+            },
+            "parent": {
+              "name": "UseNotificationOptions",
+              "fileName": "packages/react/src/components/Notification/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Notification/types.ts"
+              }
+            ]
+          },
+          "headerOffset": {
+            "name": "headerOffset",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "スクロールに追従しないヘッダーの高さを指定する",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "UseNotificationOptions",
+              "fileName": "packages/react/src/components/Notification/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Notification/types.ts"
+              }
+            ]
+          },
+          "duration": {
+            "name": "duration",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "通知を表示する時間（ミリ秒）。負の値は 0、数値でない値は 5000 として扱う",
+            "defaultValue": {
+              "value": "5000"
+            },
+            "parent": {
+              "name": "UseNotificationOptions",
+              "fileName": "packages/react/src/components/Notification/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Notification/types.ts"
+              }
+            ]
+          },
+          "order": {
+            "name": "order",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"queue\" | \"replace\"",
+              "value": [
+                {
+                  "value": "\"queue\""
+                },
+                {
+                  "value": "\"replace\""
+                }
+              ]
+            },
+            "description": "表示中の通知がある場合の次の通知の表示方法",
+            "defaultValue": {
+              "value": "'queue'"
+            },
+            "parent": {
+              "name": "UseNotificationOptions",
+              "fileName": "packages/react/src/components/Notification/types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Notification/types.ts"
+              }
+            ]
+          },
+          "position": {
+            "name": "position",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"top\" | \"bottom\"",
+              "value": [
+                {
+                  "value": "\"top\""
+                },
+                {
+                  "value": "\"bottom\""
+                }
+              ]
+            },
+            "description": "Toast の表示位置",
+            "defaultValue": {
+              "value": "'top'"
+            },
+            "parent": {
+              "name": "ToastProps",
+              "fileName": "packages/react/src/components/Notification/Toast/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Notification/Toast/index.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "LegacyRef<ToastHandler> | undefined"
+            },
+            "description": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).",
+            "defaultValue": null,
+            "parent": {
+              "name": "RefAttributes",
+              "fileName": "node_modules/.pnpm/@types+react@18.3.20/node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RefAttributes",
+                "fileName": "node_modules/.pnpm/@types+react@18.3.20/node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "key": {
+            "name": "key",
+            "required": false,
+            "type": {
+              "name": "Key | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Attributes",
+              "fileName": "node_modules/.pnpm/@types+react@18.3.20/node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Attributes",
+                "fileName": "node_modules/.pnpm/@types+react@18.3.20/node_modules/@types/react/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "zIndex": {
+          "name": "zIndex",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "portalContainer": {
+          "name": "portalContainer",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "HTMLElement"
+          },
+          "table": {
+            "type": {
+              "summary": "HTMLElement"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "offset": {
+          "name": "offset",
+          "description": "画面端からの距離（ピクセル）",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "16"
+            }
+          }
+        },
+        "headerOffset": {
+          "name": "headerOffset",
+          "description": "スクロールに追従しないヘッダーの高さを指定する",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "duration": {
+          "name": "duration",
+          "description": "通知を表示する時間（ミリ秒）。負の値は 0、数値でない値は 5000 として扱う",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "5000"
+            }
+          }
+        },
+        "order": {
+          "name": "order",
+          "description": "表示中の通知がある場合の次の通知の表示方法",
+          "type": {
+            "required": false,
+            "raw": "\"queue\" | \"replace\"",
+            "name": "enum",
+            "value": [
+              "queue",
+              "replace"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"queue\" | \"replace\""
+            },
+            "defaultValue": {
+              "summary": "'queue'"
+            }
+          }
+        },
+        "position": {
+          "name": "position",
+          "description": "Toast の表示位置",
+          "type": {
+            "required": false,
+            "raw": "\"top\" | \"bottom\"",
+            "name": "enum",
+            "value": [
+              "top",
+              "bottom"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"top\" | \"bottom\""
+            },
+            "defaultValue": {
+              "summary": "'top'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

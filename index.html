@@ -48,15 +48,17 @@
     
     <link href="./sb-addons/storybook-core-server-presets-0/common-manager-bundle.js" rel="modulepreload" />
     
-    <link href="./sb-addons/a11y-1/manager-bundle.js" rel="modulepreload" />
+    <link href="./sb-addons/storybook-react-docs-1/register-print-hole-bundle.js" rel="modulepreload" />
     
-    <link href="./sb-addons/links-2/manager-bundle.js" rel="modulepreload" />
+    <link href="./sb-addons/a11y-2/manager-bundle.js" rel="modulepreload" />
     
-    <link href="./sb-addons/vueless-storybook-dark-mode-3/manager-bundle.js" rel="modulepreload" />
+    <link href="./sb-addons/links-3/manager-bundle.js" rel="modulepreload" />
     
     <link href="./sb-addons/themes-4/manager-bundle.js" rel="modulepreload" />
     
     <link href="./sb-addons/docs-5/manager-bundle.js" rel="modulepreload" />
+    
+    <link href="./sb-addons/vitest-6/manager-bundle.js" rel="modulepreload" />
       
       <title>Charcoal ドキュメント</title>
       <meta
@@ -91,16 +93,15 @@
         
           window['FEATURES'] = {
   "actions": true,
-  "argTypeTargetsV7": true,
   "babelRemoveBugfixes": false,
   "backgrounds": true,
-  "changeDetection": true,
   "componentsManifest": true,
+  "experimentalChunkedPreviewRuntime": false,
+  "experimentalLiveServerSnippets": true,
   "controls": true,
-  "disallowImplicitActionsInRenderV8": true,
+  "docgenServer": true,
   "highlight": true,
   "interactions": true,
-  "legacyDecoratorFileOrder": false,
   "measure": true,
   "outline": true,
   "menuOnboardingChecklist": true,
@@ -134,8 +135,6 @@
         
       
         
-      
-        
           window['TAGS_OPTIONS'] = {};
         
       
@@ -162,15 +161,17 @@
       
         import './sb-addons/storybook-core-server-presets-0/common-manager-bundle.js';
       
-        import './sb-addons/a11y-1/manager-bundle.js';
+        import './sb-addons/storybook-react-docs-1/register-print-hole-bundle.js';
       
-        import './sb-addons/links-2/manager-bundle.js';
+        import './sb-addons/a11y-2/manager-bundle.js';
       
-        import './sb-addons/vueless-storybook-dark-mode-3/manager-bundle.js';
+        import './sb-addons/links-3/manager-bundle.js';
       
         import './sb-addons/themes-4/manager-bundle.js';
       
         import './sb-addons/docs-5/manager-bundle.js';
+      
+        import './sb-addons/vitest-6/manager-bundle.js';
       
 
       import './sb-manager/runtime.js';
