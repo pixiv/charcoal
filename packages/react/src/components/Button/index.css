@@ -141,6 +141,8 @@
   &[data-size='S'] {
     padding: 0 16px;
     height: 32px;
+    font-size: var(--charcoal-text-font-size-caption-m);
+    line-height: var(--charcoal-text-line-height-caption-m);
   }
 
   &[data-full-width='true'] {
