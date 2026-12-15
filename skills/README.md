@@ -49,6 +49,13 @@ As a plugin, from this repository:
 /plugin install charcoal@charcoal
 ```
 
+Non-interactive:
+
+```bash
+claude plugin marketplace add pixiv/charcoal
+claude plugin install charcoal@charcoal
+```
+
 ## Install for Codex, Cursor, and others
 
 [`npx skills`](https://github.com/vercel-labs/skills) reads the same files and installs them for any supported agent.
@@ -67,6 +74,8 @@ npx skills add pixiv/charcoal -a codex --global
 npx skills add pixiv/charcoal -s choosing-charcoal-styling -a codex
 ```
 
+`-a` is repeated for multiple agents (`-a codex -a cursor`); comma-separated values are rejected.
+
 Where the files land:
 
 | Agent       | `-a` value    | Project           | `--global`                   |
@@ -77,6 +86,15 @@ Where the files land:
 | OpenCode    | `opencode`    | `.agents/skills/` | `~/.config/opencode/skills/` |
 
 Other commands: `npx skills list`, `npx skills update`, `npx skills remove`, and `npx skills use pixiv/charcoal` to print the guidance without installing.
+
+## Try a branch before it is merged
+
+```bash
+git clone --branch <branch> https://github.com/pixiv/charcoal /tmp/charcoal
+npx skills add /tmp/charcoal -a codex
+```
+
+For Claude Code, `/plugin marketplace add /tmp/charcoal` then `/plugin install charcoal@charcoal`.
 
 ## Verify
 
@@ -116,6 +134,17 @@ charcoal/
 
 Both installers read the same `skills/` directory — `npx skills` scans it directly, and also honours the `.claude-plugin/` manifest. There is one copy of every fact.
 
+## Versioning
+
+The plugin version follows `@charcoal-ui`; do not edit it by hand. The npm publishing workflow runs `misc/sync-plugin-version.mts` after setting the package version, which copies the version of `packages/foundation/package.json` to `.claude-plugin/marketplace.json`. Claude Code only delivers changes when the version goes up, so plugin users get a skill edit with the next charcoal release.
+
+```bash
+node misc/sync-plugin-version.mts --check
+claude plugin validate --strict .
+```
+
 ## Editing
+
+A skill lives in `skills/<skill-name>/SKILL.md`, and the `name` in its frontmatter must match the directory name.
 
 Skills are written against real failures, not from memory. Before changing one, run the scenario it covers against an agent that does _not_ have the skill, record what it actually gets wrong, and write only what closes that gap. `superpowers:writing-skills` describes the loop.

@@ -65,7 +65,7 @@ jobs:
       - name: Sync plugin version
         run: |
           node misc/sync-plugin-version.mts
-          git add .claude-plugin plugins
+          git add -u
           git diff --cached --quiet || git commit -m "chore: sync plugin version [skip ci]"
 
       - name: Build & Publish to npmjs

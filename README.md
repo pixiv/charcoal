@@ -11,7 +11,7 @@ See our [documentation](https://charcoal-web.pixiv.design/), or README of each p
 
 ## Agent skills / Claude Code plugin
 
-Skills that teach coding agents how to adopt `@charcoal-ui` live under `skills/`. See [plugins/charcoal/README.md](./plugins/charcoal/README.md) for `/plugin install charcoal@charcoal` and `npx skills add pixiv/charcoal`.
+Skills that teach coding agents how to adopt `@charcoal-ui` live under `skills/`. See [skills/README.md](./skills/README.md) for `/plugin install charcoal@charcoal` and `npx skills add pixiv/charcoal`.
 
 ## NPM Packages
 
