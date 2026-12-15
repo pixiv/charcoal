@@ -8,7 +8,7 @@ on:
       - '.claude-plugin/**'
       - 'plugins/**'
       - 'skills/**'
-      - 'lerna.json'
+      - 'packages/foundation/package.json'
       - 'misc/sync-plugin-version.mts'
       - '.github/workflows/plugin.yml'
   pull_request:
@@ -16,7 +16,7 @@ on:
       - '.claude-plugin/**'
       - 'plugins/**'
       - 'skills/**'
-      - 'lerna.json'
+      - 'packages/foundation/package.json'
       - 'misc/sync-plugin-version.mts'
       - '.github/workflows/plugin.yml'
 
@@ -32,7 +32,7 @@ jobs:
         with:
           node-version-file: '.node-version'
 
-      - name: Check plugin version follows lerna.json
+      - name: Check plugin version follows @charcoal-ui
         run: node misc/sync-plugin-version.mts --check
 
       - name: Install Claude Code CLI

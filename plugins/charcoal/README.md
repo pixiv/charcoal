@@ -60,7 +60,7 @@ The marketplace entry uses the repository root so Claude Code and `npx skills` d
 
 ## Versioning
 
-The npm publishing workflow runs `misc/sync-plugin-version.mts` after `lerna version`. The script updates the marketplace metadata and the root plugin entry, along with any standalone plugin manifests under `plugins/`.
+The npm publishing workflow runs `misc/sync-plugin-version.mts` after setting the package version. The script copies the version of `packages/foundation/package.json` to the marketplace metadata and the root plugin entry, along with any standalone plugin manifests under `plugins/`.
 
 ```bash
 node misc/sync-plugin-version.mts --check
