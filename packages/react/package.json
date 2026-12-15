@@ -13,7 +13,8 @@
       "default": "./dist/index.js"
     },
     "./dist/index.css": "./dist/index.css",
-    "./dist/layered.css": "./dist/layered.css"
+    "./dist/layered.css": "./dist/layered.css",
+    "./dist/carousel-scroll-marker.css": "./dist/carousel-scroll-marker.css"
   },
   "types": "./dist/index.d.ts",
   "sideEffects": [
