@@ -64,33 +64,15 @@ describe('scroll-marker.css（オプトイン）', () => {
     expect(onChange).toHaveBeenCalledOnce()
   })
 
-  it('marker を Enter で選ぶと source=indicator で発火する', async () => {
-    const { expectLastChange } = renderCarousel()
-    await userEvent.keyboard('{Tab}{Tab}{Tab}{Enter}')
-    await expectLastChange(2, 'indicator')
-  })
-
-  it('marker をクリックした後の矢印キーは source=keyboard で発火する', async () => {
-    const { clickMarker, expectLastChange } = renderCarousel()
-    await clickMarker(1)
-    await expectLastChange(1, 'indicator')
-    await userEvent.keyboard('{ArrowRight}')
-    await expectLastChange(2, 'keyboard')
-  })
-
-  it('marker をクリックした後でも、別の場所を押せば矢印キーを奪わない', async () => {
-    const { clickMarker, expectLastChange } = renderCarousel()
-    await clickMarker(1)
-    await expectLastChange(1, 'indicator')
-    document.body.dispatchEvent(
-      new PointerEvent('pointerdown', { bubbles: true }),
-    )
-    const arrow = new KeyboardEvent('keydown', {
-      key: 'ArrowRight',
-      bubbles: true,
-      cancelable: true,
-    })
-    document.body.dispatchEvent(arrow)
-    expect(arrow.defaultPrevented).toBe(false)
-  })
+  it.each([
+    { name: 'Enter', key: '{Enter}' },
+    { name: 'Space', key: ' ' },
+  ])(
+    'marker を $name で選ぶと source=indicator で発火する',
+    async ({ key }) => {
+      const { expectLastChange } = renderCarousel()
+      await userEvent.keyboard(`{Tab}{Tab}{Tab}${key}`)
+      await expectLastChange(2, 'indicator')
+    },
+  )
 })

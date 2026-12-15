@@ -190,6 +190,7 @@ import '@charcoal-ui/react/dist/carousel-scroll-marker.css'
 
 - **Next.js 16.2.0 未満の Turbopack では読み込まないこと**: 未知の擬似要素をエラーとして扱うため、
   ビルドが失敗する。16.2.0 以降の Turbopack と webpack は問題ない。
+- **marker を選んだ直後の矢印キーでは `onChange` が発火しない**: Chrome は marker を選ぶと
+  フォーカスを `body` に戻し、続く矢印キーはブラウザが直接スクロールするため。
 - **`event.pseudoTarget` 非対応のブラウザでは `onChange` の `source` が正確でない**: marker の
-  クリックは `indicator` ではなく `pointer` になり、marker を選んだ直後のキーボード操作では
-  `onChange` が発火しない。
+  クリックは `indicator` ではなく `pointer` になり、Enter / Space で選んだときは発火しない。

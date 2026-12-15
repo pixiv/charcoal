@@ -24,7 +24,7 @@ import {
   scrollOrigin,
   type ScrollIntentStore,
 } from './intent/scrollIntent'
-import { observeScrollMarker } from './scrollMarker'
+import { isScrollMarkerSelect } from './scrollMarker'
 import { onScrollSettle } from './scrollSettle'
 
 // 指 / ボタンが scroller に触れた・離れたことを表すイベント。解除は要素外での
@@ -288,6 +288,11 @@ export function useCarouselScroller(
       initialScrollActive.current = false
       intent.dispatch({ type: 'input', kind: 'wheel' })
     }
+    const selectMarker = (e: MouseEvent | KeyboardEvent) => {
+      if (!isScrollMarkerSelect(e)) return
+      initialScrollActive.current = false
+      intent.dispatch({ type: 'drive', source: 'indicator', target: null })
+    }
     // 指が触れている間に来た settle は保留され、離した時点で 1 回だけ静止処理を行う
     // （scrollend 非対応環境の debounce は指が触れたまま止まっていても発火するため）。
     const pointerUp = (event: Event) => {
@@ -331,6 +336,8 @@ export function useCarouselScroller(
     for (const type of POINTER_DOWN_EVENTS)
       el.addEventListener(type, pointerDown, true)
     el.addEventListener('wheel', wheel, true)
+    el.addEventListener('click', selectMarker, true)
+    el.addEventListener('keydown', selectMarker, true)
     for (const type of POINTER_UP_EVENTS)
       window.addEventListener(type, pointerUp, true)
     // scroll の intent 反映は layout effect で先に登録済み。この購読はその後に走る
@@ -341,6 +348,8 @@ export function useCarouselScroller(
       for (const type of POINTER_DOWN_EVENTS)
         el.removeEventListener(type, pointerDown, true)
       el.removeEventListener('wheel', wheel, true)
+      el.removeEventListener('click', selectMarker, true)
+      el.removeEventListener('keydown', selectMarker, true)
       for (const type of POINTER_UP_EVENTS)
         window.removeEventListener(type, pointerUp, true)
       el.removeEventListener('scroll', escapeWall)
@@ -390,23 +399,6 @@ export function useCarouselScroller(
     },
     [scrollerRef, intent, scrollStep, driveTo],
   )
-
-  const scrollByStepRef = useRef(scrollByStep)
-  useIsomorphicLayoutEffect(() => {
-    scrollByStepRef.current = scrollByStep
-  })
-
-  useEffect(() => {
-    const el = scrollerRef.current
-    if (!el) return
-    return observeScrollMarker(el, {
-      onSelect: () => {
-        initialScrollActive.current = false
-        intent.dispatch({ type: 'drive', source: 'indicator', target: null })
-      },
-      onArrow: (direction) => scrollByStepRef.current(direction, 'keyboard'),
-    })
-  }, [scrollerRef, intent])
 
   // 次のスライドへ 1 枚ぶん進む（自動送り用。scrollStep は使わない）。
   const scrollToNextSlide = useCallback(
