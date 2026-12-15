@@ -24,6 +24,8 @@ export default defineConfig({
   css: { postcss: import.meta.dirname },
   test: {
     name: 'storybook',
+    // Large icon stories capture and compare a 1280 × 12000 image in CI.
+    testTimeout: visual ? 30_000 : undefined,
     exclude: ['**/node_modules/**'],
     api,
     attachmentsDir: '__diff_output__',
