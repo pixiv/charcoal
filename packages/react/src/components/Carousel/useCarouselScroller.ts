@@ -24,6 +24,7 @@ import {
   scrollOrigin,
   type ScrollIntentStore,
 } from './intent/scrollIntent'
+import { observeScrollMarker } from './scrollMarker'
 import { onScrollSettle } from './scrollSettle'
 
 // 指 / ボタンが scroller に触れた・離れたことを表すイベント。解除は要素外での
@@ -389,6 +390,23 @@ export function useCarouselScroller(
     },
     [scrollerRef, intent, scrollStep, driveTo],
   )
+
+  const scrollByStepRef = useRef(scrollByStep)
+  useIsomorphicLayoutEffect(() => {
+    scrollByStepRef.current = scrollByStep
+  })
+
+  useEffect(() => {
+    const el = scrollerRef.current
+    if (!el) return
+    return observeScrollMarker(el, {
+      onSelect: () => {
+        initialScrollActive.current = false
+        intent.dispatch({ type: 'drive', source: 'indicator', target: null })
+      },
+      onArrow: (direction) => scrollByStepRef.current(direction, 'keyboard'),
+    })
+  }, [scrollerRef, intent])
 
   // 次のスライドへ 1 枚ぶん進む（自動送り用。scrollStep は使わない）。
   const scrollToNextSlide = useCallback(
