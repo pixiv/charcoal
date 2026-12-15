@@ -29,6 +29,7 @@ lerna-debug.log*
 
 # tests
 /__diff_output__
+.vitest/
 /__image_snapshots__
 /test-results/
 /playwright-report/
