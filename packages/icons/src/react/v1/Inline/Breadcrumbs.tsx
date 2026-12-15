@@ -16,7 +16,7 @@ const SvgBreadcrumbs = (
   >
     <path
       clipRule="evenodd"
-      d="M2.514.413A1 1 0 001 1.27v5.468a1 1 0 001.514.857l4.557-2.734a1 1 0 000-1.715L2.515.413z"
+      d="M2.515.413A1 1 0 0 0 1 1.27v5.468a1 1 0 0 0 1.515.857L7.07 4.861a1 1 0 0 0 0-1.715z"
       fill="currentColor"
       fillRule="evenodd"
     />

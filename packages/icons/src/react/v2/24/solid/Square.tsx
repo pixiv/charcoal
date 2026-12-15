@@ -12,7 +12,7 @@ const SvgSquare = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
     {...props}
   >
     <path
-      d="M3 6.45A3.45 3.45 0 016.45 3h11.1A3.45 3.45 0 0121 6.45v11.1A3.45 3.45 0 0117.55 21H6.45A3.45 3.45 0 013 17.55V6.45z"
+      d="M3 6.45A3.45 3.45 0 0 1 6.45 3h11.1A3.45 3.45 0 0 1 21 6.45v11.1A3.45 3.45 0 0 1 17.55 21H6.45A3.45 3.45 0 0 1 3 17.55z"
       fill="currentColor"
     />
   </svg>

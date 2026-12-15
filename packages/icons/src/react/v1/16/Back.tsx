@@ -12,7 +12,7 @@ const SvgBack = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
     {...props}
   >
     <path
-      d="M9.961 11.043a1 1 0 01-1.414 1.414L4.09 8l4.457-4.457a1 1 0 011.414 1.414L6.918 8l3.043 3.043z"
+      d="M9.961 11.043a1 1 0 0 1-1.414 1.414L4.09 8l4.457-4.457a1 1 0 0 1 1.414 1.414L6.918 8z"
       fill="currentColor"
     />
   </svg>

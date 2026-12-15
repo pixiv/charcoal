@@ -14,10 +14,10 @@ const SvgSaturation = (
     ref={ref}
     {...props}
   >
-    <path d="M15 11a2 2 0 100-4 2 2 0 000 4z" fill="currentColor" />
+    <path d="M15 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4" fill="currentColor" />
     <path
       clipRule="evenodd"
-      d="M12 3a9 9 0 100 18 9 9 0 000-18zm-7 9a7 7 0 1114 0 7 7 0 01-14 0z"
+      d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18m-7 9a7 7 0 1 1 14 0 7 7 0 0 1-14 0"
       fill="currentColor"
       fillRule="evenodd"
     />
