@@ -22,3 +22,4 @@ LICENSE
 /packages/token-cli/out/
 /packages/theme/src/unstable-css/
 .storybook/src/v4.0.0.mdx
+/.claude/skills/
