@@ -32,7 +32,6 @@ import {
   scrollOrigin,
   type ScrollIntentStore,
 } from './intent/scrollIntent'
-import { isScrollMarkerSelect } from './scrollMarker'
 import { onScrollSettle } from './scrollSettle'
 
 // 指 / ボタンが scroller に触れた・離れたことを表すイベント。解除は要素外での
@@ -359,7 +358,13 @@ export function useCarouselScroller(
 
   const onMarkerSelect = useCallback(
     (e: MouseEvent | KeyboardEvent) => {
-      if (!isScrollMarkerSelect(e.nativeEvent)) return
+      // pseudoTarget は TypeScript の DOM 型定義に無い。非対応ブラウザでは undefined。
+      const { pseudoTarget } = e.nativeEvent as {
+        pseudoTarget?: { type: string } | null
+      }
+      if (pseudoTarget?.type !== '::scroll-marker') return
+      // キーボードでの選択では click が発火しない
+      if ('key' in e && e.key !== 'Enter' && e.key !== ' ') return
       initialScrollActive.current = false
       intent.dispatch({ type: 'drive', source: 'indicator', target: null })
     },
