@@ -18,8 +18,8 @@
   background-color: var(--charcoal-color-container-secondary-default-a);
   border-radius: 4px;
   padding: 0 8px;
-  line-height: 22px;
-  font-size: 14px;
+  line-height: var(--charcoal-text-line-height-body);
+  font-size: var(--charcoal-text-font-size-body);
 
   &[data-invalid='true'] {
     box-shadow: 0 0 0 4px var(--charcoal-color-border-negative);
@@ -73,8 +73,8 @@
   transform: scale(0.875);
   width: calc(100% / 0.875);
   height: calc(100% / 0.875);
-  font-size: calc(14px / 0.875);
-  line-height: calc(22px / 0.875);
+  font-size: calc(var(--charcoal-text-font-size-body) / 0.875);
+  line-height: calc(var(--charcoal-text-line-height-body) / 0.875);
   padding-left: 0;
   padding-right: 0;
   border-radius: calc(4px / 0.875);
@@ -91,7 +91,7 @@
 }
 
 .charcoal-text-field-line-counter {
-  line-height: 22px;
-  font-size: 14px;
+  line-height: var(--charcoal-text-line-height-caption-m);
+  font-size: var(--charcoal-text-font-size-caption-m);
   color: var(--charcoal-color-text-tertiary-default);
 }

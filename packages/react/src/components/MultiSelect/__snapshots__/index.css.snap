@@ -15,8 +15,8 @@
 .charcoal-multi-select-label {
   display: flow-root;
   align-items: center;
-  font-size: 14px;
-  line-height: 22px;
+  font-size: var(--charcoal-text-font-size-body);
+  line-height: var(--charcoal-text-line-height-body);
   color: var(--charcoal-color-text-default);
 }
 

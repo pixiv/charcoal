@@ -27,8 +27,8 @@
   padding-left: 16px;
   border-radius: 16px;
   color: var(--charcoal-color-text-secondary-default);
-  font-size: 14px;
-  line-height: 22px;
+  font-size: var(--charcoal-text-font-size-body);
+  line-height: var(--charcoal-text-line-height-body);
 }
 
 .charcoal-segmented-control-radio__label[aria-disabled]:not([aria-disabled='false']) {

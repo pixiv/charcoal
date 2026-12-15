@@ -76,8 +76,8 @@
 
 .charcoal-ui-dropdown-selector-text {
   text-align: left;
-  font-size: 14px;
-  line-height: 22px;
+  font-size: var(--charcoal-text-font-size-body);
+  line-height: var(--charcoal-text-line-height-body);
   display: flow-root;
   color: var(--charcoal-color-text-default);
   overflow: hidden;

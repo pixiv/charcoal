@@ -21,14 +21,14 @@
   display: flex;
   align-items: center;
   color: var(--charcoal-color-icon-tertiary-default);
-  height: 22px;
+  height: var(--charcoal-text-line-height-caption-m);
   margin: 0 4px 0 0;
 }
 
 .charcoal-hint-text-message {
   color: var(--charcoal-color-text-secondary-default);
-  font-size: 14px;
-  line-height: 22px;
+  font-size: var(--charcoal-text-font-size-caption-m);
+  line-height: var(--charcoal-text-line-height-caption-m);
   display: flow-root;
   margin: 0;
   min-width: 0;
