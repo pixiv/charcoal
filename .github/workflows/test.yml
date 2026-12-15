@@ -115,11 +115,9 @@ jobs:
       - name: Install Playwright
         run: pnpm playwright install --with-deps
 
-      - name: Build Storybook
-        run: |
-          pnpm build
-          pnpm storybook:build --quiet
+      - name: Build workspace packages
+        run: pnpm build
 
-      - name: a11y test by Run TestRunner
+      - name: Run Storybook accessibility tests
         run: |
           pnpm test:a11y

@@ -14,10 +14,10 @@ const imageResponse = {
 
 function createV2FileResponse({
   setName,
-  componentName,
+  components,
 }: {
   setName: string
-  componentName: string
+  components: { id: string; name: string }[]
 }) {
   return {
     document: {
@@ -34,13 +34,10 @@ function createV2FileResponse({
                   type: 'COMPONENT_SET',
                   id: 'set-1',
                   name: setName,
-                  children: [
-                    {
-                      type: 'COMPONENT',
-                      id: 'component-1',
-                      name: componentName,
-                    },
-                  ],
+                  children: components.map((component) => ({
+                    type: 'COMPONENT',
+                    ...component,
+                  })),
                 },
               ],
             },
@@ -54,13 +51,18 @@ function createV2FileResponse({
 function mockExport(setName: string, componentName: string) {
   mockFetch
     .mockResolvedValueOnce(
-      Response.json(createV2FileResponse({ setName, componentName })),
+      Response.json(
+        createV2FileResponse({
+          setName,
+          components: [{ id: 'component-1', name: componentName }],
+        }),
+      ),
     )
     .mockResolvedValueOnce(Response.json(imageResponse))
     .mockResolvedValueOnce(new Response('<svg><path /></svg>'))
 }
 
-describe('FigmaFileClient path traversal regression', () => {
+describe('FigmaFileClient', () => {
   let workDir: string
   let consoleLogSpy: ReturnType<typeof vi.spyOn>
 
@@ -170,5 +172,51 @@ describe('FigmaFileClient path traversal regression', () => {
     )
     expect(mockFetch).toHaveBeenNthCalledWith(3, 'https://example.com/icon.svg')
     await expect(fs.pathExists(outputFile)).resolves.toBe(true)
+  })
+
+  it('v2 の画像 URL を分割して取得し、各レスポンスの SVG を保存する', async () => {
+    const components = Array.from({ length: 529 }, (_, index) => ({
+      id: `12345:${10000 + index}`,
+      name: `size=${index + 1},color=default`,
+    }))
+    const imageUrl = 'https://example.com/icon.svg'
+    const svg = '<svg><path /></svg>'
+    const batchOffsets = [0, 200, 400]
+
+    mockFetch.mockResolvedValueOnce(
+      Response.json(createV2FileResponse({ setName: 'alert', components })),
+    )
+    for (const offset of batchOffsets) {
+      mockFetch.mockResolvedValueOnce(
+        Response.json({ images: { [components[offset].id]: imageUrl } }),
+      )
+    }
+    mockFetch.mockImplementation(async () => new Response(svg))
+
+    const outputRootDir = path.join(workDir, 'out')
+    const client = new FigmaFileClient(
+      'https://www.figma.com/file/FILE_ID/Test',
+      'token',
+      'svg',
+      'v2',
+    )
+
+    await client.loadSvg(outputRootDir)
+
+    expect(mockFetch).toHaveBeenCalledTimes(7)
+    for (const [index, offset] of batchOffsets.entries()) {
+      const requestUrl = new URL(String(mockFetch.mock.calls[index + 1][0]))
+      expect(requestUrl.pathname).toBe('/v1/images/FILE_ID')
+      expect(requestUrl.searchParams.get('ids')?.split(',')).toEqual(
+        components.slice(offset, offset + 200).map(({ id }) => id),
+      )
+      const outputFile = path.join(
+        outputRootDir,
+        String(offset + 1),
+        'default',
+        'alert.svg',
+      )
+      await expect(readFile(outputFile, 'utf8')).resolves.toBe(svg)
+    }
   })
 })

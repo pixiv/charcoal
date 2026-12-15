@@ -8,7 +8,6 @@ yarn.lock
 /storybook-static/
 /coverage/
 .next/
-lerna.json
 pnpm-lock.yaml
 
 LICENSE

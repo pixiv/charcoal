@@ -4,10 +4,12 @@ const { nameTransformer } = require('./src/transformer')
 /** @type { import('style-dictionary').Config } */
 module.exports = {
   source: ['tokens/base.json', 'tokens/pixiv-light.json'],
-  transform: {
-    'charcoal/kebab': {
-      type: 'name',
-      transformer: nameTransformer,
+  hooks: {
+    transforms: {
+      'charcoal/kebab': {
+        type: 'name',
+        transform: nameTransformer,
+      },
     },
   },
   platforms: {
@@ -20,8 +22,14 @@ module.exports = {
           destination: 'v2/light.css',
           format: 'css/variables',
           options: {
-            selector: ":root[data-theme='light'], :root:not([data-theme])",
+            selector: [
+              ":root.ch-token-v2[data-theme='light']",
+              ':root.ch-token-v2:not([data-theme])',
+              ":root[data-theme='light'] .ch-token-v2",
+              ':root:not([data-theme]) .ch-token-v2',
+            ].join(',\n'),
             outputReferences: true,
+            showFileHeader: false,
           },
         },
       ],
