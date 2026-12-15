@@ -103,6 +103,9 @@ export type CarouselProps = Readonly<{
   fullWidth?: boolean
   navigationButtons?: boolean
   indicator?: boolean
+  // dot をブラウザ標準の ::scroll-marker に切り替える。carousel-scroll-marker.css の
+  // 読み込みが必要で、未読み込み・非対応ブラウザでは JS の dot のまま。既定 false。
+  nativeIndicator?: boolean
   size?: 'S' | 'M'
   // 進む量。number は clientWidth に対する比率、function は進む px を直接返す。
   scrollStep?: ScrollStep
@@ -231,6 +234,7 @@ const Carousel = forwardRef<CarouselHandlerRef, CarouselProps>(function Render(
     size = 'M',
     navigationButtons,
     indicator,
+    nativeIndicator = false,
     hasGradient = false,
     fullWidth = false,
     scrollStep = DEFAULT_SCROLL_STEP,
@@ -252,6 +256,7 @@ const Carousel = forwardRef<CarouselHandlerRef, CarouselProps>(function Render(
   const className = useClassNames('charcoal-carousel', props.className)
   const showNavigationButtons = navigationButtons ?? size === 'M'
   const showIndicator = indicator ?? size === 'S'
+  const showNativeIndicator = showIndicator && nativeIndicator
   const snapType = scrollSnap?.type ?? (size === 'S' ? 'mandatory' : 'none')
   const snapAlign = scrollSnap?.align ?? 'center'
   const { interval, pauseOnHover } = resolveAutoplay(autoplay)
@@ -275,6 +280,7 @@ const Carousel = forwardRef<CarouselHandlerRef, CarouselProps>(function Render(
     scrollByStep,
     scrollToNextSlide,
     onItemResize,
+    onMarkerSelect,
     resetScroll,
     loopCloneCount,
     intent,
@@ -412,6 +418,7 @@ const Carousel = forwardRef<CarouselHandlerRef, CarouselProps>(function Render(
         data-has-gradient={hasGradient}
         data-full-width={fullWidth}
         data-indicator={showIndicator}
+        data-native-indicator={showNativeIndicator || undefined}
         data-loop={loop}
         data-scroll-snap-type={snapType}
         data-scroll-snap-align={snapAlign}
@@ -429,6 +436,8 @@ const Carousel = forwardRef<CarouselHandlerRef, CarouselProps>(function Render(
         >
           <AutoplayProvider
             {...mergeProps(scrollerFocusProps, keyboardProps)}
+            onClickCapture={showNativeIndicator ? onMarkerSelect : undefined}
+            onKeyDownCapture={showNativeIndicator ? onMarkerSelect : undefined}
             ref={scrollerRef}
             className="charcoal-carousel__scroller"
             tabIndex={0}

@@ -85,6 +85,21 @@ describe('Carousel', () => {
     })
   })
 
+  describe('nativeIndicator', () => {
+    it.each([
+      { indicator: true, nativeIndicator: true, expected: 'true' },
+      { indicator: false, nativeIndicator: true, expected: null },
+      { indicator: true, nativeIndicator: undefined, expected: null },
+    ])(
+      'indicator=$indicator nativeIndicator=$nativeIndicator → data-native-indicator=$expected',
+      ({ expected, ...props }) => {
+        const { container } = render(<Carousel {...props}>{slides}</Carousel>)
+        const root = container.querySelector('.charcoal-carousel')
+        expect(root?.getAttribute('data-native-indicator')).toBe(expected)
+      },
+    )
+  })
+
   describe('Size M (default)', () => {
     it('shows navigation buttons', () => {
       render(<Carousel size="M">{slides}</Carousel>)

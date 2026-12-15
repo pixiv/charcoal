@@ -1,7 +1,7 @@
 import './scroll-marker.css'
 import { userEvent } from 'vitest/browser'
 import { render } from '@testing-library/react'
-import Carousel from '.'
+import Carousel, { type CarouselProps } from '.'
 
 const SLIDE_COUNT = 4
 const SLIDE_HEIGHT = 160
@@ -11,11 +11,11 @@ const DOT_CENTER_Y = SLIDE_HEIGHT + 20
 
 const g = globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
 
-function renderCarousel() {
+function renderCarousel(props?: Partial<CarouselProps>) {
   const onChange = vi.fn()
   const { container } = render(
     <div style={{ width: 400 }}>
-      <Carousel size="S" indicator onChange={onChange}>
+      <Carousel size="S" indicator onChange={onChange} {...props}>
         {Array.from({ length: SLIDE_COUNT }, (_, i) => (
           <div key={`slide-${i}`} style={{ height: SLIDE_HEIGHT }}>
             Slide {i}
@@ -51,14 +51,32 @@ describe('scroll-marker.css（オプトイン）', () => {
     g.IS_REACT_ACT_ENVIRONMENT = true
   })
 
-  it('JS の dot を隠す', () => {
-    const { container } = renderCarousel()
+  it('nativeIndicator を指定しなければ JS の dot のまま動く', async () => {
+    const { container, expectLastChange } = renderCarousel()
+    const scroller = container.querySelector(
+      '.charcoal-carousel__scroller',
+    ) as HTMLElement
+    expect(
+      getComputedStyle(scroller).getPropertyValue('scroll-marker-group'),
+    ).toBe('none')
+    const dots = container.querySelectorAll(
+      '.charcoal-carousel__indicator__item',
+    )
+    expect(dots[2].checkVisibility()).toBe(true)
+    await userEvent.click(dots[2])
+    await expectLastChange(2, 'indicator')
+  })
+
+  it('nativeIndicator を指定すると JS の dot を隠す', () => {
+    const { container } = renderCarousel({ nativeIndicator: true })
     const dot = container.querySelector('.charcoal-carousel__indicator__item')
     expect(dot?.checkVisibility()).toBe(false)
   })
 
   it('marker のクリックは source=indicator で発火する', async () => {
-    const { onChange, clickMarker, expectLastChange } = renderCarousel()
+    const { onChange, clickMarker, expectLastChange } = renderCarousel({
+      nativeIndicator: true,
+    })
     await clickMarker(2)
     await expectLastChange(2, 'indicator')
     expect(onChange).toHaveBeenCalledOnce()
@@ -70,7 +88,7 @@ describe('scroll-marker.css（オプトイン）', () => {
   ])(
     'marker を $name で選ぶと source=indicator で発火する',
     async ({ key }) => {
-      const { expectLastChange } = renderCarousel()
+      const { expectLastChange } = renderCarousel({ nativeIndicator: true })
       await userEvent.keyboard(`{Tab}{Tab}{Tab}${key}`)
       await expectLastChange(2, 'indicator')
     },

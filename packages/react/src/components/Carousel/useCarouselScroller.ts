@@ -1,4 +1,12 @@
-import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type MouseEvent,
+  type RefObject,
+} from 'react'
 import { useIsomorphicLayoutEffect } from '../../_lib/useIsomorphicLayoutEffect'
 import { findNextSlideScrollLeft } from './autoplay/findNextSlideScrollLeft'
 import {
@@ -59,6 +67,7 @@ export type CarouselScrollerResult = Readonly<{
   ) => void
   scrollToNextSlide: (source: CarouselChangeSource) => void
   onItemResize: () => void
+  onMarkerSelect: (e: MouseEvent | KeyboardEvent) => void
   resetScroll: () => void
   // loop 時に各端へ描画すべき clone 枚数（実測から算出。初回 render は 0）
   loopCloneCount: number
@@ -288,11 +297,6 @@ export function useCarouselScroller(
       initialScrollActive.current = false
       intent.dispatch({ type: 'input', kind: 'wheel' })
     }
-    const selectMarker = (e: MouseEvent | KeyboardEvent) => {
-      if (!isScrollMarkerSelect(e)) return
-      initialScrollActive.current = false
-      intent.dispatch({ type: 'drive', source: 'indicator', target: null })
-    }
     // 指が触れている間に来た settle は保留され、離した時点で 1 回だけ静止処理を行う
     // （scrollend 非対応環境の debounce は指が触れたまま止まっていても発火するため）。
     const pointerUp = (event: Event) => {
@@ -336,8 +340,6 @@ export function useCarouselScroller(
     for (const type of POINTER_DOWN_EVENTS)
       el.addEventListener(type, pointerDown, true)
     el.addEventListener('wheel', wheel, true)
-    el.addEventListener('click', selectMarker, true)
-    el.addEventListener('keydown', selectMarker, true)
     for (const type of POINTER_UP_EVENTS)
       window.addEventListener(type, pointerUp, true)
     // scroll の intent 反映は layout effect で先に登録済み。この購読はその後に走る
@@ -348,14 +350,21 @@ export function useCarouselScroller(
       for (const type of POINTER_DOWN_EVENTS)
         el.removeEventListener(type, pointerDown, true)
       el.removeEventListener('wheel', wheel, true)
-      el.removeEventListener('click', selectMarker, true)
-      el.removeEventListener('keydown', selectMarker, true)
       for (const type of POINTER_UP_EVENTS)
         window.removeEventListener(type, pointerUp, true)
       el.removeEventListener('scroll', escapeWall)
       stopSettle()
     }
   }, [scrollerRef, intent, teleport])
+
+  const onMarkerSelect = useCallback(
+    (e: MouseEvent | KeyboardEvent) => {
+      if (!isScrollMarkerSelect(e.nativeEvent)) return
+      initialScrollActive.current = false
+      intent.dispatch({ type: 'drive', source: 'indicator', target: null })
+    },
+    [intent],
+  )
 
   // memo 化された CarouselItem には安定参照で渡す（identity が変わると memo が無効化される）。
   const onItemResize = useCallback(() => remeasureRef.current(), [])
@@ -426,6 +435,7 @@ export function useCarouselScroller(
     scrollByStep,
     scrollToNextSlide,
     onItemResize,
+    onMarkerSelect,
     resetScroll,
     // cloneCount state は effect 更新で 1 render 遅れるため、children が空に
     // 変わった直後の render でも消費側が stale な枚数を見ないよう同期的に丸める。
