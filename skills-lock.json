@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "mutation-test-loop": {
+      "commit": "549eac9262ffcd87385fcd697f7154b0391be96e",
+      "computedHash": "8ed4795ec71283a705558e77dcbd645b15c0cf5fc1ec40157255ab0c7d9f86d2",
+      "skillPath": ".claude/skills/mutation-test-loop/SKILL.md",
+      "source": "mizchi/mutator",
+      "sourceType": "github"
+    },
+    "mutator": {
+      "commit": "549eac9262ffcd87385fcd697f7154b0391be96e",
+      "computedHash": "8089f974f4852a0b4a6346a4676b51fc770ced88ee6673c3bf95b2cd2ae5a038",
+      "skillPath": "packages/cli/skills/mutator/SKILL.md",
+      "source": "mizchi/mutator",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

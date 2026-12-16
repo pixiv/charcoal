@@ -31,7 +31,6 @@ export default defineConfig({
     attachmentsDir: '__diff_output__',
     browser: {
       enabled: true,
-      api,
       headless: true,
       provider: playwright(),
       commands: {
