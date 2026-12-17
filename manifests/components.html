@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>0.0s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>0.1s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -19758,7 +19758,7 @@ value?: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Modal</h2>
       <div class="badges">
-        <label for="c-21-react-modal-props" class="badge ok as-toggle">23 prop types</label>
+        <label for="c-21-react-modal-props" class="badge ok as-toggle">25 prop types</label>
         <label for="c-21-react-modal-info" class="badge info as-toggle">1 info</label>
         <label for="c-21-react-modal-stories" class="badge ok as-toggle">7 stories</label>
         
@@ -19794,7 +19794,7 @@ value?: string</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">23 prop types</span>
+              <span class="badge ok">25 prop types</span>
             </div>
             <pre><code>Component: packages/react/src/components/Modal/index.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
@@ -19804,7 +19804,8 @@ value?: string</code></pre>
 aria-describedby?: string
 
 /**
- * Identifies the element (or elements) that provide a detailed, extended description for the object.
+ * Identifies the element (or elements) that provide a detailed, extended description for the
+ * object.
  */
 aria-details?: string
 
@@ -19827,7 +19828,8 @@ className?: string
 closeButtonAriaLabel?: string
 
 /**
- * The element&#39;s unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id).
+ * The element&#39;s unique identifier. See
+ * [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id).
  */
 id?: string
 
@@ -19835,6 +19837,16 @@ id?: string
  * Whether to close the modal when the user interacts outside it.
  */
 isDismissable?: boolean = false
+
+/**
+ * Whether the modal is currently performing an entry animation. Content outside the modal is
+ * not hidden from assistive technology until the animation completes, so that the screen reader
+ * cursor is not forced into the modal before it is ready.
+ * Whether the dialog is currently performing an entry animation. Focus is not moved into the
+ * dialog until the animation completes, since moving the screen reader cursor may cause scrolling
+ * that interrupts the animation.
+ */
+isEntering?: boolean
 
 /**
  * Whether pressing the escape key to close the modal should be disabled.
@@ -19879,6 +19891,12 @@ shouldCloseOnInteractOutside?: (element: Element) =&gt; boolean
 size?: &quot;S&quot; | &quot;M&quot; | &quot;L&quot;
 
 title: string
+
+/**
+ * Whether to override the `focus()` method so it does not scroll the page.
+ * This is temporary and will be removed after fully testing all overlays.
+ */
+UNSTABLE_overrideFocus?: boolean
 
 zIndex?: number = 10</code></pre>
           </div>

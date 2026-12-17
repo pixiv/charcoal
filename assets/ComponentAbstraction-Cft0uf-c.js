@@ -1,0 +1,1 @@
+import{a as e,n as t}from"./rolldown-runtime-Dxh6kD9_.js";import{R as n,St as r}from"./iframe-DSPMA6BE.js";function i(){return(0,a.useContext)(u)}var a,o,s,c,l,u;function d(){return(d=t((()=>{a=r(),o=e(r(),1),s=n(),c=o.forwardRef(function({to:e,children:t,...n},r){return(0,s.jsx)(`a`,{href:e,ref:r,...n,children:t})}),l={Link:c},u=o.createContext(l)})))()}export{i as n,d as t};

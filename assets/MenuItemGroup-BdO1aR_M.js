@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{R as t}from"./iframe-DSPMA6BE.js";function n(e){return(0,r.jsxs)(`li`,{className:`charcoal-menu-item-group`,role:`presentation`,children:[(0,r.jsx)(`span`,{children:e.text}),(0,r.jsx)(`ul`,{role:`group`,children:e.children})]})}var r;function i(){return(i=e((()=>{r=t()})))()}export{i as n,n as t};

@@ -267,16 +267,16 @@
             "type": {
               "name": "string"
             },
-            "description": "The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id).",
+            "description": "The element's unique identifier. See\n[MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id).",
             "defaultValue": null,
             "parent": {
               "name": "DOMProps",
-              "fileName": "node_modules/.pnpm/@react-types+shared@3.34.0_react@18.3.1/node_modules/@react-types/shared/src/dom.d.ts"
+              "fileName": "node_modules/.pnpm/@react-types+shared@3.37.1_@types+react@18.3.20_react@18.3.1/node_modules/@react-types/shared/src/dom.d.ts"
             },
             "declarations": [
               {
                 "name": "DOMProps",
-                "fileName": "node_modules/.pnpm/@react-types+shared@3.34.0_react@18.3.1/node_modules/@react-types/shared/src/dom.d.ts"
+                "fileName": "node_modules/.pnpm/@react-types+shared@3.37.1_@types+react@18.3.20_react@18.3.1/node_modules/@react-types/shared/src/dom.d.ts"
               }
             ]
           },
@@ -301,12 +301,12 @@
             },
             "parent": {
               "name": "AriaDialogProps",
-              "fileName": "node_modules/.pnpm/react-aria@3.48.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/react-aria/dist/types/src/dialog/useDialog.d.ts"
+              "fileName": "node_modules/.pnpm/react-aria@3.54.0_@types+react@18.3.20_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/react-aria/dist/types/src/dialog/useDialog.d.ts"
             },
             "declarations": [
               {
                 "name": "AriaDialogProps",
-                "fileName": "node_modules/.pnpm/react-aria@3.48.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/react-aria/dist/types/src/dialog/useDialog.d.ts"
+                "fileName": "node_modules/.pnpm/react-aria@3.54.0_@types+react@18.3.20_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/react-aria/dist/types/src/dialog/useDialog.d.ts"
               }
             ]
           },
@@ -320,12 +320,12 @@
             "defaultValue": null,
             "parent": {
               "name": "AriaLabelingProps",
-              "fileName": "node_modules/.pnpm/@react-types+shared@3.34.0_react@18.3.1/node_modules/@react-types/shared/src/dom.d.ts"
+              "fileName": "node_modules/.pnpm/@react-types+shared@3.37.1_@types+react@18.3.20_react@18.3.1/node_modules/@react-types/shared/src/dom.d.ts"
             },
             "declarations": [
               {
                 "name": "AriaLabelingProps",
-                "fileName": "node_modules/.pnpm/@react-types+shared@3.34.0_react@18.3.1/node_modules/@react-types/shared/src/dom.d.ts"
+                "fileName": "node_modules/.pnpm/@react-types+shared@3.37.1_@types+react@18.3.20_react@18.3.1/node_modules/@react-types/shared/src/dom.d.ts"
               }
             ]
           },
@@ -339,12 +339,12 @@
             "defaultValue": null,
             "parent": {
               "name": "AriaLabelingProps",
-              "fileName": "node_modules/.pnpm/@react-types+shared@3.34.0_react@18.3.1/node_modules/@react-types/shared/src/dom.d.ts"
+              "fileName": "node_modules/.pnpm/@react-types+shared@3.37.1_@types+react@18.3.20_react@18.3.1/node_modules/@react-types/shared/src/dom.d.ts"
             },
             "declarations": [
               {
                 "name": "AriaLabelingProps",
-                "fileName": "node_modules/.pnpm/@react-types+shared@3.34.0_react@18.3.1/node_modules/@react-types/shared/src/dom.d.ts"
+                "fileName": "node_modules/.pnpm/@react-types+shared@3.37.1_@types+react@18.3.20_react@18.3.1/node_modules/@react-types/shared/src/dom.d.ts"
               }
             ]
           },
@@ -358,12 +358,12 @@
             "defaultValue": null,
             "parent": {
               "name": "AriaLabelingProps",
-              "fileName": "node_modules/.pnpm/@react-types+shared@3.34.0_react@18.3.1/node_modules/@react-types/shared/src/dom.d.ts"
+              "fileName": "node_modules/.pnpm/@react-types+shared@3.37.1_@types+react@18.3.20_react@18.3.1/node_modules/@react-types/shared/src/dom.d.ts"
             },
             "declarations": [
               {
                 "name": "AriaLabelingProps",
-                "fileName": "node_modules/.pnpm/@react-types+shared@3.34.0_react@18.3.1/node_modules/@react-types/shared/src/dom.d.ts"
+                "fileName": "node_modules/.pnpm/@react-types+shared@3.37.1_@types+react@18.3.20_react@18.3.1/node_modules/@react-types/shared/src/dom.d.ts"
               }
             ]
           },
@@ -373,16 +373,16 @@
             "type": {
               "name": "string"
             },
-            "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+            "description": "Identifies the element (or elements) that provide a detailed, extended description for the\nobject.",
             "defaultValue": null,
             "parent": {
               "name": "AriaLabelingProps",
-              "fileName": "node_modules/.pnpm/@react-types+shared@3.34.0_react@18.3.1/node_modules/@react-types/shared/src/dom.d.ts"
+              "fileName": "node_modules/.pnpm/@react-types+shared@3.37.1_@types+react@18.3.20_react@18.3.1/node_modules/@react-types/shared/src/dom.d.ts"
             },
             "declarations": [
               {
                 "name": "AriaLabelingProps",
-                "fileName": "node_modules/.pnpm/@react-types+shared@3.34.0_react@18.3.1/node_modules/@react-types/shared/src/dom.d.ts"
+                "fileName": "node_modules/.pnpm/@react-types+shared@3.37.1_@types+react@18.3.20_react@18.3.1/node_modules/@react-types/shared/src/dom.d.ts"
               }
             ]
           },
@@ -396,12 +396,12 @@
             "defaultValue": null,
             "parent": {
               "name": "AriaOverlayProps",
-              "fileName": "node_modules/.pnpm/react-aria@3.48.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/react-aria/dist/types/src/overlays/useOverlay.d.ts"
+              "fileName": "node_modules/.pnpm/react-aria@3.54.0_@types+react@18.3.20_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/react-aria/dist/types/src/overlays/useOverlay.d.ts"
             },
             "declarations": [
               {
                 "name": "AriaOverlayProps",
-                "fileName": "node_modules/.pnpm/react-aria@3.48.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/react-aria/dist/types/src/overlays/useOverlay.d.ts"
+                "fileName": "node_modules/.pnpm/react-aria@3.54.0_@types+react@18.3.20_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/react-aria/dist/types/src/overlays/useOverlay.d.ts"
               }
             ]
           },
@@ -417,12 +417,12 @@
             },
             "parent": {
               "name": "AriaModalOverlayProps",
-              "fileName": "node_modules/.pnpm/react-aria@3.48.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/react-aria/dist/types/src/overlays/useModalOverlay.d.ts"
+              "fileName": "node_modules/.pnpm/react-aria@3.54.0_@types+react@18.3.20_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/react-aria/dist/types/src/overlays/useModalOverlay.d.ts"
             },
             "declarations": [
               {
                 "name": "AriaModalOverlayProps",
-                "fileName": "node_modules/.pnpm/react-aria@3.48.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/react-aria/dist/types/src/overlays/useModalOverlay.d.ts"
+                "fileName": "node_modules/.pnpm/react-aria@3.54.0_@types+react@18.3.20_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/react-aria/dist/types/src/overlays/useModalOverlay.d.ts"
               }
             ]
           },
@@ -438,12 +438,54 @@
             },
             "parent": {
               "name": "AriaModalOverlayProps",
-              "fileName": "node_modules/.pnpm/react-aria@3.48.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/react-aria/dist/types/src/overlays/useModalOverlay.d.ts"
+              "fileName": "node_modules/.pnpm/react-aria@3.54.0_@types+react@18.3.20_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/react-aria/dist/types/src/overlays/useModalOverlay.d.ts"
             },
             "declarations": [
               {
                 "name": "AriaModalOverlayProps",
-                "fileName": "node_modules/.pnpm/react-aria@3.48.0_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/react-aria/dist/types/src/overlays/useModalOverlay.d.ts"
+                "fileName": "node_modules/.pnpm/react-aria@3.54.0_@types+react@18.3.20_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/react-aria/dist/types/src/overlays/useModalOverlay.d.ts"
+              }
+            ]
+          },
+          "isEntering": {
+            "name": "isEntering",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the modal is currently performing an entry animation. Content outside the modal is\nnot hidden from assistive technology until the animation completes, so that the screen reader\ncursor is not forced into the modal before it is ready.\nWhether the dialog is currently performing an entry animation. Focus is not moved into the\ndialog until the animation completes, since moving the screen reader cursor may cause scrolling\nthat interrupts the animation.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaModalOverlayProps",
+              "fileName": "node_modules/.pnpm/react-aria@3.54.0_@types+react@18.3.20_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/react-aria/dist/types/src/overlays/useModalOverlay.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaModalOverlayProps",
+                "fileName": "node_modules/.pnpm/react-aria@3.54.0_@types+react@18.3.20_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/react-aria/dist/types/src/overlays/useModalOverlay.d.ts"
+              },
+              {
+                "name": "AriaDialogProps",
+                "fileName": "node_modules/.pnpm/react-aria@3.54.0_@types+react@18.3.20_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/react-aria/dist/types/src/dialog/useDialog.d.ts"
+              }
+            ]
+          },
+          "UNSTABLE_overrideFocus": {
+            "name": "UNSTABLE_overrideFocus",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to override the `focus()` method so it does not scroll the page.\nThis is temporary and will be removed after fully testing all overlays.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaModalOverlayProps",
+              "fileName": "node_modules/.pnpm/react-aria@3.54.0_@types+react@18.3.20_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/react-aria/dist/types/src/overlays/useModalOverlay.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaModalOverlayProps",
+                "fileName": "node_modules/.pnpm/react-aria@3.54.0_@types+react@18.3.20_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/react-aria/dist/types/src/overlays/useModalOverlay.d.ts"
               }
             ]
           },
@@ -651,7 +693,7 @@
         },
         "id": {
           "name": "id",
-          "description": "The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id).",
+          "description": "The element's unique identifier. See\n[MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id).",
           "type": {
             "required": false,
             "name": "string"
@@ -724,7 +766,7 @@
         },
         "aria-details": {
           "name": "aria-details",
-          "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+          "description": "Identifies the element (or elements) that provide a detailed, extended description for the\nobject.",
           "type": {
             "required": false,
             "name": "string"
@@ -778,6 +820,32 @@
             },
             "defaultValue": {
               "summary": "false"
+            }
+          }
+        },
+        "isEntering": {
+          "name": "isEntering",
+          "description": "Whether the modal is currently performing an entry animation. Content outside the modal is\nnot hidden from assistive technology until the animation completes, so that the screen reader\ncursor is not forced into the modal before it is ready.\nWhether the dialog is currently performing an entry animation. Focus is not moved into the\ndialog until the animation completes, since moving the screen reader cursor may cause scrolling\nthat interrupts the animation.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "UNSTABLE_overrideFocus": {
+          "name": "UNSTABLE_overrideFocus",
+          "description": "Whether to override the `focus()` method so it does not scroll the page.\nThis is temporary and will be removed after fully testing all overlays.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
             }
           }
         },
