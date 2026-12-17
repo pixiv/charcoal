@@ -1,6 +1,6 @@
 {
   "name": "@charcoal-ui/react-sandbox",
-  "version": "6.5.0-beta.1",
+  "version": "6.5.1",
   "license": "Apache-2.0",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -22,7 +22,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "devDependencies": {
-    "@babel/core": "7.28.5",
+    "@babel/core": "7.29.6",
     "@babel/parser": "7.28.5",
     "@testing-library/jest-dom": "catalog:",
     "@testing-library/react": "catalog:",

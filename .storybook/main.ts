@@ -11,7 +11,6 @@ const generalConfig: Omit<ViteStorybookConfig, 'framework'> = {
   addons: [
     '@storybook/addon-a11y',
     '@storybook/addon-links',
-    '@vueless/storybook-dark-mode',
     '@storybook/addon-themes',
     {
       name: '@storybook/addon-docs',
@@ -23,7 +22,22 @@ const generalConfig: Omit<ViteStorybookConfig, 'framework'> = {
         },
       },
     },
+    '@storybook/addon-vitest',
     '@storybook/addon-mcp',
+    ...(process.env.STORYBOOK_VISUAL === '1'
+      ? [path.resolve(import.meta.dirname, 'image-snapshots.preset.ts')]
+      : []),
+  ],
+  storySorts: [
+    {
+      order: [
+        'README',
+        'react',
+        ['*', 'internals'],
+        '*',
+        ['README', 'Custom', 'SSR Guide', '*'],
+      ],
+    },
   ],
   staticDirs: ['./static'],
   typescript: {
