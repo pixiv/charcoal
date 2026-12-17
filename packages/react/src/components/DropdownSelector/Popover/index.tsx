@@ -46,9 +46,12 @@ export default function Popover(props: PopoverProps) {
     {
       close: props.onClose,
       isOpen: props.isOpen,
+      // カーソル座標での配置は使わない。null のときはトリガー基準のまま
+      point: null,
       // never used
       open: _empty,
       setOpen: _empty,
+      setPoint: _empty,
       toggle: _empty,
     },
   )
