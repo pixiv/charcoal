@@ -62,6 +62,12 @@ jobs:
           git commit -m 'chore: publish [skip ci]'
           git tag -a "v$version" -m "v$version"
 
+      - name: Sync plugin version
+        run: |
+          node misc/sync-plugin-version.mts
+          git add -u
+          git diff --cached --quiet || git commit -m "chore: sync plugin version [skip ci]"
+
       - name: Build & Publish to npmjs
         run: pnpm release --tag ${{ github.event.inputs.release_tag }}
         env:
