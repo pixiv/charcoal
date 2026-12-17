@@ -1,3 +1,5 @@
+import '@charcoal-ui/icons'
+import './scroll-marker.css'
 import { Meta, StoryObj } from '@storybook/react-vite'
 import { useState, type CSSProperties } from 'react'
 import Carousel from '.'
@@ -65,6 +67,7 @@ export default {
     fullWidth: { control: 'boolean' },
     navigationButtons: { control: 'boolean' },
     indicator: { control: 'boolean' },
+    nativeIndicator: { control: 'boolean' },
     // react-sandbox 互換コールバックを Actions パネルで確認できるようにする。
     onScroll: { action: 'onScroll' },
     onResize: { action: 'onResize' },
@@ -110,6 +113,17 @@ export const NavigationButtonsOnSizeS: StoryObj<typeof Carousel> = {
 
 export const IndicatorOnSizeM: StoryObj<typeof Carousel> = {
   args: { size: 'M', indicator: true },
+}
+
+// 対応ブラウザでは dot が ::scroll-marker になる（scroll-marker.css の読み込みが必要）。
+export const NativeIndicator: StoryObj<typeof Carousel> = {
+  tags: ['skip-test'],
+  args: {
+    size: 'S',
+    nativeIndicator: true,
+    children: fullWidthImages,
+    gap: 0,
+  },
 }
 
 // 横幅が確定したスロット（番号付き）

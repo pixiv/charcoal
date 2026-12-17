@@ -155,3 +155,39 @@ describe('loop の clone スライド', () => {
     expect(onClick).toHaveBeenCalledTimes(1)
   })
 })
+
+describe('indicator の dot', () => {
+  it('実際のクリックは source=indicator で onChange に届く', async () => {
+    const onChange = vi.fn()
+    const { container } = render(
+      <div style={{ width: 400 }}>
+        <Carousel size="S" indicator onChange={onChange}>
+          {slides}
+        </Carousel>
+      </div>,
+    )
+    const dots = container.querySelectorAll<HTMLElement>(
+      '.charcoal-carousel__indicator__item',
+    )
+    expect(dots[2].checkVisibility()).toBe(true)
+
+    // trusted click とその後の scroll イベントは React の act() 管理外で
+    // 発火するため、この区間だけ act 警告を無効化する。
+    const g = globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
+    g.IS_REACT_ACT_ENVIRONMENT = false
+    try {
+      await userEvent.click(dots[2])
+      await vi.waitFor(
+        () => {
+          expect(onChange).toHaveBeenCalledExactlyOnceWith({
+            index: 2,
+            source: 'indicator',
+          })
+        },
+        { timeout: 3000 },
+      )
+    } finally {
+      g.IS_REACT_ACT_ENVIRONMENT = true
+    }
+  })
+})

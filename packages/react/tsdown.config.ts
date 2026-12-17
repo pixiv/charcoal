@@ -3,6 +3,7 @@ import postcss from 'postcss'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import pluginBabel from '@rollup/plugin-babel'
+import postcssConfig from './postcss.config.mjs'
 
 export default defineConfig({
   entry: ['src/index.ts'],
@@ -116,5 +117,21 @@ export default defineConfig({
 
     // eslint-disable-next-line no-console
     console.log(`transformed dist/layered.css`)
+
+    // index.css に含めないオプトインの CSS。index.ts から import すると
+    // index.css に混ざるため、ここで個別に出力する。
+    const scrollMarkerSrcPath = path.resolve(
+      import.meta.dirname,
+      './src/components/Carousel/scroll-marker.css',
+    )
+    const scrollMarkerDistPath = path.join(
+      distDir,
+      'carousel-scroll-marker.css',
+    )
+    const scrollMarkerCssOutput = await postcss(postcssConfig.plugins).process(
+      await fs.readFile(scrollMarkerSrcPath, 'utf-8'),
+      { from: scrollMarkerSrcPath, to: scrollMarkerDistPath, map: false },
+    )
+    await fs.writeFile(scrollMarkerDistPath, scrollMarkerCssOutput.css)
   },
 })

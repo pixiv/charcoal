@@ -1,4 +1,12 @@
-import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type MouseEvent,
+  type RefObject,
+} from 'react'
 import { useIsomorphicLayoutEffect } from '../../_lib/useIsomorphicLayoutEffect'
 import { findNextSlideScrollLeft } from './autoplay/findNextSlideScrollLeft'
 import {
@@ -58,6 +66,7 @@ export type CarouselScrollerResult = Readonly<{
   ) => void
   scrollToNextSlide: (source: CarouselChangeSource) => void
   onItemResize: () => void
+  onMarkerSelect: (e: MouseEvent | KeyboardEvent) => void
   resetScroll: () => void
   // loop 時に各端へ描画すべき clone 枚数（実測から算出。初回 render は 0）
   loopCloneCount: number
@@ -347,6 +356,21 @@ export function useCarouselScroller(
     }
   }, [scrollerRef, intent, teleport])
 
+  const onMarkerSelect = useCallback(
+    (e: MouseEvent | KeyboardEvent) => {
+      // pseudoTarget は TypeScript の DOM 型定義に無い。非対応ブラウザでは undefined。
+      const { pseudoTarget } = e.nativeEvent as {
+        pseudoTarget?: { type: string } | null
+      }
+      if (pseudoTarget?.type !== '::scroll-marker') return
+      // キーボードでの選択では click が発火しない
+      if ('key' in e && e.key !== 'Enter' && e.key !== ' ') return
+      initialScrollActive.current = false
+      intent.dispatch({ type: 'drive', source: 'indicator', target: null })
+    },
+    [intent],
+  )
+
   // memo 化された CarouselItem には安定参照で渡す（identity が変わると memo が無効化される）。
   const onItemResize = useCallback(() => remeasureRef.current(), [])
 
@@ -416,6 +440,7 @@ export function useCarouselScroller(
     scrollByStep,
     scrollToNextSlide,
     onItemResize,
+    onMarkerSelect,
     resetScroll,
     // cloneCount state は effect 更新で 1 render 遅れるため、children が空に
     // 変わった直後の render でも消費側が stale な枚数を見ないよう同期的に丸める。

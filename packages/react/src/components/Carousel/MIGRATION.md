@@ -16,12 +16,12 @@
 
 ## 概要
 
-|                | sandbox (`@charcoal-ui/react-sandbox`) | react (`@charcoal-ui/react`)                    |
-| -------------- | -------------------------------------- | ----------------------------------------------- |
-| スクロール     | react-spring による JS アニメーション  | ネイティブ overflow + CSS `scroll-snap`         |
-| 子要素         | `children`（任意のノード）             | `children`（1 直接子要素 = 1 スライド）         |
-| インジケーター | なし                                   | CSS `::scroll-marker` / JS フォールバックの dot |
-| スタイル       | styled-components                      | プレーン CSS（`index.css`）                     |
+|                | sandbox (`@charcoal-ui/react-sandbox`) | react (`@charcoal-ui/react`)            |
+| -------------- | -------------------------------------- | --------------------------------------- |
+| スクロール     | react-spring による JS アニメーション  | ネイティブ overflow + CSS `scroll-snap` |
+| 子要素         | `children`（任意のノード）             | `children`（1 直接子要素 = 1 スライド） |
+| インジケーター | なし                                   | dot（`button`）                         |
+| スタイル       | styled-components                      | プレーン CSS（`index.css`）             |
 
 ## import
 
@@ -74,6 +74,7 @@ sandbox と同じく子ノードを直接渡し、スライドの寸法は sandb
 | —                                                 | `size: 'S' \| 'M'`（既定 `'M'`）                     | 新規。`S` は 1 枚全幅 + `mandatory` スナップ                                                                                                                               |
 | —                                                 | `navigationButtons?: boolean`                        | 既定は `size === 'M'`                                                                                                                                                      |
 | —                                                 | `indicator?: boolean`                                | 既定は `size === 'S'`                                                                                                                                                      |
+| —                                                 | `nativeIndicator?: boolean`（既定 `false`）          | 新規。dot をブラウザ標準の `::scroll-marker` に切り替える。[専用 CSS の読み込み](#ネイティブの-scroll-marker-を使う)が必要                                                 |
 | —                                                 | `fullWidth?: boolean`（既定 `false`）                | `100vw` 表示                                                                                                                                                               |
 | —                                                 | `className?: string`                                 | ルートに付与                                                                                                                                                               |
 | —                                                 | `scrollSnap?: { type?; align? }`                     | `type`: `none`/`proximity`/`mandatory`、`align`: `center`/`start`。未指定で M=none / S=mandatory / center                                                                  |
@@ -93,8 +94,8 @@ sandbox と同じく子ノードを直接渡し、スライドの寸法は sandb
   既定は `M` が `none`（スナップなし。`scrollStep`＝0.75×表示幅ちょうど進む。sandbox の進み量と一致）、
   `S` が `mandatory`（1 枚全幅で必ずスナップ）。`scrollSnap` prop で `proximity`/`mandatory` も選べる。
   ※アニメーションは native smooth scroll で、sandbox（react-spring）とイージング/連打時の積算挙動は異なる。
-- **インジケーター**: 新規。`indicator` 有効時に dot を表示（CSS Scroll Markers 対応環境では `::scroll-marker`、
-  非対応環境では JS フォールバック）。
+- **インジケーター**: 新規。`indicator` 有効時に dot（`button`）を表示。ブラウザ標準の
+  `::scroll-marker` に切り替える場合は「[ネイティブの scroll marker を使う](#ネイティブの-scroll-marker-を使う)」を参照。
 - **キーボード操作**: スクローラーが `tabIndex={0}` でフォーカス可能になり、`←` / `→` で 1 ステップスクロール。
   フォーカスリングは charcoal 標準（`box-shadow: 0 0 0 4px rgba(0, 150, 250, 0.32)`）。
 - **`loop` 時のスライド内 `id` / `name` は重複する**: clone 方式の制約として、スライドの
@@ -174,3 +175,31 @@ sandbox と同じく子ノードを直接渡し、スライドの寸法は sandb
 渡る（native smooth scroll は新しい呼び出しで残距離を破棄するため、目標を積算して連打を
 成立させる）。上の例のような「残り全部」計算は目標位置基準で行われ、静止後・ユーザーの
 手動スクロール後は実座標に戻る。
+
+## ネイティブの scroll marker を使う
+
+`carousel-scroll-marker.css` を読み込み、切り替えたい Carousel に `nativeIndicator` を渡すと、
+CSS Scroll Markers 対応ブラウザ（Chrome 135 以降）では dot が JS 製の `button` から
+`::scroll-marker` に切り替わる。JS の読み込み前でも dot が動く。非対応ブラウザでは JS 製の dot の
+まま変わらない。
+
+```ts
+import '@charcoal-ui/react/dist/index.css'
+import '@charcoal-ui/react/dist/carousel-scroll-marker.css'
+```
+
+```tsx
+<Carousel size="S" nativeIndicator>
+  {slides}
+</Carousel>
+```
+
+CSS の読み込みと `nativeIndicator` の片方だけでは切り替わらず、JS 製の dot のままになる。
+`layered.css` を使う場合も同じファイルを読み込む。`index.css` との読み込み順は問わない。
+
+- **Next.js 16.2.0 未満の Turbopack では CSS を読み込まないこと**: 未知の擬似要素をエラーとして扱うため、
+  ビルドが失敗する。16.2.0 以降の Turbopack と webpack は問題ない。
+- **marker を選んだ直後の矢印キーでは `onChange` が発火しない**: Chrome は marker を選ぶと
+  フォーカスを `body` に戻し、続く矢印キーはブラウザが直接スクロールするため。
+- **`event.pseudoTarget` 非対応のブラウザでは `onChange` の `source` が正確でない**: marker の
+  クリックは `indicator` ではなく `pointer` になり、Enter / Space で選んだときは発火しない。
