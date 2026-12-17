@@ -50,6 +50,6 @@ overrides:
   # Keep older minimatch majors for their consumers' legacy call conventions.
   'minimatch@>=7 <11.0.10': 11.0.10
   # import-x 4.17 imports the makeRe export removed in minimatch 11.
-  '@pixiv/eslint-config@2.0.2>eslint-plugin-import-x': 4.18.1
+  '@pixiv/eslint-config@2.0.3>eslint-plugin-import-x': 4.18.1
   # The shared ESLint config still pins the Storybook 10 plugin.
-  '@pixiv/eslint-config@2.0.2>eslint-plugin-storybook': 11.0.1
+  '@pixiv/eslint-config@2.0.3>eslint-plugin-storybook': 11.0.1
