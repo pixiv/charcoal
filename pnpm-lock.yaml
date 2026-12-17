@@ -78,8 +78,8 @@ overrides:
   '@svgr/cli@8.1.0>glob': 14.0.6
   babel-plugin-istanbul>test-exclude: 8.0.0
   minimatch@>=7 <11.0.10: 11.0.10
-  '@pixiv/eslint-config@2.0.2>eslint-plugin-import-x': 4.18.1
-  '@pixiv/eslint-config@2.0.2>eslint-plugin-storybook': 11.0.1
+  '@pixiv/eslint-config@2.0.3>eslint-plugin-import-x': 4.18.1
+  '@pixiv/eslint-config@2.0.3>eslint-plugin-storybook': 11.0.1
 
 importers:
 
@@ -114,7 +114,7 @@ importers:
         version: 22.0.1
       '@pixiv/eslint-config':
         specifier: 2.0.3
-        version: 2.0.3(@typescript-eslint/utils@8.75.0(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@1.21.7))(typescript@7.0.2))(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@1.21.7))(storybook@11.0.1(@types/react@18.3.20)(prettier@3.10.2)(react@18.3.1))(typescript@7.0.2)
+        version: 2.0.3(@typescript-eslint/utils@8.75.0(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@1.21.7))(typescript@7.0.2))(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@1.21.7))(typescript@7.0.2)
       '@playwright/test':
         specifier: 1.65.2
         version: 1.65.2
@@ -4226,6 +4226,9 @@ packages:
   es-module-lexer@2.3.2:
     resolution: {integrity: sha512-poHGpORABojJJucnV9KbOavETW8lBVnphkW77ER5/BQ5Fz7oXSoCNek7IH3vR5nRjdsEz926ibFYX8KtLQmdyw==}
 
+  es-module-lexer@3.0.5:
+    resolution: {integrity: sha512-RNq2lKJw53c7z9QRHeiKeA6Ez0oikOqiBGdmxQhKDxEiOX1g5QJR4IoFVwicn8uCZcRWNrXC3NZaJihgK7aEbg==}
+
   es-object-atoms@1.1.1:
     resolution: {integrity: sha512-FGgH2h8zKNim9ljj7dankFPcICIK9Cp5bm+c2gQSYePhpaG5+esrLODihIorn+Pe6FGJzWhXQotPv73jTaldXA==}
     engines: {node: '>= 0.4'}
@@ -4290,8 +4293,8 @@ packages:
       unrs-resolver:
         optional: true
 
-  eslint-plugin-import-x@4.17.1:
-    resolution: {integrity: sha512-4cdstYkKCyjumM2Q9NSI03K8D2a9F4Ssz33K2lv2hQa4KmR9jPLwk3uWGtNvclfqBrPGfGuMBwsGMbe6dMRbfg==}
+  eslint-plugin-import-x@4.18.1:
+    resolution: {integrity: sha512-D1h++38NS2Z40zf8jbd2OHqDrnIFRKpdp8sL0jP4xSDGZj6MNwEQua8F+r3tOWjcHrsWuhHOJ7wASWioJ31tfg==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
     peerDependencies:
       '@typescript-eslint/utils': ^8.56.0
@@ -4327,11 +4330,10 @@ packages:
     peerDependencies:
       eslint: ^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7
 
-  eslint-plugin-storybook@10.5.4:
-    resolution: {integrity: sha512-IEG6GK9iMKH45WxiBUoDu3AajUyz+AcRXsLRkwnsNz9TwzZI6tbyHgdZ1Tkvs2RXOovYUYYksNpbtnmY746LAw==}
+  eslint-plugin-storybook@11.0.1:
+    resolution: {integrity: sha512-SPCPRU+lKgH+VQT/DuWgZNZrEF0pXAdfODYxNz6XEoiqdXx9/5slYi37gjjz2eCqUnEBArqiZ+Vz6A7r1a5sYw==}
     peerDependencies:
       eslint: '>=8'
-      storybook: ^10.5.4
 
   eslint-scope@9.1.2:
     resolution: {integrity: sha512-xS90H51cKw0jltxmvmHy2Iai1LIqrfbw57b79w/J7MfvDfkIkFZ+kj6zC3BjtUwh150HsSSdxXZcsuv72miDFQ==}
@@ -8036,7 +8038,7 @@ snapshots:
       '@types/node': 20.5.1
       chalk: 4.1.2
       cosmiconfig: 8.3.6(typescript@5.9.3)
-      cosmiconfig-typescript-loader: 4.4.0(@types/node@20.5.1)(cosmiconfig@8.3.6(@typescript/typescript6@6.0.2))(ts-node@10.9.2(@types/node@22.14.1)(@typescript/typescript6@6.0.2))(typescript@5.9.3)
+      cosmiconfig-typescript-loader: 4.4.0(@types/node@20.5.1)(cosmiconfig@8.3.6(typescript@5.9.3))(ts-node@10.9.2(@types/node@20.5.1)(typescript@5.9.3))(typescript@5.9.3)
       lodash.isplainobject: 4.0.6
       lodash.merge: 4.6.2
       lodash.uniq: 4.5.0
@@ -9132,7 +9134,7 @@ snapshots:
   '@oxc-resolver/binding-win32-x64-msvc@11.21.2':
     optional: true
 
-  '@pixiv/eslint-config@2.0.3(@typescript-eslint/utils@8.75.0(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@1.21.7))(typescript@7.0.2))(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@1.21.7))(storybook@11.0.1(@types/react@18.3.20)(prettier@3.10.2)(react@18.3.1))(typescript@7.0.2)':
+  '@pixiv/eslint-config@2.0.3(@typescript-eslint/utils@8.75.0(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@1.21.7))(typescript@7.0.2))(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@1.21.7))(typescript@7.0.2)':
     dependencies:
       '@eslint/compat': 2.1.0(eslint@10.16.0(jiti@1.21.7))
       '@eslint/eslintrc': 3.3.6
@@ -9142,19 +9144,18 @@ snapshots:
       '@typescript-eslint/parser': 8.65.0(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@1.21.7))
       eslint: 10.16.0(jiti@1.21.7)
       eslint-config-prettier: 10.1.8(eslint@10.16.0(jiti@1.21.7))
-      eslint-plugin-import-x: 4.17.1(@typescript-eslint/utils@8.75.0(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@1.21.7))(typescript@7.0.2))(eslint@10.16.0(jiti@1.21.7))
+      eslint-plugin-import-x: 4.18.1(@typescript-eslint/utils@8.75.0(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@1.21.7))(typescript@7.0.2))(eslint@10.16.0(jiti@1.21.7))
       eslint-plugin-jsx-a11y: 6.10.2(eslint@10.16.0(jiti@1.21.7))
       eslint-plugin-react: 7.37.5(eslint@10.16.0(jiti@1.21.7))
       eslint-plugin-react-compiler: 19.0.0-beta-ebf51a3-20250411(eslint@10.16.0(jiti@1.21.7))
       eslint-plugin-react-hooks: 7.1.1(eslint@10.16.0(jiti@1.21.7))
-      eslint-plugin-storybook: 10.5.4(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@1.21.7))(storybook@11.0.1(@types/react@18.3.20)(prettier@3.10.2)(react@18.3.1))(typescript@7.0.2)
+      eslint-plugin-storybook: 11.0.1(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@1.21.7))(typescript@7.0.2)
       globals: 17.8.0
       typescript-eslint: 8.65.0(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@1.21.7))
     transitivePeerDependencies:
       - '@typescript-eslint/utils'
       - '@typescript/native'
       - eslint-import-resolver-node
-      - storybook
       - supports-color
       - typescript
 
@@ -10730,7 +10731,7 @@ snapshots:
 
   convert-source-map@2.0.0: {}
 
-  cosmiconfig-typescript-loader@4.4.0(@types/node@20.5.1)(cosmiconfig@8.3.6(@typescript/typescript6@6.0.2))(ts-node@10.9.2(@types/node@22.14.1)(@typescript/typescript6@6.0.2))(typescript@5.9.3):
+  cosmiconfig-typescript-loader@4.4.0(@types/node@20.5.1)(cosmiconfig@8.3.6(typescript@5.9.3))(ts-node@10.9.2(@types/node@20.5.1)(typescript@5.9.3))(typescript@5.9.3):
     dependencies:
       '@types/node': 20.5.1
       cosmiconfig: 8.3.6(typescript@5.9.3)
@@ -11143,6 +11144,8 @@ snapshots:
 
   es-module-lexer@2.3.2: {}
 
+  es-module-lexer@3.0.5: {}
+
   es-object-atoms@1.1.1:
     dependencies:
       es-errors: 1.3.0
@@ -11226,11 +11229,13 @@ snapshots:
     optionalDependencies:
       unrs-resolver: 1.13.0
 
-  eslint-plugin-import-x@4.17.1(@typescript-eslint/utils@8.75.0(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@1.21.7))(typescript@7.0.2))(eslint@10.16.0(jiti@1.21.7)):
+  eslint-plugin-import-x@4.18.1(@typescript-eslint/utils@8.75.0(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@1.21.7))(typescript@7.0.2))(eslint@10.16.0(jiti@1.21.7)):
     dependencies:
       '@typescript-eslint/types': 8.75.0
+      cjs-module-lexer: 2.3.0
       comment-parser: 1.4.11
       debug: 4.4.3(supports-color@5.5.0)
+      es-module-lexer: 3.0.5
       eslint: 10.16.0(jiti@1.21.7)
       eslint-import-context: 0.1.9(unrs-resolver@1.13.0)
       is-glob: 4.0.3
@@ -11307,12 +11312,11 @@ snapshots:
       string.prototype.matchall: 4.1.0
       string.prototype.repeat: 1.0.0
 
-  eslint-plugin-storybook@10.5.4(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@1.21.7))(storybook@11.0.1(@types/react@18.3.20)(prettier@3.10.2)(react@18.3.1))(typescript@7.0.2):
+  eslint-plugin-storybook@11.0.1(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@1.21.7))(typescript@7.0.2):
     dependencies:
       '@typescript-eslint/types': 8.75.0
       '@typescript-eslint/utils': 8.75.0(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@1.21.7))(typescript@7.0.2)
       eslint: 10.16.0(jiti@1.21.7)
-      storybook: 11.0.1(@types/react@18.3.20)(prettier@3.10.2)(react@18.3.1)
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
