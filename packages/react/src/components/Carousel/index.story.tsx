@@ -1,3 +1,4 @@
+import '@charcoal-ui/icons'
 import './scroll-marker.css'
 import { Meta, StoryObj } from '@storybook/react-vite'
 import { useState, type CSSProperties } from 'react'
