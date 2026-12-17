@@ -392,6 +392,75 @@
           ],
           "warning": "Incomplete snippet: `makeSampleImages` could not be resolved statically."
         },
+        "react-carousel--native-indicator": {
+          "id": "react-carousel--native-indicator",
+          "name": "Native Indicator",
+          "snippet": "const NativeIndicator = () => (\n  <Carousel\n    size=\"S\"\n    hasGradient={false}\n    fullWidth={false}\n    scrollStep={0.75}\n    gap={0}\n    nativeIndicator\n  >\n    {makeSampleImages({ width: '100%', height: '100%' })}\n  </Carousel>\n);",
+          "template": [
+            "const NativeIndicator = () => (\n  <Carousel",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"S\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasGradient",
+              "text": "\n    hasGradient={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": "\n    fullWidth={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scrollStep",
+              "text": "\n    scrollStep={0.75}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": "\n    gap={0}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "nativeIndicator",
+              "text": "\n    nativeIndicator",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "hasGradient",
+                "fullWidth",
+                "scrollStep",
+                "gap",
+                "nativeIndicator",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {makeSampleImages({ width: '100%', height: '100%' })}",
+              "space": "\n    "
+            },
+            "\n  </Carousel>\n);"
+          ],
+          "warning": "Incomplete snippet: `makeSampleImages` could not be resolved statically."
+        },
         "react-carousel--default-scroll-center": {
           "id": "react-carousel--default-scroll-center",
           "name": "Default Scroll Center",

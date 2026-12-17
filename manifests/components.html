@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">8/43 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">40/43 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/43 without API description</a><span class="filter-pill ok" aria-disabled="true">224 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">11/224 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">31 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">8/43 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">40/43 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/43 without API description</a><span class="filter-pill ok" aria-disabled="true">225 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">12/225 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">31 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -1256,9 +1256,9 @@ variant?: &quot;Primary&quot; | &quot;Default&quot; | &quot;Overlay&quot; | &quo
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Carousel</h2>
       <div class="badges">
-        <label for="c-2-react-carousel-props" class="badge ok as-toggle">20 prop types</label>
+        <label for="c-2-react-carousel-props" class="badge ok as-toggle">21 prop types</label>
         <label for="c-2-react-carousel-info" class="badge info as-toggle">1 info</label>
-        <label for="c-2-react-carousel-stories" class="badge ok as-toggle">19 stories · 11 incomplete</label>
+        <label for="c-2-react-carousel-stories" class="badge ok as-toggle">20 stories · 12 incomplete</label>
         
         
       </div>
@@ -1292,7 +1292,7 @@ variant?: &quot;Primary&quot; | &quot;Default&quot; | &quot;Overlay&quot; | &quo
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">20 prop types</span>
+              <span class="badge ok">21 prop types</span>
             </div>
             <pre><code>Component: packages/react/src/components/Carousel/index.tsx::default</code></pre>
             <pre><code>Props:</code></pre>
@@ -1317,6 +1317,8 @@ indicator?: boolean
 key?: Key | null | undefined
 
 loop?: boolean = false
+
+nativeIndicator?: boolean = false
 
 navigationButtons?: boolean
 
@@ -1456,6 +1458,27 @@ size?: &quot;S&quot; | &quot;M&quot; = &#39;M&#39;</code></pre>
     indicator
   &gt;
     {makeSampleImages({ width: 280, height: 210 })}
+  &lt;/Carousel&gt;
+);</code></pre>
+              <div class="snippet-warning">Incomplete snippet: `makeSampleImages` could not be resolved statically.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Native Indicator</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>const NativeIndicator = () =&gt; (
+  &lt;Carousel
+    size=&quot;S&quot;
+    hasGradient={false}
+    fullWidth={false}
+    scrollStep={0.75}
+    gap={0}
+    nativeIndicator
+  &gt;
+    {makeSampleImages({ width: &#39;100%&#39;, height: &#39;100%&#39; })}
   &lt;/Carousel&gt;
 );</code></pre>
               <div class="snippet-warning">Incomplete snippet: `makeSampleImages` could not be resolved statically.</div>

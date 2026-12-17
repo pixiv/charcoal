@@ -109,6 +109,27 @@
               }
             ]
           },
+          "nativeIndicator": {
+            "name": "nativeIndicator",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "packages/react/src/components/Carousel/index.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/react/src/components/Carousel/index.tsx"
+              }
+            ]
+          },
           "size": {
             "name": "size",
             "required": false,
@@ -482,6 +503,22 @@
           "table": {
             "type": {
               "summary": "boolean"
+            }
+          }
+        },
+        "nativeIndicator": {
+          "name": "nativeIndicator",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
             }
           }
         },
