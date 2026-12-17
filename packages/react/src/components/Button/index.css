@@ -23,9 +23,9 @@
   user-select: none;
   white-space: nowrap;
   border-radius: 999999px;
-  font-size: 14px;
-  line-height: 22px;
-  font-weight: bold;
+  font-size: var(--charcoal-text-font-size-body);
+  line-height: var(--charcoal-text-line-height-body);
+  font-weight: var(--charcoal-text-font-weight-bold);
   color: var(--charcoal-color-text-default);
   background-color: var(
     --charcoal-color-container-secondary-default-a,
@@ -141,6 +141,8 @@
   &[data-size='S'] {
     padding: 0 16px;
     height: 32px;
+    font-size: var(--charcoal-text-font-size-caption-m);
+    line-height: var(--charcoal-text-line-height-caption-m);
   }
 
   &[data-full-width='true'] {

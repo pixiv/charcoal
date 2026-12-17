@@ -1,6 +1,6 @@
 .charcoal-dropdown-selector-menu-item {
-  font-size: 14px;
-  line-height: 22px;
+  font-size: var(--charcoal-text-font-size-body);
+  line-height: var(--charcoal-text-line-height-body);
   color: var(--charcoal-color-text-secondary-default);
   padding: 9px 0;
 
@@ -25,8 +25,8 @@
 }
 
 .charcoal-dropdown-selector-menu-secondary {
-  font-size: 12px;
-  line-height: 20px;
+  font-size: var(--charcoal-text-font-size-caption-s);
+  line-height: var(--charcoal-text-line-height-caption-s);
   color: var(--charcoal-color-text-tertiary-default);
   padding-bottom: 9px;
 
