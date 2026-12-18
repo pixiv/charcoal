@@ -10,6 +10,26 @@ permissions:
   contents: read
 
 jobs:
+  skills:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: agentskills/agentskills
+          ref: 83021e2be457a9b6679148719c1f6074f0ad975e
+          path: .skills-ref
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install ./.skills-ref/skills-ref
+      - name: Validate public skills
+        run: |
+          for skill in skills/*/; do
+            test -f "${skill}SKILL.md" || { echo "Missing ${skill}SKILL.md"; exit 1; }
+            skills-ref validate "$skill"
+          done
+
   build:
     runs-on: ubuntu-26.04
     steps:
