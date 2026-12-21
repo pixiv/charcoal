@@ -90,6 +90,18 @@ describe.each([
       },
     )
 
+    it('scopes the text density selectors to Design Token 2.0', () => {
+      const unscoped = rules
+        .flatMap((rule) => rule.selectors)
+        .filter(
+          (selector) =>
+            selector.includes('.ch-text-dn-') &&
+            !selector.includes('.ch-token-v2'),
+        )
+
+      expect(unscoped).toEqual([])
+    })
+
     describe.each(keys)(`[${description}] Category: %s`, (category) => {
       const _category = category as keyof typeof token
       const tokens = token[_category]

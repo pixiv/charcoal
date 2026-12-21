@@ -721,9 +721,9 @@
   --charcoal-color-border-hud: var(--charcoal-color-background-default);
 }
 :root.ch-token-v2.ch-text-dn-default,
+:root.ch-token-v2 .ch-text-dn-default,
 :root .ch-token-v2.ch-text-dn-default,
-:root.ch-text-dn-default,
-:root .ch-text-dn-default {
+:root .ch-token-v2 .ch-text-dn-default {
   --charcoal-text-line-height-paragraph: var(--charcoal-text-line-height-20);
   --charcoal-text-line-height-heading-xxxs: var(--charcoal-text-line-height-5);
   --charcoal-text-line-height-heading-xxxl: var(--charcoal-text-line-height-70);
@@ -756,9 +756,9 @@
   --charcoal-text-font-size-body: var(--charcoal-text-font-size-10);
 }
 :root.ch-token-v2.ch-text-dn-compact,
+:root.ch-token-v2 .ch-text-dn-compact,
 :root .ch-token-v2.ch-text-dn-compact,
-:root.ch-text-dn-compact,
-:root .ch-text-dn-compact {
+:root .ch-token-v2 .ch-text-dn-compact {
   --charcoal-text-line-height-paragraph: var(--charcoal-text-line-height-10);
   --charcoal-text-line-height-heading-xxxs: var(--charcoal-text-line-height-1);
   --charcoal-text-line-height-heading-xxxl: var(--charcoal-text-line-height-50);
@@ -791,9 +791,9 @@
   --charcoal-text-font-size-body: var(--charcoal-text-font-size-5);
 }
 :root.ch-token-v2.ch-text-dn-cozy,
+:root.ch-token-v2 .ch-text-dn-cozy,
 :root .ch-token-v2.ch-text-dn-cozy,
-:root.ch-text-dn-cozy,
-:root .ch-text-dn-cozy {
+:root .ch-token-v2 .ch-text-dn-cozy {
   --charcoal-text-line-height-paragraph: var(--charcoal-text-line-height-50);
   --charcoal-text-line-height-heading-xxxs: var(--charcoal-text-line-height-10);
   --charcoal-text-line-height-heading-xxxl: var(
