@@ -35,7 +35,7 @@
     0.2s color,
     0.2s background-color,
     0.2s box-shadow;
-  height: 40px;
+  height: max(40px, calc(var(--charcoal-text-line-height-body) + 16px));
 
   &:disabled,
   &[aria-disabled]:not([aria-disabled='false']) {
@@ -140,7 +140,7 @@
 
   &[data-size='S'] {
     padding: 0 16px;
-    height: 32px;
+    height: max(32px, calc(var(--charcoal-text-line-height-caption-m) + 8px));
     font-size: var(--charcoal-text-font-size-caption-m);
     line-height: var(--charcoal-text-line-height-caption-m);
   }

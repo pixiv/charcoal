@@ -3,13 +3,16 @@
   align-items: center;
 
   background-color: var(--charcoal-color-container-secondary-default-a);
-  border-radius: 16px;
+  border-radius: 999999px;
 
   &[data-uniform-segment-width='true'],
   &[data-full-width='true'] {
     display: inline-grid;
     grid-auto-columns: minmax(80px, 1fr);
-    grid-auto-rows: 32px;
+    grid-auto-rows: max(
+      32px,
+      calc(var(--charcoal-text-line-height-body) + 8px)
+    );
     grid-auto-flow: column;
   }
 
@@ -24,11 +27,11 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  height: 32px;
+  height: max(32px, calc(var(--charcoal-text-line-height-body) + 8px));
 
   padding-right: 16px;
   padding-left: 16px;
-  border-radius: 16px;
+  border-radius: 999999px;
   color: var(--charcoal-color-text-secondary-default);
 
   font-size: var(--charcoal-text-font-size-body);
