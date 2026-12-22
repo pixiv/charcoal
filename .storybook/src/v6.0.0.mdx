@@ -159,6 +159,10 @@ Design Token 2.0 では、タイポグラフィの密度を切り替えるクラ
 </div>
 ```
 
+クラスは `.ch-token-v2` と同じ要素か、その内側に付けたときだけ効きます。Design Token 1.0 の画面で指定しても無視されます。
+
+Button、TextField、DropdownSelector、SegmentedControl の高さは、文字の行の高さに合わせて変わります。M 40px / S 32px より低くはならないので、compact と default では今までと同じ高さです。cozy では M の Button、TextField、DropdownSelector が 44px、SegmentedControl が 36px になり、S の Button は 32px のままです。
+
 ## Storybook で確認する
 
 story の `parameters.tokenVersion` に `v2` を指定すると、decorator が `document.documentElement` に `.ch-token-v2` を付けます。story 側で wrapper を追加しなくても Design Token 2.0 の見た目を確認できます。
