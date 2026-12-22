@@ -109,6 +109,13 @@ test('a part keeps the surface it sits on, and is measured from itself', () => {
   expect(styles({ document: label })).not.toContain(onPrimary)
 })
 
+test('opens the instance that was asked for, and gives a lone text its words', () => {
+  const markdown = (only: string) =>
+    describeFigma({ document: screen, components, only }).markdown
+  expect(markdown('1:5')).toContain('- text "value" 60×22 at (4, 4)')
+  expect(markdown('1:4')).toContain('\ntext: "フォローする"\n')
+})
+
 test('a screen taken out of its file is described as it is on its own', () => {
   const section: FigmaNode = {
     id: '2:1',

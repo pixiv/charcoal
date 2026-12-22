@@ -113,6 +113,9 @@ export function describeFigma({
     ...(rootMaterials.length > 0
       ? ['', `The frame's own styles: ${rootMaterials.join('; ')}`]
       : []),
+    ...(root.raw.characters
+      ? ['', `text: ${JSON.stringify(root.raw.characters)}`]
+      : []),
     '',
     'One line per element: the box it occupies, then what it is made of. A value given as',
     '`var(--…)` has a design token and should be written as that token; a bare value with',
@@ -138,6 +141,9 @@ export function describeFigma({
   // with every one. The words are still wanted, so they move up onto the instance's
   // own line — collected first, because a node is written before its children walk.
   //
+  // An instance that is itself what was asked for is opened: closing it would leave
+  // nothing to describe.
+  //
   // `nodes` is in document order, so the outermost enclosing instance is whatever
   // the parent's was, or the parent itself. Asking each node to walk its own
   // ancestors instead costs a pass over the whole chain per node.
@@ -147,7 +153,7 @@ export function describeFigma({
     const parent = node.parent
     const owner = parent
       ? (owners.get(parent) ??
-        (parent.kind === 'instance' ? parent : undefined))
+        (parent.kind === 'instance' && parent !== root ? parent : undefined))
       : undefined
     owners.set(node, owner)
     if (owner) {

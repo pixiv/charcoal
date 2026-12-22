@@ -456,6 +456,7 @@ function describeFigma({ document, only, ids = false, components = {}, tokens = 
 		"",
 		`Frame: ${round(root.width)}×${round(root.height)}px.`,
 		...rootMaterials.length > 0 ? ["", `The frame's own styles: ${rootMaterials.join("; ")}`] : [],
+		...root.raw.characters ? ["", `text: ${JSON.stringify(root.raw.characters)}`] : [],
 		"",
 		"One line per element: the box it occupies, then what it is made of. A value given as",
 		"`var(--…)` has a design token and should be written as that token; a bare value with",
@@ -477,7 +478,7 @@ function describeFigma({ document, only, ids = false, components = {}, tokens = 
 	const described = [];
 	for (const node of nodes) {
 		const parent = node.parent;
-		const owner = parent ? owners.get(parent) ?? (parent.kind === "instance" ? parent : void 0) : void 0;
+		const owner = parent ? owners.get(parent) ?? (parent.kind === "instance" && parent !== root ? parent : void 0) : void 0;
 		owners.set(node, owner);
 		if (owner) {
 			if (node.raw.characters) (owner.words ??= []).push(node.raw.characters);
