@@ -31,7 +31,9 @@ no seat. Its `bin/check-design.mjs` renders what you built and names where it de
 from the design, which is the only way to catch the failure the source cannot show you:
 every component imported, every value written as a token, and none of them applied.
 
-Neither script has any dependencies.
+Neither script has any dependencies. `bin/figma-describe.mjs` in `prepare-figma-design` is
+built from [`packages/figma-describe`](../packages/figma-describe): change the source there,
+run `pnpm build`, and commit both.
 
 `choosing-charcoal-tokens` is a short decision guide over the design team's guidelines
 under `references/`, which are authored in Japanese and are the source of truth for which

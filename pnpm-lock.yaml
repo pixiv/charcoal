@@ -275,6 +275,8 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@types/node@22.14.1)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@26.1.0)(vite@8.4.1(@types/node@22.14.1)(jiti@1.21.7)(yaml@2.7.0))
 
+  packages/figma-describe: {}
+
   packages/foundation: {}
 
   packages/icon-files: {}

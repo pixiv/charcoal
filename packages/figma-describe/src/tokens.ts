@@ -5,29 +5,36 @@
  * Nothing here knows about Figma. This is the half of the pack that answers "does the
  * system have a word for this?", and it is where almost every judgement call lives.
  */
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+export interface Token {
+  category: string
+  key: string
+  cssVar: string
+  value: string
+}
 
-/**
- * @typedef {object} Token
- * @property {string} category
- * @property {string} key
- * @property {string} cssVar
- * @property {string} value
- */
-
-/**
- * @typedef {object} Tokens
- * @property {Map<string, Token[]>} byValue every token, by its resolved value
- * @property {Set<string>} [onRoles] surfaces the system has `text/on-<role>` words for
- */
+export interface Tokens {
+  /** every token, by its resolved value */
+  byValue: Map<string, Token[]>
+  /** surfaces the system has `text/on-<role>` words for */
+  onRoles?: Set<string>
+}
 
 /**
  * The roles a value may carry, best first. An entry that is itself a list holds prefixes
  * that rank equally.
- *
- * @typedef {(string | string[])[]} Prefer
  */
+export type Prefer = (string | string[])[]
+
+/** One Style Dictionary file: category, then key, then `{ value }`. */
+export type TokenFile = Record<
+  string,
+  Record<string, { value?: unknown }> | undefined
+>
+
+export interface IndexTokensOptions {
+  /** Which theme the files describe, so the opposite palette is never named. */
+  theme?: string
+}
 
 /**
  * Every token the design system publishes, by its resolved value.
@@ -36,49 +43,13 @@ import { join } from 'node:path'
  * followed to a concrete value before indexing; a token whose reference cannot be
  * resolved is dropped rather than indexed under a brace.
  *
- * @param {string | undefined | null} dir
- * @param {string} [theme]
- * @returns {Tokens}
+ * Pass the shared files and exactly one theme's file. Themes define the same keys with
+ * different values, and a later file wins.
  */
-export function loadTokens(dir, theme = 'light') {
-  if (dir === undefined || dir === null) {
-    return { byValue: new Map() }
-  }
-  if (dir === '') {
-    throw new Error('--tokens needs a directory')
-  }
-  // A mistyped path must not read as a design system that simply has no token for
-  // anything: the pack would come back full of raw hex and look like a ranking failure.
-  if (!existsSync(dir)) {
-    throw new Error(`--tokens: no such directory: ${dir}`)
-  }
-
-  // A design system ships one file per theme, and they define the same keys with
-  // different values. Reading every file into one map means whichever the filesystem
-  // listed last wins, so the same design resolves differently on ext4 and APFS. Take
-  // the files that are not a theme, plus the one theme asked for, in a fixed order.
-  const files = readdirSync(dir)
-    .filter((f) => f.endsWith('.json'))
-    .sort()
-  const other = files.filter((f) => !/(light|dark)/i.test(f))
-  if (theme === '') {
-    throw new Error('--theme needs a name, such as light or dark')
-  }
-  const wanted = theme.toLowerCase()
-  const chosen = files.filter((f) => f.toLowerCase().includes(wanted))
-  if (chosen.length > 1) {
-    // `--theme pixiv` matches pixiv-light.json and pixiv-dark.json alike, and merging
-    // them is the order-dependence this whole function exists to avoid.
-    throw new Error(
-      `--theme ${theme} matches more than one file: ${chosen.join(', ')}`,
-    )
-  }
-  if (chosen.length === 0 && other.length !== files.length) {
-    // Carrying on with the shared files alone drops every semantic token silently,
-    // which looks like a design system that only has a palette.
-    throw new Error(`No "${theme}" theme in ${dir}; it has ${files.join(', ')}`)
-  }
-
+export function indexTokens(
+  files: readonly TokenFile[],
+  { theme = 'light' }: IndexTokensOptions = {},
+): Tokens {
   // The shared palette carries every theme's ramps (`light/red/0` beside `dark/red/0`).
   // The opposite ramp must not be nameable — a dark red in a light design is worse than
   // no token at all — but it must still be readable, because a theme deliberately points
@@ -86,18 +57,9 @@ export function loadTokens(dir, theme = 'light') {
   // dark in both themes. Dropped at load, those roles resolve to nothing and vanish.
   const opposite = theme.toLowerCase() === 'dark' ? /^light\// : /^dark\//
 
-  /** @type {Map<string, string>} */
-  const raw = new Map()
-  for (const file of [...other, ...chosen]) {
-    let json
-    try {
-      json = JSON.parse(readFileSync(join(dir, file), 'utf8'))
-    } catch (error) {
-      throw new Error(
-        `${join(dir, file)}: ${error instanceof Error ? error.message : String(error)}`,
-      )
-    }
-    for (const [category, entries] of Object.entries(json)) {
+  const raw = new Map<string, string>()
+  for (const file of files) {
+    for (const [category, entries] of Object.entries(file)) {
       for (const [key, entry] of Object.entries(entries ?? {})) {
         const value = entry?.value
         if (typeof value === 'string' || typeof value === 'number') {
@@ -107,8 +69,10 @@ export function loadTokens(dir, theme = 'light') {
     }
   }
 
-  /** @type {(path: string, seen?: Set<string>) => string | undefined} */
-  const resolve = (path, seen = new Set()) => {
+  const resolve = (
+    path: string,
+    seen = new Set<string>(),
+  ): string | undefined => {
     if (seen.has(path)) {
       return undefined
     }
@@ -121,8 +85,7 @@ export function loadTokens(dir, theme = 'light') {
     return ref === undefined ? value : resolve(ref, seen)
   }
 
-  /** @type {Map<string, Token[]>} */
-  const byValue = new Map()
+  const byValue = new Map<string, Token[]>()
   for (const path of raw.keys()) {
     const dot = path.indexOf('.')
     const category = path.slice(0, dot)
@@ -157,13 +120,13 @@ export function loadTokens(dir, theme = 'light') {
     }
   }
   if (byValue.size === 0) {
-    throw new Error(`--tokens: no Style Dictionary tokens found in ${dir}`)
+    throw new Error('no Style Dictionary tokens found')
   }
 
   // Which surfaces the system has words for things sitting on. `container/primary` has
   // `text/on-primary`; `container/secondary` and `container/press-a` have nothing, so
   // reading a label against one of those says nothing about the label.
-  const onRoles = new Set()
+  const onRoles = new Set<string>()
   for (const bucket of byValue.values()) {
     for (const token of bucket) {
       const role = /^(?:text|icon)\/on-([^/]+)\//i.exec(token.key)?.[1]
@@ -177,11 +140,8 @@ export function loadTokens(dir, theme = 'light') {
 
 /**
  * Colors to `#rrggbb`, lengths to a bare pixel count, so equal values compare equal.
- *
- * @param {unknown} raw
- * @returns {string}
  */
-export function normalize(raw) {
+export function normalize(raw: unknown): string {
   const value = String(raw).trim().toLowerCase()
   const rgba =
     /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s/]+([\d.]+%?))?\s*\)$/.exec(
@@ -230,10 +190,8 @@ export function normalize(raw) {
  * Category alone is too coarse. `text` holds both `font-size/40` and `line-height/40`,
  * so a 36px line height resolves to a font size and the pack states it as fact. Geometry
  * is absent on purpose: a width is the design's, and no token owns it.
- *
- * @type {Record<string, { category: string, prefix?: string }>}
  */
-const MATCH = {
+const MATCH: Record<string, { category: string; prefix?: string }> = {
   gap: { category: 'space' },
   padding: { category: 'space' },
   'padding-inline': { category: 'space' },
@@ -281,14 +239,13 @@ const STATE =
  * Several tokens commonly share one value, so candidates are ranked rather than taken in
  * file order: `#1f1f1f` is both `text/default` and `dark/blue/0`, and naming the palette
  * entry teaches the wrong vocabulary. Among equals the shallower key wins.
- *
- * @param {string} property
- * @param {string | number | undefined} literal
- * @param {Tokens} tokens
- * @param {Prefer} [prefer]
- * @returns {{ token: Token | undefined, tied: string[] }}
  */
-export function rankTokens(property, literal, tokens, prefer = []) {
+export function rankTokens(
+  property: string,
+  literal: string | number | undefined,
+  tokens: Tokens,
+  prefer: Prefer = [],
+): { token: Token | undefined; tied: string[] } {
   const rule = MATCH[property]
   if (!rule || literal === undefined) {
     return { token: undefined, tied: [] }
@@ -315,8 +272,7 @@ export function rankTokens(property, literal, tokens, prefer = []) {
   // An entry may be a group of prefixes that rank equally. Where the surface a label
   // sits on is itself two roles at once, neither of them is the better guess, and
   // ordering them would decide by name length what the design did not decide.
-  /** @param {Token} t */
-  const role = (t) => {
+  const role = (t: Token) => {
     const key = t.key.toLowerCase()
     const i = prefer.findIndex((wanted) =>
       Array.isArray(wanted)
@@ -330,8 +286,7 @@ export function rankTokens(property, literal, tokens, prefer = []) {
   // semantic role is worse than saying nothing: a brand blue on a text node is not
   // `border/selected`, and a reader who trusts the pack learns the wrong token. Fall
   // through to the palette, which at least only claims what the color is.
-  /** @param {Token} t */
-  const stateRank = (t) => (STATE.test(t.key.toLowerCase()) ? 1 : 0)
+  const stateRank = (t: Token) => (STATE.test(t.key.toLowerCase()) ? 1 : 0)
 
   const preferred = candidates.filter((t) => role(t) < prefer.length)
   const pool =
@@ -369,16 +324,15 @@ export function rankTokens(property, literal, tokens, prefer = []) {
   if (!best) {
     return { token: undefined, tied: [] }
   }
-  /** @param {Token} t */
-  const family = (t) => t.key.toLowerCase().split('/').slice(0, -1).join('/')
+  const family = (t: Token) =>
+    t.key.toLowerCase().split('/').slice(0, -1).join('/')
   const tied = sorted.filter(
     (t) =>
       role(t) === role(best) &&
       stateRank(t) === stateRank(best) &&
       t.key.split('/').length === best.key.split('/').length,
   )
-  /** @type {Map<string, string>} */
-  const families = new Map()
+  const families = new Map<string, string>()
   for (const candidate of tied) {
     // The whole key, not the family: `container/tertiary/hover` and
     // `container/secondary/press` are one value under two names, and a reader who
@@ -398,15 +352,14 @@ export function rankTokens(property, literal, tokens, prefer = []) {
 
 /**
  * `var(--token)` where the system names the value, the literal where it does not.
- *
- * @param {string} property
- * @param {string | number | undefined} literal
- * @param {Tokens} tokens
- * @param {Prefer} [prefer]
- * @returns {string | undefined}
  */
-export function material(property, literal, tokens, prefer) {
-  if (literal === undefined || literal === null || literal === '') {
+export function material(
+  property: string,
+  literal: string | number | undefined,
+  tokens: Tokens,
+  prefer?: Prefer,
+): string | undefined {
+  if (literal === undefined || literal === '') {
     return undefined
   }
   const { token, tied } = rankTokens(property, literal, tokens, prefer)

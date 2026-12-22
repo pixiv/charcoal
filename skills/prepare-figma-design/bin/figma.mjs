@@ -8,45 +8,7 @@ import { mkdirSync } from 'node:fs'
 import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
-/**
- * The shapes this file works in. Figma's REST payload is huge and mostly unread; only the
- * fields the pack actually looks at are named, so the typedef doubles as the list of what
- * a design is read for.
- *
- * @typedef {object} Paint
- * @property {string} type
- * @property {boolean} [visible]
- * @property {number} [opacity]
- * @property {{ r: number, g: number, b: number, a?: number }} [color]
- * @property {string} [imageRef]
- * @property {string} [scaleMode]
- */
-
-/**
- * @typedef {object} FigmaNode
- * @property {string} id
- * @property {string} type
- * @property {string} name
- * @property {boolean} [visible]
- * @property {FigmaNode[]} [children]
- * @property {string} [componentId]
- * @property {string} [characters]
- * @property {{ x: number, y: number, width: number, height: number }} [absoluteBoundingBox]
- * @property {Paint[]} [fills]
- * @property {Paint[]} [strokes]
- * @property {string} [layoutMode]
- * @property {string} [primaryAxisAlignItems]
- * @property {number} [itemSpacing]
- * @property {number} [paddingTop]
- * @property {number} [paddingRight]
- * @property {number} [paddingBottom]
- * @property {number} [paddingLeft]
- * @property {number} [cornerRadius]
- * @property {number[]} [rectangleCornerRadii]
- * @property {number} [strokeWeight]
- * @property {{ top: number, right: number, bottom: number, left: number }} [individualStrokeWeights]
- * @property {{ fontSize?: number, lineHeightPx?: number, fontWeight?: number }} [style]
- */
+/** @import { FigmaNode } from './figma-describe.mjs' */
 
 /**
  * The credential, read where it is used.

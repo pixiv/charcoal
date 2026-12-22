@@ -22,10 +22,8 @@ import { parseArgs } from 'node:util'
 import { pathToFileURL } from 'node:url'
 import { downloadAssets, fetchNode, nodeId, parseUrl } from './figma.mjs'
 import { figAssets, readFig } from './fig.mjs'
-import { flatten, materialsOf } from './design.mjs'
-import { loadTokens } from './tokens.mjs'
-
-/** @import { Node } from './design.mjs' */
+import { describeFigma, imageRefs } from './figma-describe.mjs'
+import { loadTokens } from './load-tokens.mjs'
 
 // Comparing basenames made any importer called `pack.mjs` run as the CLI and exit.
 // Node realpaths the entry module, so a `bin` symlink has to be resolved to match.
@@ -99,8 +97,6 @@ const NOT_DOWNLOADED = '(not downloaded — rerun with --assets)'
 
 if (isCli) {
   try {
-    // ---- output --------------------------------------------------------------
-
     const figPath = args.fig
     const { key, node: target } = figPath
       ? { key: '', node: args.node && nodeId(args.node) }
@@ -117,165 +113,26 @@ if (isCli) {
     const { document, components } = figPath
       ? readFig(figPath, target)
       : await fetchNode(key, target)
-    const nodes = flatten(document, components)
     const assetDir = args.assets
-    const refs = nodes.flatMap((node) => (node.image ? [node.image.ref] : []))
-    const assets = !assetDir
+    const refs = imageRefs(document)
+    const files = !assetDir
       ? new Map()
       : figPath
         ? figAssets(figPath, refs, assetDir)
         : await downloadAssets(key, refs, assetDir)
-    const round = Math.round
-
-    // The frame is a box like any other: it has a ground color, a direction, a gap and
-    // its own padding. Describing only its size loses the screen's own layout.
-    const root = nodes.find((node) => node.depth === 0)
-    const rootMaterials = root ? materialsOf(root, tokens) : []
-    // A frame can be a photograph with the UI over it. The bitmap is downloaded either
-    // way, so leaving it out of the header loses the thing the screen is built on.
-    const rootImage = root?.image
-    if (rootImage) {
-      const file = assets.get(rootImage.ref) ?? NOT_DOWNLOADED
-      rootMaterials.push(`image: ${file}; object-fit: ${rootImage.fit}`)
-    }
-
-    const lines = [
-      `# ${document.name}`,
-      '',
-      `Frame: ${round(document.absoluteBoundingBox?.width ?? 0)}×${round(
-        document.absoluteBoundingBox?.height ?? 0,
-      )}px.`,
-      // Labelled: an unlabelled declaration list under the size reads as a stray
-      // fragment with nothing saying what it applies to. Measured against a scored
-      // benchmark this did not by itself recover the frame's padding, which
-      // implementations still drop — it is clearer, not a fix.
-      ...(rootMaterials.length > 0
-        ? ['', `The frame's own styles: ${rootMaterials.join('; ')}`]
-        : []),
-      '',
-      'One line per element: the box it occupies, then what it is made of. A value given as',
-      '`var(--…)` has a design token and should be written as that token; a bare value with',
-      "no comment after it has none. Widths and heights are the design's geometry — no token",
-      'owns those.',
-      '',
-      'A literal followed by `/* a | b */` means the system has several names for that',
-      'value and the design does not say which: pick the one whose meaning fits the',
-      'element, and write it as the token.',
-      '',
-      "The nesting is the structure to build. Position children with their parent's `gap` and",
-      '`padding`, not with offsets on the children.',
-      '',
-      'Where an element has words, they are given as `text:` — use them verbatim. A node name',
-      'is its Figma layer, which is often a label rather than what it says.',
-      '',
-    ]
-
-    /**
-     * The outermost ancestor that is a component instance, if any.
-     *
-     * Outermost, not nearest: an instance nests instances, and only the one the
-     * implementation actually writes survives into the pack.
-     */
-    // Inside an instance the design shows how Figma composed the component, and the
-    // library composes it differently: a TextField is a 22px label, a 4px gap and a
-    // 40px field in the design, and one 40px element in the code. Describing those
-    // parts invites an implementation that reproduces them and drifts from the design
-    // with every one. The words are still wanted, so they move up onto the instance's
-    // own line — collected first, because a node is written before its children walk.
-    //
-    // `nodes` is in document order, so the outermost enclosing instance is whatever
-    // the parent's was, or the parent itself. Asking each node to walk its own
-    // ancestors instead costs a pass over the whole chain per node.
-    /** @type {Map<Node, Node | undefined>} */
-    const owners = new Map()
-    /** @type {Node[]} */
-    const described = []
-    for (const node of nodes) {
-      const parent = node.parent
-      const owner = parent
-        ? (owners.get(parent) ??
-          (parent.kind === 'instance' ? parent : undefined))
-        : undefined
-      owners.set(node, owner)
-      if (owner) {
-        if (node.raw.characters) {
-          ;(owner.words ??= []).push(node.raw.characters)
-        }
-        continue
-      }
-      // Everything not inside an instance, and not the frame itself, is described —
-      // once, so the markdown and the spec can never disagree about the node set.
-      if (node.depth > 0) {
-        described.push(node)
-      }
-    }
-
-    /** Ranking a node's materials is the expensive part; `--spec` restates them. */
-    const materialsFor = new Map(
-      described.map((node) => [node, materialsOf(node, tokens)]),
+    const assets = new Map(
+      refs.map((ref) => [ref, files.get(ref) ?? NOT_DOWNLOADED]),
     )
+    const { markdown, spec } = describeFigma({
+      document,
+      components,
+      tokens,
+      assets,
+    })
 
-    for (const node of described) {
-      const indent = '  '.repeat(node.depth - 1)
-      const as = node.component ? ` — \`${node.component}\`` : ''
-      lines.push(
-        `${indent}- ${node.kind} "${node.name}" ${round(node.width)}×${round(node.height)}` +
-          ` at (${round(node.x)}, ${round(node.y)})${as}`,
-      )
-      const words = node.raw.characters
-        ? [node.raw.characters, ...(node.words ?? [])]
-        : (node.words ?? [])
-      if (words.length > 0) {
-        lines.push(
-          `${indent}  text: ${words.map((w) => JSON.stringify(w)).join(', ')}`,
-        )
-      }
-      const materials = materialsFor.get(node) ?? []
-      if (materials.length > 0) {
-        lines.push(`${indent}  ${materials.join('; ')}`)
-      }
-      if (node.image) {
-        const file = assets.get(node.image.ref) ?? NOT_DOWNLOADED
-        lines.push(`${indent}  image: ${file}; object-fit: ${node.image.fit}`)
-      }
-    }
-
-    process.stdout.write(`${lines.join('\n')}\n`)
-
-    // The same design, in the form a script can hold a render up against. Nothing here
-    // is new — every box and every token below is already stated in the pack — but a
-    // list of facts is not the same as being able to check your own work against them.
-    const specPath = args.spec
-    if (specPath) {
-      await writeFile(
-        specPath,
-        `${JSON.stringify(
-          {
-            name: document.name,
-            frame: {
-              width: round(document.absoluteBoundingBox?.width ?? 0),
-              height: round(document.absoluteBoundingBox?.height ?? 0),
-            },
-            nodes: described.map((node) => ({
-              id: node.id,
-              parentId: node.parentId,
-              name: node.name,
-              kind: node.kind,
-              depth: node.depth,
-              x: round(node.x),
-              y: round(node.y),
-              width: round(node.width),
-              height: round(node.height),
-              text: node.raw.characters ?? undefined,
-              // What the design says this is made of, already resolved to the tokens the
-              // system owns — so a check can ask whether the value reached the screen.
-              styles: materialsFor.get(node) ?? [],
-            })),
-          },
-          null,
-          2,
-        )}\n`,
-      )
+    process.stdout.write(markdown)
+    if (args.spec) {
+      await writeFile(args.spec, `${JSON.stringify(spec, null, 2)}\n`)
     }
   } catch (error) {
     // The audience for this is someone with a mistyped flag, not a stack trace — but

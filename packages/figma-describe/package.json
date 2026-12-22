@@ -1,0 +1,38 @@
+{
+  "name": "@charcoal-ui/figma-describe",
+  "description": "Describe a Figma node as text, with its values named as charcoal design tokens",
+  "version": "6.5.1",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "exports": {
+    "types": {
+      "import": "./dist/index.d.ts",
+      "require": "./dist/index.d.cts",
+      "default": "./dist/index.d.ts"
+    },
+    "require": "./dist/index.cjs",
+    "default": "./dist/index.js"
+  },
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsdown && node ./scripts/copy-to-skill.mjs",
+    "typecheck": "tsc --pretty --noEmit",
+    "clean": "rimraf dist",
+    "test": "vitest --passWithNoTests"
+  },
+  "files": [
+    "src",
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pixiv/charcoal.git",
+    "directory": "packages/figma-describe"
+  }
+}

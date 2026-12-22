@@ -2,43 +2,101 @@
  * Figma's tree read as the thing to build: the nodes worth describing, and what each one
  * is made of, with the design system's own token names on the materials.
  */
-import { material, normalize, rankTokens } from './tokens.mjs'
+import {
+  material,
+  normalize,
+  rankTokens,
+  type Prefer,
+  type Tokens,
+} from './tokens'
 
-/** @import { FigmaNode, Paint } from './figma.mjs' */
-/** @import { Prefer, Tokens } from './tokens.mjs' */
+interface Color {
+  r: number
+  g: number
+  b: number
+  a?: number
+}
+
+export interface Paint {
+  type: string
+  visible?: boolean
+  opacity?: number
+  color?: Color
+  imageRef?: string
+  scaleMode?: string
+}
 
 /**
- * A bitmap and the `object-fit` its crop implies.
- *
- * @typedef {object} ImageFill
- * @property {string} ref
- * @property {string} fit
+ * The part of a Figma REST node a description is read from. The real payload is huge and
+ * mostly unread, so this doubles as the list of what a caller has to keep.
  */
+export interface FigmaNode {
+  id: string
+  type: string
+  name: string
+  visible?: boolean
+  children?: FigmaNode[]
+  componentId?: string
+  characters?: string
+  absoluteBoundingBox?: {
+    x: number
+    y: number
+    width: number
+    height: number
+  } | null
+  fills?: Paint[]
+  strokes?: Paint[]
+  layoutMode?: string
+  primaryAxisAlignItems?: string
+  itemSpacing?: number
+  paddingTop?: number
+  paddingRight?: number
+  paddingBottom?: number
+  paddingLeft?: number
+  cornerRadius?: number
+  rectangleCornerRadii?: number[]
+  strokeWeight?: number
+  individualStrokeWeights?: {
+    top: number
+    right: number
+    bottom: number
+    left: number
+  }
+  style?: { fontSize?: number; lineHeightPx?: number; fontWeight?: number }
+}
+
+/** Component names by id, as the REST API returns them beside a node. */
+export type Components = Record<string, { name: string }>
+
+/** A bitmap and the `object-fit` its crop implies. */
+export interface ImageFill {
+  ref: string
+  fit: string
+}
 
 /**
  * One element of the flattened design: its box, the Figma node it came from, and where it
  * sits in the tree.
- *
- * @typedef {object} Node
- * @property {string} kind
- * @property {string} name
- * @property {number} x
- * @property {number} y
- * @property {number} width
- * @property {number} height
- * @property {number} depth
- * @property {FigmaNode} raw
- * @property {FigmaNode[]} children
- * @property {string} id
- * @property {string} [component]
- * @property {string} [parentId]
- * @property {Node} [parent]
- * @property {ImageFill} [image]
- * @property {string[]} [words]
  */
+export interface Node {
+  kind: string
+  name: string
+  x: number
+  y: number
+  width: number
+  height: number
+  depth: number
+  raw: FigmaNode
+  children: FigmaNode[]
+  id: string
+  component?: string
+  parentId?: string
+  parent?: Node
+  image?: ImageFill
+  words?: string[]
+}
 
-/** @param {{ r: number, g: number, b: number, a?: number }} color */
-const rgba = (color) =>
+const rgba = (color: Color) =>
   `rgba(${Math.round(color.r * 255)}, ${Math.round(color.g * 255)}, ${Math.round(
     color.b * 255,
   )}, ${color.a ?? 1})`
@@ -48,11 +106,8 @@ const rgba = (color) =>
  * fill. None of them is a value the design system has a word for, and none can be
  * written as a length or a hex — but saying nothing is worse, because a box painted
  * with a gradient then reads exactly like a box painted with nothing.
- *
- * @param {Paint[] | undefined} paints
- * @returns {string | undefined}
  */
-function unnameable(paints) {
+function unnameable(paints: Paint[] | undefined): string | undefined {
   for (const paint of paints ?? []) {
     if (paint.visible === false || paint.type === 'SOLID') {
       continue
@@ -71,11 +126,8 @@ function unnameable(paints) {
 
 /**
  * The first visible solid paint, which is the one a reader sees.
- *
- * @param {Paint[] | undefined} paints
- * @returns {string | undefined}
  */
-function solid(paints) {
+function solid(paints: Paint[] | undefined): string | undefined {
   for (const paint of paints ?? []) {
     if (paint.visible !== false && paint.type === 'SOLID' && paint.color) {
       return rgba({
@@ -87,12 +139,11 @@ function solid(paints) {
   return undefined
 }
 
-/**
- * Figma's node types, in the vocabulary the pack uses.
- *
- * @type {Record<string, string>}
- */
-const KIND = {
+/** What a screen is laid out on in a Figma file, rather than part of the screen. */
+const CANVAS = new Set(['DOCUMENT', 'CANVAS', 'SECTION'])
+
+/** Figma's node types, in the vocabulary the pack uses. */
+const KIND: Record<string, string> = {
   FRAME: 'frame',
   GROUP: 'group',
   INSTANCE: 'instance',
@@ -122,12 +173,11 @@ const FILL_KINDS = new Set([
   'ellipse',
 ])
 
-/**
- * @param {Node} node
- * @param {Node | undefined} parent
- * @param {ImageFill | undefined} image
- */
-export function isFillTransform(node, parent, image) {
+export function isFillTransform(
+  node: Node,
+  parent: Node | undefined,
+  image: ImageFill | undefined,
+): boolean {
   // Without a bitmap it is not a bitmap's placement — it is a shape the designer drew
   // that happens to bleed past its parent, and dropping it loses a real element.
   if (
@@ -152,21 +202,15 @@ export function isFillTransform(node, parent, image) {
  * `scaleMode` is the crop Figma applies, and it maps onto `object-fit` exactly. Without
  * it an implementation has to guess where a 512x512 bitmap sits inside a 294x165 slot,
  * and every guess is wrong somewhere.
- *
- * @type {Record<string, string>}
  */
-const OBJECT_FIT = {
+const OBJECT_FIT: Record<string, string> = {
   FILL: 'cover',
   FIT: 'contain',
   TILE: 'repeat',
   STRETCH: 'fill',
 }
 
-/**
- * @param {FigmaNode} raw
- * @returns {ImageFill | undefined}
- */
-export function imageFill(raw) {
+export function imageFill(raw: FigmaNode): ImageFill | undefined {
   for (const fill of raw.fills ?? []) {
     if (fill.visible !== false && fill.type === 'IMAGE' && fill.imageRef) {
       return {
@@ -180,28 +224,17 @@ export function imageFill(raw) {
 
 /**
  * Flattens Figma's tree into the nodes worth describing, in document order.
- *
- * @param {FigmaNode} document
- * @param {Record<string, { name: string }>} components
- * @returns {Node[]}
  */
-export function flatten(document, components) {
+export function flatten(document: FigmaNode, components: Components): Node[] {
   const origin = document.absoluteBoundingBox ?? { x: 0, y: 0 }
-  /** @type {Node[]} */
-  const out = []
+  const out: Node[] = []
 
-  /**
-   * @param {FigmaNode} raw
-   * @param {number} depth
-   * @param {Node | undefined} parent
-   */
-  const walk = (raw, depth, parent) => {
+  const walk = (raw: FigmaNode, depth: number, parent: Node | undefined) => {
     if (raw.visible === false) {
       return
     }
     const box = raw.absoluteBoundingBox ?? { x: 0, y: 0, width: 0, height: 0 }
-    /** @type {Node} */
-    const node = {
+    const node: Node = {
       kind: KIND[raw.type] ?? raw.type.toLowerCase(),
       name: raw.name,
       x: box.x - origin.x,
@@ -217,7 +250,7 @@ export function flatten(document, components) {
         ? components[raw.componentId]?.name
         : undefined,
       id: raw.id,
-      parentId: parent?.raw?.id,
+      parentId: parent?.raw.id,
       parent,
     }
     if (node.kind === 'rectangle' && (raw.cornerRadius ?? 0) > 0) {
@@ -251,12 +284,8 @@ export function flatten(document, components) {
  * Five roles share one white, and nothing about the color says which; what says it is
  * what the text sits on. More than one comes back when the surface is itself ambiguous
  * (charcoal paints `container/negative` and `container/discovery` the same red).
- *
- * @param {Node} node
- * @param {Tokens} tokens
- * @returns {string[]}
  */
-export function surfaceRole(node, tokens) {
+export function surfaceRole(node: Node, tokens: Tokens): string[] {
   // The walk starts at the parent and never looks at `node`, so every child of one box
   // gets the same answer — 27k nodes over 8.5k distinct parents on a real screen.
   const cached = SURFACES.get(tokens)?.get(node.parent ?? EMPTY)
@@ -279,24 +308,16 @@ const EMPTY = {}
 /**
  * Keyed by the token set as well as the parent: `materialsOf` is exported, and two
  * callers with two design systems must not share an answer.
- *
- * @type {WeakMap<object, WeakMap<object, string[]>>}
  */
-const SURFACES = new WeakMap()
+const SURFACES = new WeakMap<object, WeakMap<object, string[]>>()
 
-/**
- * @param {Node} node
- * @param {Tokens} tokens
- * @returns {string[]}
- */
-function walkSurface(node, tokens) {
-  /** @type {string[] | undefined} */
-  let fallback
+function walkSurface(node: Node, tokens: Tokens): string[] {
+  let fallback: string[] | undefined
   for (let at = node.parent; at; at = at.parent) {
     if (at.image) {
       return ['on-img']
     }
-    const fill = solid(at.raw?.fills)
+    const fill = solid(at.raw.fills)
     if (!fill) {
       continue
     }
@@ -340,21 +361,15 @@ function walkSurface(node, tokens) {
 
 /**
  * Everything the design states about one node, as token-named declarations.
- *
- * @param {Node} node
- * @param {Tokens} tokens
- * @returns {string[]}
  */
-export function materialsOf(node, tokens) {
+export function materialsOf(node: Node, tokens: Tokens): string[] {
   const raw = node.raw
-  /** @type {string[]} */
-  const out = []
-  /**
-   * @param {string} property
-   * @param {string | number | undefined} value
-   * @param {Prefer} [prefer]
-   */
-  const push = (property, value, prefer) => {
+  const out: string[] = []
+  const push = (
+    property: string,
+    value: string | number | undefined,
+    prefer?: Prefer,
+  ) => {
     const line = material(property, value, tokens, prefer)
     if (line) {
       out.push(line)
@@ -381,12 +396,12 @@ export function materialsOf(node, tokens) {
       `${family}/`,
     ])
   } else {
-    // The root frame is the screen's own ground; a box inside it is a container.
+    // A screen's own frame is its ground; a box inside it is a container.
     // references/color.md reserves `container.default` for Modal and Menu.
     push(
       'background-color',
       fill,
-      node.depth === 0
+      !node.parent || CANVAS.has(node.parent.raw.type)
         ? ['background/', 'container/']
         : ['container/', 'background/'],
     )
@@ -395,8 +410,7 @@ export function materialsOf(node, tokens) {
   if (raw.layoutMode && raw.layoutMode !== 'NONE') {
     // Figma also has a GRID auto-layout. Calling it a column is a wrong instruction
     // rather than a missing one, so it is named for what it is.
-    /** @type {Record<string, string>} */
-    const flow = {
+    const flow: Record<string, string> = {
       HORIZONTAL: 'flex-direction: row',
       VERTICAL: 'flex-direction: column',
     }
@@ -416,23 +430,20 @@ export function materialsOf(node, tokens) {
     left: raw.paddingLeft ?? 0,
   }
   // An axis with equal sides is one logical shorthand; otherwise state each side.
-  /**
-   * @param {keyof typeof pad} a
-   * @param {keyof typeof pad} b
-   * @param {string} both
-   * @param {string} first
-   * @param {string} second
-   * @returns {[string, number][]}
-   */
-  const axis = (a, b, both, first, second) =>
+  const axis = (
+    a: keyof typeof pad,
+    b: keyof typeof pad,
+    both: string,
+    first: string,
+    second: string,
+  ): [string, number][] =>
     pad[a] === pad[b]
       ? [[both, pad[a]]]
       : [
           [first, pad[a]],
           [second, pad[b]],
         ]
-  /** @type {[string, number][]} */
-  const padding =
+  const padding: [string, number][] =
     pad.top === pad.right && pad.right === pad.bottom && pad.bottom === pad.left
       ? [['padding', pad.top]]
       : [
