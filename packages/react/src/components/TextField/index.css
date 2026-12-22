@@ -10,7 +10,7 @@
 
 .charcoal-text-field-container {
   display: flex;
-  height: 40px;
+  height: max(40px, calc(var(--charcoal-text-line-height-body) + 16px));
   transition:
     0.2s background-color,
     0.2s box-shadow;

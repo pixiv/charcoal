@@ -25,9 +25,9 @@ module.exports = {
           options: {
             selector: [
               `:root.ch-token-v2${densityClass}`,
+              `:root.ch-token-v2 ${densityClass}`,
               `:root .ch-token-v2${densityClass}`,
-              `:root${densityClass}`,
-              `:root ${densityClass}`,
+              `:root .ch-token-v2 ${densityClass}`,
             ].join(',\n'),
             outputReferences: true,
             showFileHeader: false,
