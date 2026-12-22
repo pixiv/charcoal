@@ -13033,6 +13033,499 @@ exports[`Storybook Tests > react/TextArea > react/TextArea > TokenV2 1`] = `
 </div>
 `;
 
+exports[`Storybook Tests > react/TextDensityProvider > react/TextDensityProvider > Densities 1`] = `
+<div>
+  <div
+    data-dark="false"
+  >
+    <div
+      style="display: flex; gap: 24px;"
+    >
+      <div
+        class="ch-text-dn-compact"
+        style="display: grid; gap: 8px; justify-items: start; width: 320px;"
+      >
+        <button
+          class="charcoal-button"
+        >
+          Button M
+        </button>
+        <button
+          class="charcoal-button"
+          data-size="S"
+        >
+          Button S
+        </button>
+        <div
+          aria-disabled="false"
+          class="charcoal-text-field-root"
+        >
+          <div
+            class="charcoal-field-label-root"
+            style="border: 0px; clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+          >
+            <label
+              class="charcoal-field-label"
+              for="test-id"
+              id="test-id"
+            >
+              TextField
+            </label>
+            <div
+              class="charcoal-field-label-sub-label"
+            >
+              <span />
+            </div>
+          </div>
+          <div
+            class="charcoal-text-field-container"
+            data-invalid="false"
+          >
+            <div
+              class="charcoal-text-field-input-root"
+            >
+              <input
+                aria-labelledby="test-id"
+                class="charcoal-text-field-input"
+                data-invalid="false"
+                id="test-id"
+                placeholder="TextField"
+                type="text"
+                value=""
+              />
+            </div>
+          </div>
+        </div>
+        <div
+          aria-label="SegmentedControl"
+          aria-orientation="vertical"
+          class="charcoal-segmented-control"
+          id="test-id"
+          role="radiogroup"
+        >
+          <label
+            aria-disabled="false"
+            class="charcoal-segmented-control-radio__label"
+            data-checked="false"
+          >
+            <input
+              class="charcoal-segmented-control-radio__input"
+              data-react-aria-pressable="true"
+              name="SegmentedControl"
+              tabindex="0"
+              type="radio"
+              value="One"
+            />
+            One
+          </label>
+          <label
+            aria-disabled="false"
+            class="charcoal-segmented-control-radio__label"
+            data-checked="false"
+          >
+            <input
+              class="charcoal-segmented-control-radio__input"
+              data-react-aria-pressable="true"
+              name="SegmentedControl"
+              tabindex="0"
+              type="radio"
+              value="Two"
+            />
+            Two
+          </label>
+        </div>
+        <div
+          class="charcoal-dropdown-selector-root"
+        >
+          <div
+            class="charcoal-field-label-root"
+            style="border: 0px; clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+          >
+            <label
+              class="charcoal-field-label"
+              id="test-id"
+            >
+              DropdownSelector
+            </label>
+            <div
+              class="charcoal-field-label-sub-label"
+            >
+              <span />
+            </div>
+          </div>
+          <div
+            aria-hidden="true"
+            style="border: 0px; clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+          >
+            <select
+              tabindex="-1"
+            >
+              <option
+                value="1"
+              >
+                1
+              </option>
+              <option
+                value="2"
+              >
+                2
+              </option>
+            </select>
+          </div>
+          <button
+            aria-labelledby="test-id"
+            class="charcoal-dropdown-selector-button"
+            data-active="false"
+            type="button"
+          >
+            <span
+              class="charcoal-ui-dropdown-selector-text"
+              data-placeholder="false"
+            >
+              Option 1
+            </span>
+            <pixiv-icon
+              class="charcoal-icon charcoal-ui-dropdown-selector-icon"
+              name="16/Menu"
+              style="--charcoal-icon-size: 16px;"
+            />
+          </button>
+        </div>
+      </div>
+      <div
+        class="ch-text-dn-default"
+        style="display: grid; gap: 8px; justify-items: start; width: 320px;"
+      >
+        <button
+          class="charcoal-button"
+        >
+          Button M
+        </button>
+        <button
+          class="charcoal-button"
+          data-size="S"
+        >
+          Button S
+        </button>
+        <div
+          aria-disabled="false"
+          class="charcoal-text-field-root"
+        >
+          <div
+            class="charcoal-field-label-root"
+            style="border: 0px; clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+          >
+            <label
+              class="charcoal-field-label"
+              for="test-id"
+              id="test-id"
+            >
+              TextField
+            </label>
+            <div
+              class="charcoal-field-label-sub-label"
+            >
+              <span />
+            </div>
+          </div>
+          <div
+            class="charcoal-text-field-container"
+            data-invalid="false"
+          >
+            <div
+              class="charcoal-text-field-input-root"
+            >
+              <input
+                aria-labelledby="test-id"
+                class="charcoal-text-field-input"
+                data-invalid="false"
+                id="test-id"
+                placeholder="TextField"
+                type="text"
+                value=""
+              />
+            </div>
+          </div>
+        </div>
+        <div
+          aria-label="SegmentedControl"
+          aria-orientation="vertical"
+          class="charcoal-segmented-control"
+          id="test-id"
+          role="radiogroup"
+        >
+          <label
+            aria-disabled="false"
+            class="charcoal-segmented-control-radio__label"
+            data-checked="false"
+          >
+            <input
+              class="charcoal-segmented-control-radio__input"
+              data-react-aria-pressable="true"
+              name="SegmentedControl"
+              tabindex="0"
+              type="radio"
+              value="One"
+            />
+            One
+          </label>
+          <label
+            aria-disabled="false"
+            class="charcoal-segmented-control-radio__label"
+            data-checked="false"
+          >
+            <input
+              class="charcoal-segmented-control-radio__input"
+              data-react-aria-pressable="true"
+              name="SegmentedControl"
+              tabindex="0"
+              type="radio"
+              value="Two"
+            />
+            Two
+          </label>
+        </div>
+        <div
+          class="charcoal-dropdown-selector-root"
+        >
+          <div
+            class="charcoal-field-label-root"
+            style="border: 0px; clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+          >
+            <label
+              class="charcoal-field-label"
+              id="test-id"
+            >
+              DropdownSelector
+            </label>
+            <div
+              class="charcoal-field-label-sub-label"
+            >
+              <span />
+            </div>
+          </div>
+          <div
+            aria-hidden="true"
+            style="border: 0px; clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+          >
+            <select
+              tabindex="-1"
+            >
+              <option
+                value="1"
+              >
+                1
+              </option>
+              <option
+                value="2"
+              >
+                2
+              </option>
+            </select>
+          </div>
+          <button
+            aria-labelledby="test-id"
+            class="charcoal-dropdown-selector-button"
+            data-active="false"
+            type="button"
+          >
+            <span
+              class="charcoal-ui-dropdown-selector-text"
+              data-placeholder="false"
+            >
+              Option 1
+            </span>
+            <pixiv-icon
+              class="charcoal-icon charcoal-ui-dropdown-selector-icon"
+              name="16/Menu"
+              style="--charcoal-icon-size: 16px;"
+            />
+          </button>
+        </div>
+      </div>
+      <div
+        class="ch-text-dn-cozy"
+        style="display: grid; gap: 8px; justify-items: start; width: 320px;"
+      >
+        <button
+          class="charcoal-button"
+        >
+          Button M
+        </button>
+        <button
+          class="charcoal-button"
+          data-size="S"
+        >
+          Button S
+        </button>
+        <div
+          aria-disabled="false"
+          class="charcoal-text-field-root"
+        >
+          <div
+            class="charcoal-field-label-root"
+            style="border: 0px; clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+          >
+            <label
+              class="charcoal-field-label"
+              for="test-id"
+              id="test-id"
+            >
+              TextField
+            </label>
+            <div
+              class="charcoal-field-label-sub-label"
+            >
+              <span />
+            </div>
+          </div>
+          <div
+            class="charcoal-text-field-container"
+            data-invalid="false"
+          >
+            <div
+              class="charcoal-text-field-input-root"
+            >
+              <input
+                aria-labelledby="test-id"
+                class="charcoal-text-field-input"
+                data-invalid="false"
+                id="test-id"
+                placeholder="TextField"
+                type="text"
+                value=""
+              />
+            </div>
+          </div>
+        </div>
+        <div
+          aria-label="SegmentedControl"
+          aria-orientation="vertical"
+          class="charcoal-segmented-control"
+          id="test-id"
+          role="radiogroup"
+        >
+          <label
+            aria-disabled="false"
+            class="charcoal-segmented-control-radio__label"
+            data-checked="false"
+          >
+            <input
+              class="charcoal-segmented-control-radio__input"
+              data-react-aria-pressable="true"
+              name="SegmentedControl"
+              tabindex="0"
+              type="radio"
+              value="One"
+            />
+            One
+          </label>
+          <label
+            aria-disabled="false"
+            class="charcoal-segmented-control-radio__label"
+            data-checked="false"
+          >
+            <input
+              class="charcoal-segmented-control-radio__input"
+              data-react-aria-pressable="true"
+              name="SegmentedControl"
+              tabindex="0"
+              type="radio"
+              value="Two"
+            />
+            Two
+          </label>
+        </div>
+        <div
+          class="charcoal-dropdown-selector-root"
+        >
+          <div
+            class="charcoal-field-label-root"
+            style="border: 0px; clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+          >
+            <label
+              class="charcoal-field-label"
+              id="test-id"
+            >
+              DropdownSelector
+            </label>
+            <div
+              class="charcoal-field-label-sub-label"
+            >
+              <span />
+            </div>
+          </div>
+          <div
+            aria-hidden="true"
+            style="border: 0px; clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"
+          >
+            <select
+              tabindex="-1"
+            >
+              <option
+                value="1"
+              >
+                1
+              </option>
+              <option
+                value="2"
+              >
+                2
+              </option>
+            </select>
+          </div>
+          <button
+            aria-labelledby="test-id"
+            class="charcoal-dropdown-selector-button"
+            data-active="false"
+            type="button"
+          >
+            <span
+              class="charcoal-ui-dropdown-selector-text"
+              data-placeholder="false"
+            >
+              Option 1
+            </span>
+            <pixiv-icon
+              class="charcoal-icon charcoal-ui-dropdown-selector-icon"
+              name="16/Menu"
+              style="--charcoal-icon-size: 16px;"
+            />
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Storybook Tests > react/TextDensityProvider > react/TextDensityProvider > Nested 1`] = `
+<div>
+  <div
+    data-dark="false"
+  >
+    <div
+      class="ch-text-dn-default"
+    >
+      <button
+        class="charcoal-button"
+      >
+        default
+      </button>
+      <div
+        class="ch-text-dn-compact"
+      >
+        <button
+          class="charcoal-button"
+        >
+          compact
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
 exports[`Storybook Tests > react/TextEllipsis > react/TextEllipsis > CustomTitle 1`] = `
 <div>
   <div

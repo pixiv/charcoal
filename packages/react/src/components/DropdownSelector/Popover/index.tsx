@@ -5,6 +5,8 @@ import { ModalBackgroundContext } from '../../Modal/ModalBackgroundContext'
 import { usePreventScroll } from './usePreventScroll'
 import { DismissButton, Overlay } from 'react-aria/Overlay'
 import { usePopover } from 'react-aria/usePopover'
+import { useClassNames } from '../../../_lib/useClassNames'
+import { useTextDensityClassName } from '../../../core/TextDensityProvider'
 
 export type PopoverProps = {
   isOpen: boolean
@@ -52,6 +54,8 @@ export default function Popover(props: PopoverProps) {
       toggle: _empty,
     },
   )
+
+  const className = useClassNames('charcoal-popover', useTextDensityClassName())
 
   const modalBackground = useContext(ModalBackgroundContext)
   usePreventScroll(modalBackground, props.isOpen)
@@ -157,7 +161,7 @@ export default function Popover(props: PopoverProps) {
         }}
       />
       {/* @ts-expect-error react types we use does not support react 19 types yet */}
-      <div {...popoverProps} ref={finalPopoverRef} className="charcoal-popover">
+      <div {...popoverProps} ref={finalPopoverRef} className={className}>
         <DismissButton onDismiss={() => props.onClose()} />
         <div tabIndex={0} onFocus={props.onClose} />
         {props.children}

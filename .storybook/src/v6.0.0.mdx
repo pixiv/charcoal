@@ -163,6 +163,21 @@ Design Token 2.0 では、タイポグラフィの密度を切り替えるクラ
 
 Button、TextField、DropdownSelector、SegmentedControl の高さは、文字の行の高さに合わせて変わります。M 40px / S 32px より低くはならないので、compact と default では今までと同じ高さです。cozy では M の Button、TextField、DropdownSelector が 44px、SegmentedControl が 36px になり、S の Button は 32px のままです。
 
+`@charcoal-ui/react` では `TextDensityProvider` が範囲の根になる要素を描画し、そこに密度のクラスを付けます。要素は既定で `div` です。`component` で `main` や `section` などに変えられ、`className` や `id` などの属性はその要素に渡ります。
+
+入れ子にすると一番内側の指定が使われます。`DropdownSelector` のメニュー、`Modal`、通知のように `body` 直下へ描画される部品にも、開いた場所の密度が引き継がれます。
+
+```tsx
+import { TextDensityProvider } from '@charcoal-ui/react'
+
+;<TextDensityProvider density="default" component="main">
+  <h1>検索</h1>
+  <TextDensityProvider density="compact" component="section">
+    検索結果
+  </TextDensityProvider>
+</TextDensityProvider>
+```
+
 ## Storybook で確認する
 
 story の `parameters.tokenVersion` に `v2` を指定すると、decorator が `document.documentElement` に `.ch-token-v2` を付けます。story 側で wrapper を追加しなくても Design Token 2.0 の見た目を確認できます。

@@ -11,6 +11,8 @@ import {
   useWindowWidth,
 } from './useCustomModalOverlay'
 import { useTransitionPresence } from './useTransitionPresence'
+import { useClassNames } from '../../_lib/useClassNames'
+import { useTextDensityClassName } from '../../core/TextDensityProvider'
 
 import './index.css'
 
@@ -90,6 +92,10 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function ModalInner(
   } = props
 
   const ref = useObjectRef<HTMLDivElement>(external)
+  const backgroundClassName = useClassNames(
+    'charcoal-modal-background',
+    useTextDensityClassName(),
+  )
 
   const { modalProps, underlayProps } = useCharcoalModalOverlay(
     {
@@ -125,7 +131,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function ModalInner(
   return (
     <Overlay portalContainer={portalContainer}>
       <div
-        className="charcoal-modal-background"
+        className={backgroundClassName}
         ref={bgRef}
         {...underlayProps}
         style={{ zIndex }}

@@ -4,6 +4,11 @@ export {
   CharcoalProvider,
   type CharcoalProviderProps,
 } from './core/CharcoalProvider'
+export {
+  TextDensityProvider,
+  type TextDensityProviderProps,
+  type TextDensity,
+} from './core/TextDensityProvider'
 export { makeSetThemeScriptCode, SetThemeScript } from './core/SetThemeScript'
 export {
   getThemeSync,

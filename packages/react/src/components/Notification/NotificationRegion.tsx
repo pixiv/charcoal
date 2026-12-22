@@ -3,6 +3,7 @@ import { Overlay } from 'react-aria/Overlay'
 import { useToastRegion } from 'react-aria/useToast'
 import type { ToastState } from 'react-stately/useToastState'
 import { useClassNames } from '../../_lib/useClassNames'
+import { useTextDensityClassName } from '../../core/TextDensityProvider'
 import type { NotificationName, Position } from './types'
 
 const DEFAULT_OFFSET = 16
@@ -47,7 +48,11 @@ export function NotificationRegion<TContent>({
     },
   }
   const { regionProps } = useToastRegion({}, timerState, regionRef)
-  const classNames = useClassNames('charcoal-notification-region', className)
+  const classNames = useClassNames(
+    'charcoal-notification-region',
+    useTextDensityClassName(),
+    className,
+  )
   const effectiveOffset = Math.max(offset, DEFAULT_OFFSET)
 
   if (state.visibleToasts.length === 0) {
