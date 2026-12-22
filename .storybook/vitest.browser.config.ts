@@ -41,6 +41,8 @@ export default defineConfig({
       viewport: { width: 1280, height: 720 },
       expect: {
         toMatchScreenshot: {
+          // Waiting for two identical captures of a large icon story takes longer than the default 5 s in CI.
+          timeout: 20_000,
           comparatorOptions: {
             allowedMismatchedPixelRatio: 0.0002,
             threshold: 0.01,
