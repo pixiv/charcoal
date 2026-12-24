@@ -10,6 +10,22 @@ permissions:
   contents: read
 
 jobs:
+  skills:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check skill files exist
+        run: |
+          for skill in skills/*/ .agents/skills/*/; do
+            test -f "${skill}SKILL.md" || { echo "Missing ${skill}SKILL.md"; exit 1; }
+          done
+      - uses: alephic-ai/skref@7985ef6098a92b1f2a07c90415f62c74f55061d3 # v1.3.1
+        with:
+          path: skills
+      - uses: alephic-ai/skref@7985ef6098a92b1f2a07c90415f62c74f55061d3 # v1.3.1
+        with:
+          path: .agents/skills
+
   build:
     runs-on: ubuntu-26.04
     steps:
