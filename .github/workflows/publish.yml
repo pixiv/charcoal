@@ -52,6 +52,7 @@ jobs:
           git config --local user.name "actions-user"
 
       - name: Set package version
+        id: version
         env:
           RELEASE_VERSION: ${{ inputs.version }}
         run: |
@@ -59,15 +60,18 @@ jobs:
           pnpm install --lockfile-only --ignore-scripts --no-frozen-lockfile
           node misc/sync-plugin-version.mts
           version="$(node -p 'require("./packages/foundation/package.json").version')"
+          tag="v$version"
           git add -- 'packages/*/package.json' pnpm-lock.yaml .claude-plugin/marketplace.json
           git commit -m 'chore: publish [skip ci]'
-          git tag -a "v$version" -m "v$version"
+          git tag -a "$tag" -m "$tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
       - name: Build & Publish to npmjs
         run: pnpm release --tag ${{ github.event.inputs.release_tag }}
         env:
           NPM_CONFIG_PROVENANCE: true
 
-      # push tag only when publish success
-      - name: git push version up commits
-        run: git push origin ${{ github.ref_name }} --tags
+      - name: Push release commit and tag
+        env:
+          GIT_TAG: ${{ steps.version.outputs.tag }}
+        run: git push --atomic origin "HEAD:refs/heads/$GITHUB_REF_NAME" "refs/tags/$GIT_TAG"
