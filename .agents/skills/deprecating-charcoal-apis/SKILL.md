@@ -2,7 +2,7 @@
 name: deprecating-charcoal-apis
 description: Use in the pixiv/charcoal repository before adding an @deprecated tag, before deleting or renaming anything exported from packages/* (a component, prop, type, hook, CSS class, Tailwind utility, token, CLI command, package.json exports entry, or a whole package), and before writing a deprecation banner or migration note. charcoal has no runtime deprecation warnings; a deprecation that is not also added to skills/avoiding-deprecated-charcoal-apis never reaches users' coding agents.
 metadata:
-  internal: true
+  internal: 'true'
 ---
 
 # Deprecating charcoal APIs

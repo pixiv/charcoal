@@ -2,7 +2,7 @@
 name: understanding-charcoal-packages
 description: Use in the pixiv/charcoal repository before editing files under packages/theme/src/json, packages/theme/src/css, packages/icon-files, packages/icons/src/react, packages/icons/css, or any __snapshots__ directory, before changing a package's @charcoal-ui/* dependencies, and whenever pnpm test or typecheck reports unresolved @charcoal-ui/* imports. Tests read packages/*/dist, so pnpm build must run first, and several of those files are generated or overwritten by the Figma sync workflows.
 metadata:
-  internal: true
+  internal: 'true'
 ---
 
 # charcoal packages, from the inside
