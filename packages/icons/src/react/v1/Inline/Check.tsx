@@ -12,7 +12,7 @@ const SvgCheck = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
     {...props}
   >
     <path
-      d="M4 6.086l4.293-4.293a1 1 0 011.414 1.414L4 8.914 1.293 6.207a1 1 0 011.414-1.414L4 6.086z"
+      d="m4 6.086 4.293-4.293a1 1 0 0 1 1.414 1.414L4 8.914 1.293 6.207a1 1 0 0 1 1.414-1.414z"
       fill="currentColor"
     />
   </svg>
