@@ -51,7 +51,7 @@ export class PixivIcon extends HTMLElement {
   static readonly tagName = 'pixiv-icon'
 
   /**
-   * NOTE: icon content should be sanitized before pass to extend()
+   * NOTE: icon content should be sanitized before being passed to extend()
    *
    * XSSに注意すること。
    * 登録したファイルの中身が直接domに反映されるため、XSSに繋がる可能性があります。
@@ -211,7 +211,7 @@ export class PixivIcon extends HTMLElement {
     return new Promise<void>((resolve) => {
       this.observer = new IntersectionObserver(
         (entries) => {
-          // In Chromium based browsers, multiple entries can be returned even only observe once.
+          // In Chromium based browsers, multiple entries can be returned even if only observed once.
           // Here, we don't care about the entry time but only if isIntersecting happened.
           const isIntersecting = entries.some((entry) => entry.isIntersecting)
           if (isIntersecting) {
