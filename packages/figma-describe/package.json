@@ -23,6 +23,9 @@
     "clean": "rimraf dist",
     "test": "vitest --passWithNoTests"
   },
+  "devDependencies": {
+    "@charcoal-ui/theme": "workspace:*"
+  },
   "files": [
     "src",
     "dist"

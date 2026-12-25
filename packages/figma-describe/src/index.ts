@@ -7,6 +7,7 @@ export {
   type Spec,
   type SpecNode,
 } from './describe'
+export { charcoalTokens } from './charcoal'
 export { type Components, type FigmaNode, type Paint } from './nodes'
 export {
   indexTokens,

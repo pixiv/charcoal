@@ -1,17 +1,12 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
-import { describeFigma, imageRefs, indexTokens } from './index'
-import type { FigmaNode, TokenFile } from './index'
+import { charcoalTokens, describeFigma, imageRefs } from './index'
+import type { FigmaNode } from './index'
 
-const themeFile = (path: string) =>
-  readFileSync(new URL(`../../theme/src/${path}`, import.meta.url), 'utf8')
-
-const tokensFor = (theme: 'light' | 'dark') =>
-  indexTokens(
-    ['base', `pixiv-${theme}`].map(
-      (name) => JSON.parse(themeFile(`json/${name}.json`)) as TokenFile,
-    ),
-    { theme },
+const themeCss = (theme: 'light' | 'dark') =>
+  readFileSync(
+    new URL(`../../theme/src/css/v2/${theme}.css`, import.meta.url),
+    'utf8',
   )
 
 const box = (x: number, y: number, width: number, height: number) => ({
@@ -79,13 +74,17 @@ test('describes a frame, for a reader and for a script', () => {
   const { markdown, spec } = describeFigma({
     document: screen,
     components,
-    tokens: tokensFor('light'),
+    tokens: charcoalTokens('light'),
     assets: new Map([['abc', 'design/assets/abc.png']]),
   })
   // The reading instructions between the two are fixed text, not a function of the design.
-  expect(markdown).toMatch(
-    /^# Screen\n\nFrame: 390×844px\.\n\nThe frame's own styles: background-color: var\(--charcoal-color-background-default\); flex-direction: column; gap: var\(--charcoal-space-20\)\n/,
-  )
+  expect(markdown.split('\n').slice(0, 5)).toEqual([
+    '# Screen',
+    '',
+    'Frame: 390×844px.',
+    '',
+    "The frame's own styles: background-color: var(--charcoal-color-background-default); flex-direction: column; gap: 8px /* layout/20 | component/20 */",
+  ])
   expect(markdown.slice(markdown.indexOf('\n- ') + 1)).toBe(
     [
       '- frame "Follow" 100×40 at (16, 16)',
@@ -121,7 +120,7 @@ test('describes a frame, for a reader and for a script', () => {
 })
 
 test('a part keeps the surface it sits on, and is measured from itself', () => {
-  const tokens = tokensFor('light')
+  const tokens = charcoalTokens('light')
   const { markdown, spec } = describeFigma({
     document: screen,
     components,
@@ -189,7 +188,7 @@ test('a screen taken out of its file is described as it is on its own', () => {
       { id: '0:1', type: 'CANVAS', name: 'Page', children: [section] },
     ],
   }
-  const tokens = tokensFor('light')
+  const tokens = charcoalTokens('light')
   expect(
     describeFigma({ document, components, tokens, only: '1:1' }).markdown,
   ).toBe(describeFigma({ document: screen, components, tokens }).markdown)
@@ -210,8 +209,8 @@ test('lists the bitmaps to fetch, once each', () => {
 test.each(['light', 'dark'] as const)(
   'every name it can write is a custom property the %s theme defines',
   (theme) => {
-    const css = themeFile(`css/v2/${theme}.css`)
-    const names = [...tokensFor(theme).byValue.values()].flat()
+    const css = themeCss(theme)
+    const names = [...charcoalTokens(theme).byValue.values()].flat()
     expect(names.length).toBeGreaterThan(100)
     expect(names.filter(({ cssVar }) => !css.includes(`${cssVar}:`))).toEqual(
       [],

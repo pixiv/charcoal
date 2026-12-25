@@ -1,30 +1,33 @@
 /**
- * The token files on disk, read and picked by theme. What they mean is
- * `figma-describe.mjs`'s business.
+ * The tokens to name values with: charcoal's own, or another design system's files on
+ * disk, read and picked by theme. What they mean is `figma-describe.mjs`'s business.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { indexTokens } from './figma-describe.mjs'
+import { charcoalTokens, indexTokens } from './figma-describe.mjs'
 
 /** @import { Tokens } from './figma-describe.mjs' */
 
 /**
- * Every token in a directory of Style Dictionary JSON, or nothing when no directory is
- * given: the pack then writes literal values.
+ * charcoal's tokens for the theme, or every token in a directory of Style Dictionary
+ * JSON when one is given.
  *
  * @param {string | undefined} dir
  * @param {string} [theme]
- * @returns {Tokens | undefined}
+ * @returns {Tokens}
  */
 export function loadTokens(dir, theme = 'light') {
+  if (theme === '') {
+    throw new Error('--theme needs a name, such as light or dark')
+  }
   if (dir === undefined) {
-    return undefined
+    if (theme !== 'light' && theme !== 'dark') {
+      throw new Error(`--theme ${theme}: charcoal has light and dark`)
+    }
+    return charcoalTokens(theme)
   }
   if (dir === '') {
     throw new Error('--tokens needs a directory')
-  }
-  if (theme === '') {
-    throw new Error('--theme needs a name, such as light or dark')
   }
   // A mistyped path must not read as a design system that simply has no token for
   // anything: the pack would come back full of raw hex and look like a ranking failure.

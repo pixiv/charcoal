@@ -10,7 +10,6 @@
  *
  *   node fetch-design.mjs \
  *     --url https://www.figma.com/design/<key>/<name>?node-id=36-6258 \
- *     --tokens node_modules/@charcoal-ui/theme/src/json \
  *     --assets design/assets
  *
  * See SKILL.md for what the output means and what it deliberately leaves out.

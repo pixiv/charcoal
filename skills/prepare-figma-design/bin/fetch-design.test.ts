@@ -41,6 +41,13 @@ test('reads one theme, not every file that defines the same keys', () => {
   expect(keys('dark', '#e4e4e4')).toContain('text/default')
 })
 
+test("without a directory it names values with charcoal's own tokens", () => {
+  const keys = loadTokens(undefined, 'light')
+    .byValue.get('#1f1f1f')
+    ?.map(({ key }) => key)
+  expect(keys).toContain('text/default')
+})
+
 test('reads the file key and node id out of a design link', () => {
   const { key, node } = parseUrl(
     'https://www.figma.com/design/ABC123/Name?node-id=36-6258',
@@ -66,9 +73,7 @@ test('loadTokens refuses what it cannot use rather than returning nothing', () =
   // Nor may one name select two files — merging them is the order-dependence that
   // per-theme loading exists to avoid.
   expect(() => loadTokens(dir, 'theme')).toThrow(/matches more than one file/)
-  // Asking for no token directory at all stays silent: the pack still works, it just
-  // writes literal values.
-  expect(loadTokens(undefined)).toBe(undefined)
+  expect(() => loadTokens(undefined, 'pixiv')).toThrow(/light and dark/)
 })
 
 test('reads the older percent-encoded node id too', () => {

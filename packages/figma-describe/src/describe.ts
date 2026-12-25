@@ -54,8 +54,6 @@ export interface Description {
 
 const NO_ASSET = '(not downloaded)'
 
-const round = Math.round
-
 /**
  * Figma writes `110-8609` in a URL and `110:8609` everywhere else, so a link's id and
  * an API's id have to agree on the conversion.
@@ -162,7 +160,7 @@ export function describeFigma({
   const lines = [
     `# ${root.name}${frame.as}`,
     '',
-    `Frame: ${round(root.width)}×${round(root.height)}px.`,
+    `Frame: ${Math.round(root.width)}×${Math.round(root.height)}px.`,
     // Labelled: an unlabelled declaration list under the size reads as a stray
     // fragment with nothing saying what it applies to. Measured against a scored
     // benchmark this did not by itself recover the frame's padding, which
@@ -193,8 +191,8 @@ export function describeFigma({
     const indent = '  '.repeat(node.depth - root.depth - 1)
     const id = ids ? ` [${node.raw.id}]` : ''
     lines.push(
-      `${indent}- ${node.kind} "${node.name}"${id} ${round(node.width)}×${round(node.height)}` +
-        ` at (${round(node.x - root.x)}, ${round(node.y - root.y)})${as}`,
+      `${indent}- ${node.kind} "${node.name}"${id} ${Math.round(node.width)}×${Math.round(node.height)}` +
+        ` at (${Math.round(node.x - root.x)}, ${Math.round(node.y - root.y)})${as}`,
     )
     if (text) {
       lines.push(`${indent}  text: ${text}`)
@@ -213,8 +211,8 @@ export function describeFigma({
   const spec: Spec = {
     name: root.name,
     frame: {
-      width: round(root.width),
-      height: round(root.height),
+      width: Math.round(root.width),
+      height: Math.round(root.height),
     },
     nodes: elements.map(({ node, materials }) => ({
       id: node.raw.id,
@@ -222,10 +220,10 @@ export function describeFigma({
       name: node.name,
       kind: node.kind,
       depth: node.depth - root.depth,
-      x: round(node.x - root.x),
-      y: round(node.y - root.y),
-      width: round(node.width),
-      height: round(node.height),
+      x: Math.round(node.x - root.x),
+      y: Math.round(node.y - root.y),
+      width: Math.round(node.width),
+      height: Math.round(node.height),
       text: node.raw.characters,
       // What the design says this is made of, already resolved to the tokens the
       // system owns — so a check can ask whether the value reached the screen.
