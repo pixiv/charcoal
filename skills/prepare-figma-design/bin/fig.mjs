@@ -33,7 +33,7 @@ const { inflateRawSync } = zlib
  */
 const zstdDecompressSync = /** @type {any} */ (zlib).zstdDecompressSync
 
-/** @import { FigmaNode } from './figma.mjs' */
+/** @import { FigmaNode } from './figma-describe.mjs' */
 
 /**
  * @typedef {{ fd: number, entries: Map<string, ZipEntry> }} Zip

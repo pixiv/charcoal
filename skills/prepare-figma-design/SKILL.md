@@ -56,7 +56,6 @@ history and in the environment of every process started from that shell.
 ```bash
 node <this-skill>/bin/fetch-design.mjs \
   --url "https://www.figma.com/design/<key>/<name>?node-id=36-6579" \
-  --tokens node_modules/@charcoal-ui/theme/src/json \
   --assets design/assets \
   --spec design/spec.json \
   > design/design.md
@@ -77,7 +76,6 @@ bitmaps come straight out of the archive instead of being downloaded.
 node <this-skill>/bin/fetch-design.mjs \
   --fig design.fig \
   --node 110-8609 \
-  --tokens node_modules/@charcoal-ui/theme/src/json \
   --assets design/assets \
   --spec design/spec.json \
   > design/design.md
@@ -93,13 +91,14 @@ last month describes last month's design however current the link looks.
 
 ### Either way
 
-`--tokens` points at your design system's Style Dictionary JSON. Without it values come
-out literally; with it, every value the system has a token for is named as that token. A
+Every value charcoal has a token for is named as that token, from the tokens
+`@charcoal-ui/theme` publishes; this skill carries them, so nothing has to be installed.
+For another design system, `--tokens` points at its Style Dictionary JSON instead. A
 path that holds no tokens is an error rather than a pack full of raw hex.
 
-`--theme light|dark` picks which theme file to resolve against, defaulting to `light`.
-The other theme's values are left out entirely, so a light design never gets named with
-a dark token.
+`--theme light|dark` picks which theme to resolve against, defaulting to `light`. The
+other theme's values are left out entirely, so a light design never gets named with a
+dark token.
 
 `--assets` downloads the design's bitmaps and names each on the box that paints it,
 together with the `object-fit` its crop implies. Leave it out and the pack describes the
@@ -131,20 +130,20 @@ nothing is ever written inside `node_modules` — the outputs describe _your_ sc
 they belong in your repository next to the code they explain, where a reviewer can see
 what the implementation was built from.
 
-| Path                        | R/W   | What                                                                                                                                                             |
-| --------------------------- | ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `FIGMA_TOKEN` (environment) | read  | The credential, for `--url` only. Read only when a request is about to be made, never stored. Never read on the `--fig` route.                                   |
-| `--fig <file>`              | read  | A local Figma export. The only input the `--fig` route has: no network call is made at all.                                                                      |
-| `--tokens <dir>`            | read  | Your design system's Style Dictionary JSON. For charcoal: `node_modules/@charcoal-ui/theme/src/json`. Read-only; one `*.json` per theme plus the shared palette. |
-| stdout                      | write | The pack. Redirect it where you want it — the examples use `design/design.md`.                                                                                   |
-| `--spec <path>`             | write | The same design as facts `check-design.mjs` can compare a render against. Only written when the flag is given.                                                   |
-| `--assets <dir>/`           | write | The design's bitmaps, one file per image, named from its Figma reference. The directory is created if it is missing. Only written when the flag is given.        |
+| Path                        | R/W   | What                                                                                                                                                      |
+| --------------------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `FIGMA_TOKEN` (environment) | read  | The credential, for `--url` only. Read only when a request is about to be made, never stored. Never read on the `--fig` route.                            |
+| `--fig <file>`              | read  | A local Figma export. The only input the `--fig` route has: no network call is made at all.                                                               |
+| `--tokens <dir>`            | read  | Another design system's Style Dictionary JSON, in place of charcoal's own. Read-only; one `*.json` per theme plus the shared palette.                     |
+| stdout                      | write | The pack. Redirect it where you want it — the examples use `design/design.md`.                                                                            |
+| `--spec <path>`             | write | The same design as facts `check-design.mjs` can compare a render against. Only written when the flag is given.                                            |
+| `--assets <dir>/`           | write | The design's bitmaps, one file per image, named from its Figma reference. The directory is created if it is missing. Only written when the flag is given. |
 
-Why the tokens come from the JSON rather than charcoal's generated `light.css`: the CSS
-keeps each token as a reference to another token (`var(--charcoal-color-light-blue-50)`)
-where this needs the literal a Figma color can be matched against, and it flattens
-`text/on-primary/default` into `text-on-primary-default`, losing the `/` boundaries that
-tell a role from a state from a palette entry.
+Why charcoal's tokens come from `@charcoal-ui/theme/tokens/*.json` rather than its
+generated `light.css`: the CSS keeps each token as a reference to another token
+(`var(--charcoal-color-light-blue-50)`) where this needs the literal a Figma color can be
+matched against, and it flattens `text/on-primary/default` into `text-on-primary-default`,
+losing the `/` boundaries that tell a role from a state.
 
 ## What you are handing over
 
@@ -164,6 +163,6 @@ A fill the design system cannot name — a gradient, a pattern — is written as
 is, `background: linear gradient /* ... */`, rather than left out. A box painted with a
 gradient must not read like a box painted with nothing.
 
-If the pack comes out full of raw hex, `--tokens` is pointing at the wrong directory —
+If the pack comes out full of raw hex with `--tokens`, it is pointing at the wrong directory —
 fix that before handing it over, because a literal reads as "the design system has no
 word for this" and sends the implementer looking for one that does not exist.

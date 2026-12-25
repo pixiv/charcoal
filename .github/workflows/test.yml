@@ -40,6 +40,8 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+      # The library copy shipped inside the skill has to match its source.
+      - run: git diff --exit-code -- skills/prepare-figma-design/bin
 
   test:
     runs-on: ubuntu-26.04

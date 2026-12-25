@@ -7,69 +7,19 @@
 import { mkdirSync } from 'node:fs'
 import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { nodeId } from './figma-describe.mjs'
 
-/**
- * The shapes this file works in. Figma's REST payload is huge and mostly unread; only the
- * fields the pack actually looks at are named, so the typedef doubles as the list of what
- * a design is read for.
- *
- * @typedef {object} Paint
- * @property {string} type
- * @property {boolean} [visible]
- * @property {number} [opacity]
- * @property {{ r: number, g: number, b: number, a?: number }} [color]
- * @property {string} [imageRef]
- * @property {string} [scaleMode]
- */
-
-/**
- * @typedef {object} FigmaNode
- * @property {string} id
- * @property {string} type
- * @property {string} name
- * @property {boolean} [visible]
- * @property {FigmaNode[]} [children]
- * @property {string} [componentId]
- * @property {string} [characters]
- * @property {{ x: number, y: number, width: number, height: number }} [absoluteBoundingBox]
- * @property {Paint[]} [fills]
- * @property {Paint[]} [strokes]
- * @property {string} [layoutMode]
- * @property {string} [primaryAxisAlignItems]
- * @property {number} [itemSpacing]
- * @property {number} [paddingTop]
- * @property {number} [paddingRight]
- * @property {number} [paddingBottom]
- * @property {number} [paddingLeft]
- * @property {number} [cornerRadius]
- * @property {number[]} [rectangleCornerRadii]
- * @property {number} [strokeWeight]
- * @property {{ top: number, right: number, bottom: number, left: number }} [individualStrokeWeights]
- * @property {{ fontSize?: number, lineHeightPx?: number, fontWeight?: number }} [style]
- */
+/** @import { FigmaNode } from './figma-describe.mjs' */
 
 /**
  * The credential, read where it is used.
  *
- * Importing this file for `loadTokens` should not reach into the environment for a
+ * Importing this file for `parseUrl` should not reach into the environment for a
  * secret it will never send, and a module-level copy outlives every request made with
  * it. The environment is the only place it lives.
  */
 function figmaAuth() {
   return { 'X-Figma-Token': process.env.FIGMA_TOKEN ?? '' }
-}
-
-/**
- * A node id as everything but a link spells it.
- *
- * Figma writes `110-8609` in a URL and `110:8609` everywhere else, so both the link
- * parser and `--node` have to agree on the conversion.
- *
- * @param {string} raw
- * @returns {string}
- */
-export function nodeId(raw) {
-  return raw.replace('-', ':').trim()
 }
 
 /**
