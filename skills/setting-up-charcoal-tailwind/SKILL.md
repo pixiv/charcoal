@@ -82,7 +82,7 @@ If you stay on Design Token 1.0 (`unstableTokenV2` omitted), the preset's own `a
 
 `createTailwindConfig()` writes `colors`, `spacing`, `width`, `gap`, `borderRadius`, `screens`, and `transitionDuration` at the **top level of `theme`**, not under `extend`. Tailwind's preset merge therefore _replaces_ the stock scales:
 
-- `bg-red-500`, `text-blue-600` and the rest of the default palette stop existing. Only `transparent`, `current`, `black`, `white`, and charcoal tokens remain.
+- `bg-red-500`, `text-blue-600` and the rest of the default palette stop existing. Only `transparent`, `current`, `black`, `white`, and charcoal tokens remain. `black` and `white` still compile but are deprecated: use a semantic token instead (see `avoiding-deprecated-charcoal-apis`).
 - `p-4` no longer means 1rem. Spacing keys are charcoal's px values: `0, 4, 8, 16, 24, 40, 64, 104, 168, 272, 440` — so `p-16` is 16px.
 - `corePlugins: { lineHeight: false }` disables every `leading-*` utility.
 
