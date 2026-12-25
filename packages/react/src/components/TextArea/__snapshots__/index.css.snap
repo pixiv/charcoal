@@ -18,7 +18,10 @@
   border-radius: 4px;
   transition: 0.2s background-color,
     0.2s box-shadow;
-  height: calc(22px * var(--charcoal-text-area-rows) + 18px);
+  height: calc(
+    var(--charcoal-text-line-height-body) * var(--charcoal-text-area-rows) +
+      18px
+  );
 }
 
 .charcoal-text-area-container[aria-invalid='true'] {
@@ -34,7 +37,10 @@
 }
 
 .charcoal-text-area-container:has([data-no-bottom-padding='true']) {
-  height: calc(22px * (var(--charcoal-text-area-rows) + 1) + 18px);
+  height: calc(
+      var(--charcoal-text-line-height-body) *
+        (var(--charcoal-text-area-rows) + 1) + 18px
+    );
 }
 
 .charcoal-text-area-container:not([aria-disabled='true']):hover {
@@ -56,7 +62,8 @@
   /* Prevent zooming for iOS Safari */
   --charcoal-textarea-safari-prevent-zoom-scale: 0.875;
   --charcoal-textarea-line-height: calc(
-    22px / var(--charcoal-textarea-safari-prevent-zoom-scale)
+    var(--charcoal-text-line-height-body) /
+      var(--charcoal-textarea-safari-prevent-zoom-scale)
   );
   --charcoal-textarea-padding-y: calc(
     8px / var(--charcoal-textarea-safari-prevent-zoom-scale)
@@ -67,7 +74,10 @@
   transform-origin: top left;
   transform: scale(var(--charcoal-textarea-safari-prevent-zoom-scale));
   width: calc(100% / var(--charcoal-textarea-safari-prevent-zoom-scale));
-  font-size: calc(14px / var(--charcoal-textarea-safari-prevent-zoom-scale));
+  font-size: calc(
+    var(--charcoal-text-font-size-body) /
+      var(--charcoal-textarea-safari-prevent-zoom-scale)
+  );
   line-height: var(--charcoal-textarea-line-height);
   padding: var(--charcoal-textarea-padding-y) var(--charcoal-textarea-padding-x);
   height: calc(
@@ -97,8 +107,8 @@
   position: absolute;
   bottom: 9px;
   right: 8px;
-  line-height: 22px;
-  font-size: 14px;
+  line-height: var(--charcoal-text-line-height-caption-m);
+  font-size: var(--charcoal-text-font-size-caption-m);
   color: var(--charcoal-color-text-tertiary-default);
 }
 

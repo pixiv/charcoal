@@ -1,6 +1,6 @@
 .charcoal-text-field-assistive-text {
-  font-size: 14px;
-  line-height: 22px;
+  font-size: var(--charcoal-text-font-size-caption-m);
+  line-height: var(--charcoal-text-line-height-caption-m);
   margin: 0;
   color: var(--charcoal-color-text-secondary-default);
 

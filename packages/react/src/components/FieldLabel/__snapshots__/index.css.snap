@@ -1,21 +1,21 @@
 .charcoal-field-label {
-  font-size: 14px;
-  line-height: 22px;
-  font-weight: bold;
+  font-size: var(--charcoal-text-font-size-heading-xxxs);
+  line-height: var(--charcoal-text-line-height-heading-xxxs);
+  font-weight: var(--charcoal-text-font-weight-bold);
   display: flow-root;
   color: var(--charcoal-color-text-default-text1);
 }
 
 .charcoal-field-label-required-text {
-  font-size: 14px;
-  line-height: 22px;
+  font-size: var(--charcoal-text-font-size-caption-m);
+  line-height: var(--charcoal-text-line-height-caption-m);
   display: flow-root;
   color: var(--charcoal-color-text-secondary-default);
 }
 
 .charcoal-field-label-sub-label {
-  font-size: 14px;
-  line-height: 22px;
+  font-size: var(--charcoal-text-font-size-caption-m);
+  line-height: var(--charcoal-text-line-height-caption-m);
   display: flow-root;
   color: var(--charcoal-color-text-tertiary-default);
   transition: 0.2s color,
