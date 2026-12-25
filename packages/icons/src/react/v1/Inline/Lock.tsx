@@ -13,7 +13,7 @@ const SvgLock = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
   >
     <path
       clipRule="evenodd"
-      d="M1 12a1 1 0 01-1-1V6.5a1 1 0 011-1v-1a4 4 0 118 0v1a1 1 0 011 1V11a1 1 0 01-1 1H1zm6-7.5v1H3v-1a2 2 0 114 0z"
+      d="M1 12a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1v-1a4 4 0 1 1 8 0v1a1 1 0 0 1 1 1V11a1 1 0 0 1-1 1zm6-7.5v1H3v-1a2 2 0 1 1 4 0"
       fill="currentColor"
       fillRule="evenodd"
     />

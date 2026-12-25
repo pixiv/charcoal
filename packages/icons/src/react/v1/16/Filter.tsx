@@ -12,7 +12,7 @@ const SvgFilter = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
     {...props}
   >
     <path
-      d="M3.099 3.567A1 1 0 014 3h8a1 1 0 01.78 1.625L9 9.35V12a2 2 0 01-2 2V9.35L3.22 4.626a1 1 0 01-.121-1.058z"
+      d="M3.099 3.567A1 1 0 0 1 4 3h8a1 1 0 0 1 .78 1.625L9 9.35V12a2 2 0 0 1-2 2V9.35L3.22 4.626a1 1 0 0 1-.121-1.058"
       fill="currentColor"
     />
   </svg>

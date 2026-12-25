@@ -16,7 +16,7 @@ const SvgColorWheelrectangle = (
   >
     <path
       clipRule="evenodd"
-      d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zM7.75 6.75a1 1 0 00-1 1v8.5a1 1 0 001 1h8.5a1 1 0 001-1v-8.5a1 1 0 00-1-1h-8.5z"
+      d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2M7.75 6.75a1 1 0 0 0-1 1v8.5a1 1 0 0 0 1 1h8.5a1 1 0 0 0 1-1v-8.5a1 1 0 0 0-1-1z"
       fill="currentColor"
       fillRule="evenodd"
     />

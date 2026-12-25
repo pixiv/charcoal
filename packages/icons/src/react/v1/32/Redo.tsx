@@ -13,7 +13,7 @@ const SvgRedo = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
   >
     <path
       clipRule="evenodd"
-      d="M20.845 4.27a1 1 0 000 1.413L23.162 8H14a9 9 0 000 18h4a1 1 0 100-2h-4a7 7 0 110-14h9.14l-2.295 2.295a1 1 0 001.415 1.414l4.72-4.72-4.72-4.72a1 1 0 00-1.415 0z"
+      d="M20.845 4.27a1 1 0 0 0 0 1.413L23.162 8H14a9 9 0 0 0 0 18h4a1 1 0 1 0 0-2h-4a7 7 0 1 1 0-14h9.14l-2.295 2.295a1 1 0 0 0 1.415 1.414l4.72-4.72-4.72-4.72a1 1 0 0 0-1.415 0"
       fill="currentColor"
       fillRule="evenodd"
     />

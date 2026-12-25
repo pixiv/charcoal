@@ -13,7 +13,7 @@ const SvgSend = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
   >
     <path
       clipRule="evenodd"
-      d="M3 13.5h5a1.5 1.5 0 000-3H3V3.695a1 1 0 011.466-.885l15.853 8.343a1 1 0 010 1.77L4.466 21.267A1 1 0 013 20.382V13.5z"
+      d="M3 13.5h5a1.5 1.5 0 0 0 0-3H3V3.695a1 1 0 0 1 1.466-.885l15.853 8.343a1 1 0 0 1 0 1.77L4.466 21.267A1 1 0 0 1 3 20.382z"
       fill="currentColor"
       fillRule="evenodd"
     />

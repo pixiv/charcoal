@@ -12,7 +12,7 @@ const SvgMore = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
     {...props}
   >
     <path
-      d="M6.043 4.957a1 1 0 011.414-1.414L11.914 8l-4.457 4.457a1 1 0 01-1.414-1.414L9.086 8 6.043 4.957z"
+      d="M6.043 4.957a1 1 0 0 1 1.414-1.414L11.914 8l-4.457 4.457a1 1 0 0 1-1.414-1.414L9.086 8z"
       fill="currentColor"
     />
   </svg>
