@@ -607,6 +607,9 @@ importers:
       postcss:
         specifier: 'catalog:'
         version: 8.5.34
+      yaml:
+        specifier: 2.7.0
+        version: 2.7.0
 
   packages/token-cli:
     dependencies:

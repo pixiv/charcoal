@@ -47,7 +47,8 @@
   },
   "devDependencies": {
     "polished": "4.3.1",
-    "postcss": "catalog:"
+    "postcss": "catalog:",
+    "yaml": "2.7.0"
   },
   "dependencies": {
     "@charcoal-ui/foundation": "workspace:*",
@@ -58,7 +59,8 @@
   "files": [
     "src",
     "dist",
-    "theme.json"
+    "theme.json",
+    "DESIGN.md"
   ],
   "publishConfig": {
     "access": "public"
