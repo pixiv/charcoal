@@ -7,51 +7,26 @@ import { spawnSync } from 'node:child_process'
 import { loadTokens } from './load-tokens.mjs'
 import { parseUrl } from './figma.mjs'
 
-/** A token directory shaped like a real design system: shared palette, one file per theme. */
+/**
+ * A token directory shaped like a real design system: a shared palette and one file per
+ * theme. Only which files are read is this script's business; what the tokens mean is
+ * tested in packages/figma-describe.
+ */
 function tokenDir() {
   const dir = mkdtempSync(join(tmpdir(), 'tokens-'))
-  writeFileSync(
-    join(dir, 'base.json'),
-    JSON.stringify({
-      color: {
-        'light/neutral/90': { value: 'rgba(31, 31, 31, 1)' },
-        'dark/neutral/90': { value: 'rgba(228, 228, 228, 1)' },
-        'light/blue/50': { value: '#0096fa' },
-        'light/white': { value: '#ffffff' },
-      },
-      space: { 30: { value: '16px' }, 'component/30': { value: '16px' } },
-    }),
-  )
-  writeFileSync(
-    join(dir, 'theme-light.json'),
-    JSON.stringify({
-      color: {
-        'text/default': { value: '{color.light/neutral/90}' },
-        'icon/default': { value: '{color.text/default}' },
-        'border/selected': { value: '{color.light/blue/50}' },
-        'background/default': { value: '#ffffff' },
-        // Several roles share one white, each with its own resting and hover value.
-        'text/on-primary/default': { value: '#ffffff' },
-        'text/on-primary/hover': { value: '#ffffff' },
-        'text/on-on-img/default': { value: '#ffffff' },
-        'container/primary/default': { value: '#0096fa' },
-        // The page ground is a container too, and has no `text/on-default`.
-        'container/default': { value: '#ffffff' },
-        'container/on-img/default': { value: '#00000066' },
-        'border-width/m': { value: '1px' },
-      },
-      'border-width': { m: { value: '1px' } },
-    }),
-  )
-  writeFileSync(
-    join(dir, 'theme-dark.json'),
-    JSON.stringify({
-      color: {
-        'text/default': { value: '{color.dark/neutral/90}' },
-        'background/default': { value: '#000000' },
-      },
-    }),
-  )
+  const write = (file: string, json: object) =>
+    writeFileSync(join(dir, file), JSON.stringify(json))
+  write('base.json', {
+    color: {
+      'light/neutral/90': { value: 'rgba(31, 31, 31, 1)' },
+      'dark/neutral/90': { value: 'rgba(228, 228, 228, 1)' },
+    },
+  })
+  for (const theme of ['light', 'dark']) {
+    write(`theme-${theme}.json`, {
+      color: { 'text/default': { value: `{color.${theme}/neutral/90}` } },
+    })
+  }
   return dir
 }
 

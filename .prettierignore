@@ -24,4 +24,3 @@ LICENSE
 .storybook/src/v4.0.0.mdx
 /.agents/skills/mutation-test-loop/
 /.agents/skills/mutator/
-/skills/prepare-figma-design/bin/figma-describe.mjs

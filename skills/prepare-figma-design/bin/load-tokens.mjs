@@ -12,16 +12,19 @@ import { indexTokens } from './figma-describe.mjs'
  * Every token in a directory of Style Dictionary JSON, or nothing when no directory is
  * given: the pack then writes literal values.
  *
- * @param {string | undefined | null} dir
+ * @param {string | undefined} dir
  * @param {string} [theme]
  * @returns {Tokens | undefined}
  */
 export function loadTokens(dir, theme = 'light') {
-  if (dir === undefined || dir === null) {
+  if (dir === undefined) {
     return undefined
   }
   if (dir === '') {
     throw new Error('--tokens needs a directory')
+  }
+  if (theme === '') {
+    throw new Error('--theme needs a name, such as light or dark')
   }
   // A mistyped path must not read as a design system that simply has no token for
   // anything: the pack would come back full of raw hex and look like a ranking failure.
@@ -37,9 +40,6 @@ export function loadTokens(dir, theme = 'light') {
     .filter((f) => f.endsWith('.json'))
     .sort()
   const other = files.filter((f) => !/(light|dark)/i.test(f))
-  if (theme === '') {
-    throw new Error('--theme needs a name, such as light or dark')
-  }
   const wanted = theme.toLowerCase()
   const chosen = files.filter((f) => f.toLowerCase().includes(wanted))
   if (chosen.length > 1) {

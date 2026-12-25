@@ -1,6 +1,7 @@
 export {
   describeFigma,
   imageRefs,
+  nodeId,
   type DescribeFigmaOptions,
   type Description,
   type Spec,

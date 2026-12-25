@@ -22,14 +22,14 @@ import light from '@charcoal-ui/theme/json/pixiv-light.json' with { type: 'json'
 
 const tokens = indexTokens([base, light], { theme: 'light' })
 
-// GET https://api.figma.com/v1/files/:key?ids=36:6583
+// GET https://api.figma.com/v1/files/:key?ids=110:8609
 const { document, components } = await response.json()
 
 const { markdown, spec } = describeFigma({
   document,
   components,
   tokens,
-  only: '36:6583',
+  only: '110:8609',
 })
 ```
 

@@ -20,9 +20,9 @@ import { writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import { pathToFileURL } from 'node:url'
-import { downloadAssets, fetchNode, nodeId, parseUrl } from './figma.mjs'
+import { downloadAssets, fetchNode, parseUrl } from './figma.mjs'
 import { figAssets, readFig } from './fig.mjs'
-import { describeFigma, imageRefs } from './figma-describe.mjs'
+import { describeFigma, imageRefs, nodeId } from './figma-describe.mjs'
 import { loadTokens } from './load-tokens.mjs'
 
 // Comparing basenames made any importer called `pack.mjs` run as the CLI and exit.
@@ -109,7 +109,7 @@ if (isCli) {
     }
     // Read the tokens first: a mistyped --tokens or --theme should fail before the
     // design is read, not after.
-    const tokens = loadTokens(args.tokens, args.theme ?? 'light')
+    const tokens = loadTokens(args.tokens, args.theme)
     const { document, components } = figPath
       ? readFig(figPath, target)
       : await fetchNode(key, target)

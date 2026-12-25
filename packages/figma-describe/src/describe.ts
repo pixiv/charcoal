@@ -11,9 +11,9 @@ export interface DescribeFigmaOptions {
   /** The node to describe, with its whole subtree. */
   document: FigmaNode
   /**
-   * Describe only the node with this id. What a label is called depends on the surface
-   * under it, which may be an ancestor, so pass the tree from the page down and name the
-   * part you want here.
+   * Describe only the node with this id, as `110:8609` or a link's `110-8609`. What a label
+   * is called depends on the surface under it, which may be an ancestor, so pass the tree
+   * from the page down and name the part you want here.
    */
   only?: string
   /** Write each node's id after its name, for a reader that can ask for one by id. */
@@ -56,6 +56,14 @@ const NO_ASSET = '(not downloaded)'
 
 const round = Math.round
 
+/**
+ * Figma writes `110-8609` in a URL and `110:8609` everywhere else, so a link's id and
+ * an API's id have to agree on the conversion.
+ */
+export function nodeId(raw: string): string {
+  return raw.replace('-', ':').trim()
+}
+
 /** The bitmaps a design paints, by `imageRef`, in document order. */
 export function imageRefs(document: FigmaNode): string[] {
   return [
@@ -80,8 +88,9 @@ export function describeFigma({
   assets = new Map(),
 }: DescribeFigmaOptions): Description {
   const all = flatten(document, components)
+  const wanted = only === undefined ? undefined : nodeId(only)
   const start =
-    only === undefined ? 0 : all.findIndex((node) => node.id === only)
+    wanted === undefined ? 0 : all.findIndex((node) => node.raw.id === wanted)
   const root = all[start]
   if (!root) {
     throw new Error(`No visible node ${only ?? document.id} in this design.`)
@@ -91,31 +100,77 @@ export function describeFigma({
   )
   const nodes = all.slice(start, end === -1 ? undefined : end)
 
-  // The frame is a box like any other: it has a ground color, a direction, a gap and
-  // its own padding. Describing only its size loses the screen's own layout.
-  const rootMaterials = materialsOf(root, tokens)
-  // A frame can be a photograph with the UI over it. The bitmap is downloaded either
-  // way, so leaving it out of the header loses the thing the screen is built on.
-  const rootImage = root.image
-  if (rootImage) {
-    const file = assets.get(rootImage.ref) ?? NO_ASSET
-    rootMaterials.push(`image: ${file}; object-fit: ${rootImage.fit}`)
+  // Inside an instance the design shows how Figma composed the component, and the
+  // library composes it differently: a TextField is a 22px label, a 4px gap and a
+  // 40px field in the design, and one 40px element in the code. Describing those
+  // parts invites an implementation that reproduces them and drifts from the design
+  // with every one. The words are still wanted, so they move up onto the instance's
+  // own line — collected first, because a node is written before its children walk.
+  //
+  // What was asked for is always opened, even an instance or a part inside one:
+  // closing it would leave nothing to describe.
+  //
+  // `nodes` is in document order, so the outermost enclosing instance is whatever
+  // the parent's was, or the parent itself. Asking each node to walk its own
+  // ancestors instead costs a pass over the whole chain per node.
+  const owners = new Map<Node, Node | undefined>()
+  const wordsOf = new Map<Node, string[]>()
+  const inside: Node[] = []
+  for (const node of nodes) {
+    const parent = node === root ? undefined : node.parent
+    const owner = parent
+      ? (owners.get(parent) ??
+        (parent.kind === 'instance' && parent !== root ? parent : undefined))
+      : undefined
+    owners.set(node, owner)
+    const words = node.raw.characters
+    if (owner) {
+      if (words) {
+        wordsOf.set(owner, [...(wordsOf.get(owner) ?? []), words])
+      }
+      continue
+    }
+    wordsOf.set(node, words ? [words] : [])
+    if (node !== root) {
+      inside.push(node)
+    }
   }
 
+  /**
+   * One node, as the header states the frame and as a line states an element: ranking
+   * a node's materials is the expensive part, and the spec restates them.
+   */
+  const partOf = (node: Node) => {
+    const words = wordsOf.get(node) ?? []
+    return {
+      node,
+      as: node.component ? ` — \`${node.component}\`` : '',
+      text: words.map((w) => JSON.stringify(w)).join(', '),
+      image: node.image
+        ? `image: ${assets.get(node.image.ref) ?? NO_ASSET}; object-fit: ${node.image.fit}`
+        : undefined,
+      materials: materialsOf(node, tokens),
+    }
+  }
+  const frame = partOf(root)
+  const elements = inside.map(partOf)
+  // The frame is a box like any other: it has a ground color, a direction, a gap and
+  // its own padding. Describing only its size loses the screen's own layout. It can
+  // also be a photograph with the UI over it, which is the thing the screen is built on.
+  const rootStyles = [...frame.materials, ...(frame.image ? [frame.image] : [])]
+
   const lines = [
-    `# ${root.name}`,
+    `# ${root.name}${frame.as}`,
     '',
     `Frame: ${round(root.width)}×${round(root.height)}px.`,
     // Labelled: an unlabelled declaration list under the size reads as a stray
     // fragment with nothing saying what it applies to. Measured against a scored
     // benchmark this did not by itself recover the frame's padding, which
     // implementations still drop — it is clearer, not a fix.
-    ...(rootMaterials.length > 0
-      ? ['', `The frame's own styles: ${rootMaterials.join('; ')}`]
+    ...(rootStyles.length > 0
+      ? ['', `The frame's own styles: ${rootStyles.join('; ')}`]
       : []),
-    ...(root.raw.characters
-      ? ['', `text: ${JSON.stringify(root.raw.characters)}`]
-      : []),
+    ...(frame.text ? ['', `text: ${frame.text}`] : []),
     '',
     'One line per element: the box it occupies, then what it is made of. A value given as',
     '`var(--…)` has a design token and should be written as that token; a bare value with',
@@ -134,69 +189,21 @@ export function describeFigma({
     '',
   ]
 
-  // Inside an instance the design shows how Figma composed the component, and the
-  // library composes it differently: a TextField is a 22px label, a 4px gap and a
-  // 40px field in the design, and one 40px element in the code. Describing those
-  // parts invites an implementation that reproduces them and drifts from the design
-  // with every one. The words are still wanted, so they move up onto the instance's
-  // own line — collected first, because a node is written before its children walk.
-  //
-  // An instance that is itself what was asked for is opened: closing it would leave
-  // nothing to describe.
-  //
-  // `nodes` is in document order, so the outermost enclosing instance is whatever
-  // the parent's was, or the parent itself. Asking each node to walk its own
-  // ancestors instead costs a pass over the whole chain per node.
-  const owners = new Map<Node, Node | undefined>()
-  const described: Node[] = []
-  for (const node of nodes) {
-    const parent = node.parent
-    const owner = parent
-      ? (owners.get(parent) ??
-        (parent.kind === 'instance' && parent !== root ? parent : undefined))
-      : undefined
-    owners.set(node, owner)
-    if (owner) {
-      if (node.raw.characters) {
-        ;(owner.words ??= []).push(node.raw.characters)
-      }
-      continue
-    }
-    // Everything not inside an instance, and not the frame itself, is described —
-    // once, so the markdown and the spec can never disagree about the node set.
-    if (node !== root) {
-      described.push(node)
-    }
-  }
-
-  /** Ranking a node's materials is the expensive part; the spec restates them. */
-  const materialsFor = new Map(
-    described.map((node) => [node, materialsOf(node, tokens)]),
-  )
-
-  for (const node of described) {
+  for (const { node, as, text, image, materials } of elements) {
     const indent = '  '.repeat(node.depth - root.depth - 1)
-    const as = node.component ? ` — \`${node.component}\`` : ''
-    const id = ids ? ` [${node.id}]` : ''
+    const id = ids ? ` [${node.raw.id}]` : ''
     lines.push(
       `${indent}- ${node.kind} "${node.name}"${id} ${round(node.width)}×${round(node.height)}` +
         ` at (${round(node.x - root.x)}, ${round(node.y - root.y)})${as}`,
     )
-    const words = node.raw.characters
-      ? [node.raw.characters, ...(node.words ?? [])]
-      : (node.words ?? [])
-    if (words.length > 0) {
-      lines.push(
-        `${indent}  text: ${words.map((w) => JSON.stringify(w)).join(', ')}`,
-      )
+    if (text) {
+      lines.push(`${indent}  text: ${text}`)
     }
-    const materials = materialsFor.get(node) ?? []
     if (materials.length > 0) {
       lines.push(`${indent}  ${materials.join('; ')}`)
     }
-    if (node.image) {
-      const file = assets.get(node.image.ref) ?? NO_ASSET
-      lines.push(`${indent}  image: ${file}; object-fit: ${node.image.fit}`)
+    if (image) {
+      lines.push(`${indent}  ${image}`)
     }
   }
 
@@ -209,9 +216,9 @@ export function describeFigma({
       width: round(root.width),
       height: round(root.height),
     },
-    nodes: described.map((node) => ({
-      id: node.id,
-      parentId: node.parentId,
+    nodes: elements.map(({ node, materials }) => ({
+      id: node.raw.id,
+      parentId: node.parent?.raw.id,
       name: node.name,
       kind: node.kind,
       depth: node.depth - root.depth,
@@ -219,10 +226,10 @@ export function describeFigma({
       y: round(node.y - root.y),
       width: round(node.width),
       height: round(node.height),
-      text: node.raw.characters ?? undefined,
+      text: node.raw.characters,
       // What the design says this is made of, already resolved to the tokens the
       // system owns — so a check can ask whether the value reached the screen.
-      styles: materialsFor.get(node) ?? [],
+      styles: materials,
     })),
   }
 

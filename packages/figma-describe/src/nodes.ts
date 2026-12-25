@@ -3,6 +3,7 @@
  * is made of, with the design system's own token names on the materials.
  */
 import {
+  cachePerTokens,
   material,
   normalize,
   rankTokens,
@@ -87,13 +88,9 @@ export interface Node {
   height: number
   depth: number
   raw: FigmaNode
-  children: FigmaNode[]
-  id: string
   component?: string
-  parentId?: string
   parent?: Node
   image?: ImageFill
-  words?: string[]
 }
 
 const rgba = (color: Color) =>
@@ -173,19 +170,13 @@ const FILL_KINDS = new Set([
   'ellipse',
 ])
 
-export function isFillTransform(
-  node: Node,
-  parent: Node | undefined,
-  image: ImageFill | undefined,
-): boolean {
-  // Without a bitmap it is not a bitmap's placement — it is a shape the designer drew
-  // that happens to bleed past its parent, and dropping it loses a real element.
-  if (
-    !image ||
-    !parent ||
-    !FILL_KINDS.has(node.kind) ||
-    node.children.length > 0
-  ) {
+/**
+ * Asked only of a node with a bitmap: without one it is not a bitmap's placement but a
+ * shape the designer drew that happens to bleed past its parent, and dropping it loses
+ * a real element.
+ */
+export function isFillTransform(node: Node, parent: Node): boolean {
+  if (!FILL_KINDS.has(node.kind) || (node.raw.children?.length ?? 0) > 0) {
     return false
   }
   return (
@@ -243,21 +234,18 @@ export function flatten(document: FigmaNode, components: Components): Node[] {
       height: box.height,
       depth,
       raw,
-      // A rounded rectangle is a rectangle in Figma's vocabulary; the pack distinguishes
-      // them because the radius is what tells an implementation which it is.
-      children: raw.children ?? [],
       component: raw.componentId
         ? components[raw.componentId]?.name
         : undefined,
-      id: raw.id,
-      parentId: parent?.raw.id,
       parent,
     }
+    // A rounded rectangle is a rectangle in Figma's vocabulary; the pack distinguishes
+    // them because the radius is what tells an implementation which it is.
     if (node.kind === 'rectangle' && (raw.cornerRadius ?? 0) > 0) {
       node.kind = 'rounded-rectangle'
     }
     const fill = imageFill(raw)
-    if (parent && isFillTransform(node, parent, fill)) {
+    if (fill && parent && isFillTransform(node, parent)) {
       // The rectangle is the bitmap's placement, not an element — but it is also where
       // the bitmap is recorded. The frame that clips it is the box to paint, so the
       // image moves there and the rectangle still goes.
@@ -268,7 +256,7 @@ export function flatten(document: FigmaNode, components: Components): Node[] {
       node.image = fill
     }
     out.push(node)
-    for (const child of node.children) {
+    for (const child of raw.children ?? []) {
       walk(child, depth + 1, node)
     }
   }
@@ -288,28 +276,21 @@ export function flatten(document: FigmaNode, components: Components): Node[] {
 export function surfaceRole(node: Node, tokens: Tokens): string[] {
   // The walk starts at the parent and never looks at `node`, so every child of one box
   // gets the same answer — 27k nodes over 8.5k distinct parents on a real screen.
-  const cached = SURFACES.get(tokens)?.get(node.parent ?? EMPTY)
+  const surfaces = surfacesFor(tokens)
+  const cached = surfaces.get(node.parent ?? EMPTY)
   if (cached) {
     return cached
   }
   const roles = walkSurface(node, tokens)
-  let perTokens = SURFACES.get(tokens)
-  if (!perTokens) {
-    perTokens = new WeakMap()
-    SURFACES.set(tokens, perTokens)
-  }
-  perTokens.set(node.parent ?? EMPTY, roles)
+  surfaces.set(node.parent ?? EMPTY, roles)
   return roles
 }
 
 /** Stands in for "no parent", which is one answer too and cannot key a WeakMap. */
 const EMPTY = {}
 
-/**
- * Keyed by the token set as well as the parent: `materialsOf` is exported, and two
- * callers with two design systems must not share an answer.
- */
-const SURFACES = new WeakMap<object, WeakMap<object, string[]>>()
+/** Weak by parent: the nodes are one call's, the token set may be a server's. */
+const surfacesFor = cachePerTokens(() => new WeakMap<object, string[]>())
 
 function walkSurface(node: Node, tokens: Tokens): string[] {
   let fallback: string[] | undefined

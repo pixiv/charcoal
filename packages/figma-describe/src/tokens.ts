@@ -99,17 +99,7 @@ export function indexTokens(
       continue
     }
 
-    // Must stay identical to packages/token-cli/src/transformer/index.js, which is what
-    // actually names the variables in the shipped CSS. A name derived differently here
-    // is written into the pack as a token that does not exist in the stylesheet.
-    const cssVar = `--charcoal-${[category, key]
-      .join('-')
-      .replace(/(.)([A-Z])/g, '$1-$2')
-      .replace(/([A-Z])([A-Z])/g, '$1-$2')
-      .toLowerCase()
-      .replaceAll('/', '-')
-      .replaceAll(' ', '-')
-      .replace(/(--)(\D)/g, '-$2')}`
+    const cssVar = cssVariable(category, key)
 
     const token = { category, key, cssVar, value: normalize(resolved) }
     const bucket = byValue.get(token.value)
@@ -232,6 +222,23 @@ const STATE =
   /\/(hover|press|pressed|active|focus|focused|disabled|visited)(\/|$)/
 
 /**
+ * The CSS variable the shipped stylesheet defines for a token. The stylesheet is named
+ * by `nameTransformer` in packages/token-cli, which Style Dictionary loads as CommonJS,
+ * so the rule is restated here; describe.test.ts checks every name against the theme's
+ * stylesheet, so the two cannot drift apart unnoticed.
+ */
+export function cssVariable(category: string, key: string): string {
+  return `--charcoal-${[category, key]
+    .join('-')
+    .replace(/(.)([A-Z])/g, '$1-$2')
+    .replace(/([A-Z])([A-Z])/g, '$1-$2')
+    .toLowerCase()
+    .replaceAll('/', '-')
+    .replaceAll(' ', '-')
+    .replace(/(--)(\D)/g, '-$2')}`
+}
+
+/**
  * The token a literal resolves to, or — where the system offers several and the design
  * does not say which — the candidates that tied, so the pack can hand the choice over
  * instead of guessing.
@@ -240,14 +247,58 @@ const STATE =
  * file order: `#1f1f1f` is both `text/default` and `dark/blue/0`, and naming the palette
  * entry teaches the wrong vocabulary. Among equals the shallower key wins.
  */
+type Ranked = { token: Token | undefined; tied: string[] }
+
+/**
+ * A cache that lives as long as the token set its answers were computed from: two
+ * callers with two design systems never share one, and a server that keeps its tokens
+ * keeps the answers.
+ */
+export function cachePerTokens<C>(create: () => C): (tokens: Tokens) => C {
+  const caches = new WeakMap<Tokens, C>()
+  return (tokens) => {
+    let cache = caches.get(tokens)
+    if (!cache) {
+      cache = create()
+      caches.set(tokens, cache)
+    }
+    return cache
+  }
+}
+
+/**
+ * A screen asks about a few hundred distinct values across tens of thousands of nodes,
+ * and ranking is most of the time spent describing one.
+ */
+const rankedFor = cachePerTokens(() => new Map<string, Ranked>())
+
 export function rankTokens(
   property: string,
   literal: string | number | undefined,
   tokens: Tokens,
   prefer: Prefer = [],
-): { token: Token | undefined; tied: string[] } {
+): Ranked {
+  if (literal === undefined) {
+    return { token: undefined, tied: [] }
+  }
+  const ranked = rankedFor(tokens)
+  const key = `${property}\0${normalize(literal)}\0${JSON.stringify(prefer)}`
+  let answer = ranked.get(key)
+  if (!answer) {
+    answer = rank(property, literal, tokens, prefer)
+    ranked.set(key, answer)
+  }
+  return answer
+}
+
+function rank(
+  property: string,
+  literal: string | number,
+  tokens: Tokens,
+  prefer: Prefer,
+): Ranked {
   const rule = MATCH[property]
-  if (!rule || literal === undefined) {
+  if (!rule) {
     return { token: undefined, tied: [] }
   }
 

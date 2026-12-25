@@ -1,5 +1,11 @@
 import { expect, test } from 'vitest'
-import { imageFill, isFillTransform, materialsOf, surfaceRole } from './nodes'
+import {
+  flatten,
+  imageFill,
+  isFillTransform,
+  materialsOf,
+  surfaceRole,
+} from './nodes'
 import type { FigmaNode, Node } from './nodes'
 import { indexTokens, normalize, rankTokens } from './tokens'
 import type { TokenFile } from './tokens'
@@ -23,9 +29,7 @@ const node = (fields: Partial<Node> = {}): Node => ({
   width: 0,
   height: 0,
   depth: 0,
-  id: 'id',
   raw: figma(),
-  children: [],
   ...fields,
 })
 
@@ -136,13 +140,24 @@ test('a bitmap placement is not an element', () => {
     height: 194,
   })
   const real = node({ kind: 'rectangle', x: 10, y: 10, width: 40, height: 40 })
-  const bitmap = { ref: 'a', fit: 'cover' }
-  expect(isFillTransform(placement, parent, bitmap)).toBe(true)
-  expect(isFillTransform(real, parent, bitmap)).toBe(false)
-  expect(isFillTransform(real, undefined, bitmap)).toBe(false)
-  // An overflowing shape with no bitmap is a shape, not a placement — dropping it
-  // would delete a decoration the designer drew.
-  expect(isFillTransform(placement, parent, undefined)).toBe(false)
+  expect(isFillTransform(placement, parent)).toBe(true)
+  expect(isFillTransform(real, parent)).toBe(false)
+})
+
+test('an overflowing shape with no bitmap is a shape, not a placement', () => {
+  // Dropping it would delete a decoration the designer drew.
+  const box = (x: number, width: number) => ({ x, y: 0, width, height: 10 })
+  const tree = figma({
+    absoluteBoundingBox: box(0, 100),
+    children: [
+      figma({
+        id: 'shape',
+        type: 'RECTANGLE',
+        absoluteBoundingBox: box(-10, 200),
+      }),
+    ],
+  })
+  expect(flatten(tree, {}).map((n) => n.raw.id)).toEqual(['id', 'shape'])
 })
 
 test('reads an image fill and the object-fit its crop implies', () => {

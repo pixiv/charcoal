@@ -7,31 +7,19 @@
 import { mkdirSync } from 'node:fs'
 import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { nodeId } from './figma-describe.mjs'
 
 /** @import { FigmaNode } from './figma-describe.mjs' */
 
 /**
  * The credential, read where it is used.
  *
- * Importing this file for `loadTokens` should not reach into the environment for a
+ * Importing this file for `parseUrl` should not reach into the environment for a
  * secret it will never send, and a module-level copy outlives every request made with
  * it. The environment is the only place it lives.
  */
 function figmaAuth() {
   return { 'X-Figma-Token': process.env.FIGMA_TOKEN ?? '' }
-}
-
-/**
- * A node id as everything but a link spells it.
- *
- * Figma writes `110-8609` in a URL and `110:8609` everywhere else, so both the link
- * parser and `--node` have to agree on the conversion.
- *
- * @param {string} raw
- * @returns {string}
- */
-export function nodeId(raw) {
-  return raw.replace('-', ':').trim()
 }
 
 /**

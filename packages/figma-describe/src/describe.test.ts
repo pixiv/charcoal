@@ -82,8 +82,42 @@ test('describes a frame, for a reader and for a script', () => {
     tokens: tokensFor('light'),
     assets: new Map([['abc', 'design/assets/abc.png']]),
   })
-  expect(markdown).toMatchSnapshot()
-  expect(spec).toMatchSnapshot()
+  // The reading instructions between the two are fixed text, not a function of the design.
+  expect(markdown).toMatch(
+    /^# Screen\n\nFrame: 390×844px\.\n\nThe frame's own styles: background-color: var\(--charcoal-color-background-default\); flex-direction: column; gap: var\(--charcoal-space-20\)\n/,
+  )
+  expect(markdown.slice(markdown.indexOf('\n- ') + 1)).toBe(
+    [
+      '- frame "Follow" 100×40 at (16, 16)',
+      '  background-color: var(--charcoal-color-container-primary-default)',
+      '  - text "label" 84×22 at (24, 28)',
+      '    text: "フォローする"',
+      '    color: var(--charcoal-color-text-on-primary-default)',
+      '- instance "Field" 200×40 at (16, 70) — `TextField`',
+      '  text: "検索"',
+      '- rectangle "photo" 200×100 at (16, 120)',
+      '  image: design/assets/abc.png; object-fit: cover',
+      '',
+    ].join('\n'),
+  )
+
+  // The same elements, as facts: one per line above, with the same boxes and styles.
+  expect(spec.name).toBe('Screen')
+  expect(spec.frame).toEqual({ width: 390, height: 844 })
+  expect(
+    spec.nodes.map(
+      (n) =>
+        `${n.parentId} > ${n.id} ${n.kind} "${n.name}" depth ${n.depth}` +
+        ` ${n.width}×${n.height} at (${n.x}, ${n.y})` +
+        `${n.text ? ` text ${JSON.stringify(n.text)}` : ''}` +
+        `${n.styles.map((style) => ` | ${style}`).join('')}`,
+    ),
+  ).toEqual([
+    '1:1 > 1:2 frame "Follow" depth 1 100×40 at (16, 16) | background-color: var(--charcoal-color-container-primary-default)',
+    '1:2 > 1:4 text "label" depth 2 84×22 at (24, 28) text "フォローする" | color: var(--charcoal-color-text-on-primary-default)',
+    '1:1 > 1:5 instance "Field" depth 1 200×40 at (16, 70)',
+    '1:1 > 1:6 rectangle "photo" depth 1 200×100 at (16, 120)',
+  ])
 })
 
 test('a part keeps the surface it sits on, and is measured from itself', () => {
@@ -112,8 +146,31 @@ test('a part keeps the surface it sits on, and is measured from itself', () => {
 test('opens the instance that was asked for, and gives a lone text its words', () => {
   const markdown = (only: string) =>
     describeFigma({ document: screen, components, only }).markdown
+  expect(markdown('1:5')).toMatch(/^# Field — `TextField`\n/)
   expect(markdown('1:5')).toContain('- text "value" 60×22 at (4, 4)')
   expect(markdown('1:4')).toContain('\ntext: "フォローする"\n')
+})
+
+test('describes a part inside an instance when that part is what was asked for', () => {
+  const field = screen.children?.[1]
+  if (!field) throw new Error('fixture has no instance')
+  const part: FigmaNode = {
+    id: 'I1:5;9:2',
+    type: 'FRAME',
+    name: 'box',
+    ...box(116, 120, 200, 40),
+    children: field.children,
+  }
+  const document = { ...screen, children: [{ ...field, children: [part] }] }
+  const { markdown, spec } = describeFigma({ document, only: 'I1:5;9:2' })
+  expect(markdown).toContain('- text "value" 60×22 at (4, 4)')
+  expect(spec.nodes.map((node) => node.name)).toEqual(['value'])
+})
+
+test('takes a node id as a link writes it', () => {
+  expect(describeFigma({ document: screen, only: '1-2' }).spec.name).toBe(
+    'Follow',
+  )
 })
 
 test('a screen taken out of its file is described as it is on its own', () => {
