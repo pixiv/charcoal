@@ -1,7 +1,10 @@
 import { readFileSync } from 'fs'
 import { join } from 'path'
 import { fileURLToPath } from 'url'
+import prettier from 'prettier'
 import { stringify } from 'yaml'
+import { createTokenObject } from '../src/token-object/index.ts'
+import type { TokenDictionary } from '../src/token-object/types.ts'
 
 /**
  * Renders the theme as a DESIGN.md (https://github.com/google-labs-code/design.md, version
@@ -9,108 +12,60 @@ import { stringify } from 'yaml'
  * prose. `DESIGN.md` is the snapshot of this; `vitest -u` updates it after a token change.
  */
 
-type TokenTree = { [key: string]: TokenTree | { value: string } }
+type Tree = { [key: string]: Tree | string }
 type Mode = 'light' | 'dark'
 
+const designMdPath = fileURLToPath(new URL('../DESIGN.md', import.meta.url))
 const jsonDir = fileURLToPath(new URL('../src/json', import.meta.url))
-const readJson = (file: string): TokenTree =>
-  JSON.parse(readFileSync(join(jsonDir, file), 'utf8')) as TokenTree
+const readJson = (file: string) =>
+  JSON.parse(readFileSync(join(jsonDir, file), 'utf8')) as TokenDictionary
+const base = readJson('base.json')
+const tokensFor = (mode: Mode) =>
+  createTokenObject(readJson(`pixiv-${mode}.json`), base) as unknown as Tree
 
-function flatten(tree: TokenTree, path: string[] = []): [string, string][] {
-  return Object.entries(tree).flatMap(([key, node]) =>
-    'value' in node && typeof node.value === 'string'
-      ? [[[...path, key].join('.'), node.value] as [string, string]]
-      : flatten(node as TokenTree, [...path, key]),
+/** `{ caption: { m: '14px' } }` → `[['caption-m', '14px']]`, as the tailwind v2 preset names them. */
+const flatten = (tree: Tree, prefix = ''): [string, string][] =>
+  Object.entries(tree).flatMap(([key, node]) =>
+    typeof node === 'string'
+      ? [[prefix + key, node] as [string, string]]
+      : flatten(node, `${prefix}${key}-`),
   )
-}
+const px = (value: string) => parseFloat(value)
 
-function resolverFor(trees: TokenTree[]) {
-  const table = new Map(trees.flatMap((tree) => flatten(tree)))
-  const resolve = (
-    value: string | undefined,
-    depth = 0,
-  ): string | undefined => {
-    if (value === undefined || depth > 20) return undefined
-    const reference = /^\{(.+)\}$/.exec(value)
-    return reference ? resolve(table.get(reference[1]), depth + 1) : value
-  }
-  return { table, get: (key: string) => resolve(table.get(key)) }
-}
-
-type Nested = { [key: string]: Nested | string }
-
-/** `container/primary/default` → nested keys. A key that is both a value and a group keeps the value as `base`. */
-function nest(entries: [string, string][]): Nested {
-  const root: Nested = {}
-  for (const [path, value] of entries) {
-    const parts = path.split('/')
-    let node = root
-    for (const part of parts.slice(0, -1)) {
-      const next = node[part]
-      if (typeof next === 'string') node[part] = { base: next }
-      node = (node[part] ??= {}) as Nested
-    }
-    const last = parts[parts.length - 1]
-    const existing = node[last]
-    if (typeof existing === 'object') existing.base = value
-    else node[last] = value
-  }
-  return root
-}
-
-const TEXT_STYLES: [name: string, key: string, weight: number][] = [
-  ['body', 'body', 400],
-  ['paragraph', 'paragraph', 400],
-  ['caption-m', 'caption/m', 400],
-  ['caption-s', 'caption/s', 400],
-  ...['xxxl', 'xxl', 'xl', 'l', 'm', 's', 'xs', 'xxs', 'xxxs'].map(
-    (size): [string, string, number] => [
-      `heading-${size}`,
-      `heading/${size}`,
-      700,
-    ],
-  ),
-]
-const RADII = ['xs', 's', 'm', 'l', 'xl', 'xxl', 'oval']
-const LAYOUT = [
-  '10',
-  '20',
-  '25',
-  '30',
-  '40',
-  '50',
-  '60',
-  '70',
-  '80',
-  '90',
-  '100',
-]
-const TARGETS = ['xs', 's', 'm', 'l']
+/** A scale from smallest to largest; 0px is the absence of the property, not a step. */
+const scale = (tree: Tree, prefix = '') =>
+  flatten(tree, prefix)
+    .filter(([, value]) => px(value) !== 0)
+    .sort(([, a], [, b]) => px(a) - px(b))
 
 const ref = (path: string) => `{${path}}`
 const color = (path: string) => ref(`colors.light.${path}`)
-const button = (container: string, text: string) => ({
-  backgroundColor: color(`container.${container}.default`),
-  textColor: color(`text.${text}.default`),
-  typography: ref('typography.body'),
-  rounded: ref('rounded.oval'),
-  height: ref('spacing.target-m'),
+/** The one hand-written part: the Figma tokens carry no component data. */
+const button = (
+  name: string,
+  container: string,
+  text: string,
+  states = false,
+) => ({
+  [name]: {
+    backgroundColor: color(`container.${container}.default`),
+    textColor: color(text),
+    typography: ref('typography.body'),
+    rounded: ref('rounded.oval'),
+    height: ref('spacing.target-m'),
+  },
+  ...(states &&
+    Object.fromEntries(
+      ['hover', 'press'].map((state) => [
+        `${name}-${state}`,
+        { backgroundColor: color(`container.${container}.${state}`) },
+      ]),
+    )),
 })
 const COMPONENTS = {
-  'button-default': {
-    ...button('secondary', 'default'),
-    textColor: color('text.default'),
-  },
-  'button-default-hover': {
-    backgroundColor: color('container.secondary.hover'),
-  },
-  'button-default-press': {
-    backgroundColor: color('container.secondary.press'),
-  },
-  'button-primary': button('primary', 'on-primary'),
-  'button-primary-hover': { backgroundColor: color('container.primary.hover') },
-  'button-primary-press': { backgroundColor: color('container.primary.press') },
-  'button-negative': button('negative', 'on-negative'),
+  ...button('button-default', 'secondary', 'text.default', true),
+  ...button('button-primary', 'primary', 'text.on-primary.default', true),
+  ...button('button-negative', 'negative', 'text.on-negative.default'),
   'icon-button': {
     textColor: color('icon.default'),
     rounded: ref('rounded.oval'),
@@ -138,24 +93,35 @@ const nested = (markdown: string) =>
     .replace(/^(#{2,5}) /gm, '#$1 ')
     .trim()
 
+const skill = readSkill('SKILL.md')
+
 /** The body of one `##` section of SKILL.md. */
 function skillSection(heading: string) {
-  const skill = readSkill('SKILL.md')
-  const start = skill.indexOf(`\n## ${heading}\n`)
+  const marker = `\n## ${heading}\n`
+  const start = skill.indexOf(marker)
   if (start === -1)
     throw new Error(`DESIGN.md: SKILL.md has no section ${heading}`)
-  const body = skill.slice(start + heading.length + 5)
+  const body = skill.slice(start + marker.length)
   const end = body.indexOf('\n## ')
   return (end === -1 ? body : body.slice(0, end)).trim()
 }
 
-function renderProse() {
+/** Rewrites skill-only wording; throws once SKILL.md no longer has it, instead of leaking it. */
+function rewrite(text: string, from: string | RegExp, to: string) {
+  if (!(typeof from === 'string' ? text.includes(from) : from.test(text)))
+    throw new Error(`DESIGN.md: SKILL.md no longer contains ${String(from)}`)
+  return text.replace(from, to)
+}
+
+function renderGuidelines() {
   const reference = (name: string) => nested(readSkill(`references/${name}.md`))
-  const rules = skillSection('読む前に外さないこと').replace(
+  const rules = rewrite(
+    skillSection('読む前に外さないこと'),
     /^参照を開かずに.*\n+/m,
     '',
   )
-  const order = skillSection('判断の順番').replace(
+  const order = rewrite(
+    skillSection('判断の順番'),
     '`references/design-philosophy.md` の原則',
     'Overview の原則',
   )
@@ -208,68 +174,80 @@ ${order}
 `
 }
 
-export function renderDesignMd(): string {
-  const base = readJson('base.json')
-  const themes: Record<Mode, TokenTree> = {
-    light: readJson('pixiv-light.json'),
-    dark: readJson('pixiv-dark.json'),
-  }
+export async function renderDesignMd(): Promise<string> {
+  const light = tokensFor('light')
+  const dark = tokensFor('dark')
+  const text = light.text as Tree
+  const weight = text['font-weight'] as Record<'bold' | 'regular', string>
+  const lineHeights = Object.fromEntries(flatten(text['line-height'] as Tree))
+  const fontFamily = (base.text['font-family/sans'] as { value: string }).value
 
-  const colors: Nested = {}
-  for (const mode of Object.keys(themes) as Mode[]) {
-    const { table, get } = resolverFor([base, themes[mode]])
-    const entries = [...table.keys()]
-      .filter((key) =>
-        /^color\.(text|container|background|border|icon)\//.test(key),
-      )
-      .flatMap((key): [string, string][] => {
-        const value = get(key)
-        return value === undefined ? [] : [[key.replace(/^color\./, ''), value]]
-      })
-    colors[mode] = nest(entries)
-  }
+  // Regular before bold, then largest first. A style that repeats another one's
+  // values (caption-s-10 is caption-s) is an alias, not a style of its own.
+  const styles = flatten(text['font-size'] as Tree)
+    .map(([name, fontSize]) => ({
+      name,
+      fontSize,
+      lineHeight: lineHeights[name],
+      fontWeight: name.startsWith('heading') ? weight.bold : weight.regular,
+    }))
+    .sort(
+      (a, b) =>
+        px(a.fontWeight) - px(b.fontWeight) ||
+        px(b.fontSize) - px(a.fontSize) ||
+        px(a.lineHeight) - px(b.lineHeight),
+    )
+    .filter(
+      (style, i, all) =>
+        all.findIndex(
+          (other) =>
+            other.fontSize === style.fontSize &&
+            other.lineHeight === style.lineHeight &&
+            other.fontWeight === style.fontWeight,
+        ) === i,
+    )
 
-  const light = resolverFor([base, themes.light])
-  const value = (key: string) => {
-    const resolved = light.get(key)
-    if (resolved === undefined)
-      throw new Error(`DESIGN.md: token ${key} does not resolve`)
-    return resolved
-  }
+  // component repeats layout's steps and padding is a one-off, as tailwind drops gap/padding.
+  const space = light.space as Tree
+  const spacing = Object.entries(space)
+    .filter(([group]) => group !== 'component' && group !== 'padding')
+    .flatMap(([group, steps]) => scale(steps as Tree, `${group}-`))
 
-  const fontFamily = value('text.font-family/sans')
   const frontMatter = {
     version: 'alpha',
     name: 'charcoal',
     description:
       "pixiv's design system. Generated from @charcoal-ui/theme; do not edit by hand.",
-    colors: { primary: value('color.container/primary/default'), ...colors },
+    colors: {
+      primary: (((light.color as Tree).container as Tree).primary as Tree)
+        .default,
+      light: light.color,
+      dark: dark.color,
+    },
     typography: Object.fromEntries(
-      TEXT_STYLES.map(([name, key, weight]) => [
-        name,
-        {
-          fontFamily,
-          fontSize: value(`text.font-size/${key}`),
-          lineHeight: value(`text.line-height/${key}`),
-          fontWeight: String(weight),
-        },
-      ]),
+      styles.map(({ name, ...style }) => [name, { fontFamily, ...style }]),
     ),
-    rounded: Object.fromEntries(
-      RADII.map((radius) => [radius, value(`radius.${radius}`)]),
-    ),
-    spacing: Object.fromEntries([
-      ...LAYOUT.map((step) => [
-        `layout-${step}`,
-        value(`space.layout/${step}`),
-      ]),
-      ...TARGETS.map((size) => [
-        `target-${size}`,
-        value(`space.target/${size}`),
-      ]),
-    ]),
+    rounded: Object.fromEntries(scale(light.radius as Tree)),
+    spacing: Object.fromEntries(spacing),
     components: COMPONENTS,
   }
 
-  return `---\n${stringify(frontMatter, { lineWidth: 0 })}---\n\n${renderProse()}`
+  const markdown = `---\n${stringify(frontMatter, { lineWidth: 0 })}---\n\n${renderGuidelines()}`
+  // COMPONENTS and the prose are hand-written: fail when Figma drops a token they name.
+  for (const [, path] of markdown.matchAll(
+    /\{((?:colors|typography|rounded|spacing)\.[^}]+)\}/g,
+  )) {
+    const node = path
+      .split('.')
+      .reduce<unknown>(
+        (node, key) => (node as Record<string, unknown> | undefined)?.[key],
+        frontMatter,
+      )
+    if (node === undefined)
+      throw new Error(`DESIGN.md: ${path} is not a token it defines`)
+  }
+  return prettier.format(markdown, {
+    ...(await prettier.resolveConfig(designMdPath)),
+    parser: 'markdown',
+  })
 }

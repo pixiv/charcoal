@@ -14,8 +14,8 @@ colors:
       default: rgba(0, 0, 0, 0.42)
       disable: rgba(0, 0, 0, 0.09)
       focus:
-        "1": rgba(31, 117, 188, 1)
-        "2": rgba(188, 222, 252, 1)
+        '1': rgba(31, 117, 188, 1)
+        '2': rgba(188, 222, 252, 1)
         legacy: rgba(0, 150, 250, 0.32)
       hover: rgba(0, 0, 0, 0.555)
       hud: rgba(255, 255, 255, 1)
@@ -209,8 +209,8 @@ colors:
       default: rgba(255, 255, 255, 0.36)
       disable: rgba(255, 255, 255, 0.045)
       focus:
-        "1": rgba(114, 181, 245, 1)
-        "2": rgba(39, 84, 126, 1)
+        '1': rgba(114, 181, 245, 1)
+        '2': rgba(39, 84, 126, 1)
         legacy: rgba(0, 150, 250, 0.32)
       hover: rgba(255, 255, 255, 0.44)
       hud: rgba(31, 31, 31, 1)
@@ -399,67 +399,67 @@ typography:
     fontFamily: Sarasa UI J
     fontSize: 16px
     lineHeight: 24px
-    fontWeight: "400"
+    fontWeight: '400'
   paragraph:
     fontFamily: Sarasa UI J
     fontSize: 16px
     lineHeight: 28px
-    fontWeight: "400"
+    fontWeight: '400'
   caption-m:
     fontFamily: Sarasa UI J
     fontSize: 14px
     lineHeight: 20px
-    fontWeight: "400"
+    fontWeight: '400'
   caption-s:
     fontFamily: Sarasa UI J
     fontSize: 12px
     lineHeight: 18px
-    fontWeight: "400"
+    fontWeight: '400'
   heading-xxxl:
     fontFamily: Sarasa UI J
     fontSize: 40px
     lineHeight: 52px
-    fontWeight: "700"
+    fontWeight: '700'
   heading-xxl:
     fontFamily: Sarasa UI J
     fontSize: 36px
     lineHeight: 44px
-    fontWeight: "700"
+    fontWeight: '700'
   heading-xl:
     fontFamily: Sarasa UI J
     fontSize: 32px
     lineHeight: 40px
-    fontWeight: "700"
+    fontWeight: '700'
   heading-l:
     fontFamily: Sarasa UI J
     fontSize: 28px
     lineHeight: 36px
-    fontWeight: "700"
+    fontWeight: '700'
   heading-m:
     fontFamily: Sarasa UI J
     fontSize: 25px
     lineHeight: 32px
-    fontWeight: "700"
+    fontWeight: '700'
   heading-s:
     fontFamily: Sarasa UI J
     fontSize: 22px
     lineHeight: 28px
-    fontWeight: "700"
+    fontWeight: '700'
   heading-xs:
     fontFamily: Sarasa UI J
     fontSize: 20px
     lineHeight: 28px
-    fontWeight: "700"
+    fontWeight: '700'
   heading-xxs:
     fontFamily: Sarasa UI J
     fontSize: 18px
     lineHeight: 24px
-    fontWeight: "700"
+    fontWeight: '700'
   heading-xxxs:
     fontFamily: Sarasa UI J
     fontSize: 14px
     lineHeight: 20px
-    fontWeight: "700"
+    fontWeight: '700'
 rounded:
   xs: 2px
   s: 4px
@@ -486,41 +486,41 @@ spacing:
   target-l: 48px
 components:
   button-default:
-    backgroundColor: "{colors.light.container.secondary.default}"
-    textColor: "{colors.light.text.default}"
-    typography: "{typography.body}"
-    rounded: "{rounded.oval}"
-    height: "{spacing.target-m}"
+    backgroundColor: '{colors.light.container.secondary.default}'
+    textColor: '{colors.light.text.default}'
+    typography: '{typography.body}'
+    rounded: '{rounded.oval}'
+    height: '{spacing.target-m}'
   button-default-hover:
-    backgroundColor: "{colors.light.container.secondary.hover}"
+    backgroundColor: '{colors.light.container.secondary.hover}'
   button-default-press:
-    backgroundColor: "{colors.light.container.secondary.press}"
+    backgroundColor: '{colors.light.container.secondary.press}'
   button-primary:
-    backgroundColor: "{colors.light.container.primary.default}"
-    textColor: "{colors.light.text.on-primary.default}"
-    typography: "{typography.body}"
-    rounded: "{rounded.oval}"
-    height: "{spacing.target-m}"
+    backgroundColor: '{colors.light.container.primary.default}'
+    textColor: '{colors.light.text.on-primary.default}'
+    typography: '{typography.body}'
+    rounded: '{rounded.oval}'
+    height: '{spacing.target-m}'
   button-primary-hover:
-    backgroundColor: "{colors.light.container.primary.hover}"
+    backgroundColor: '{colors.light.container.primary.hover}'
   button-primary-press:
-    backgroundColor: "{colors.light.container.primary.press}"
+    backgroundColor: '{colors.light.container.primary.press}'
   button-negative:
-    backgroundColor: "{colors.light.container.negative.default}"
-    textColor: "{colors.light.text.on-negative.default}"
-    typography: "{typography.body}"
-    rounded: "{rounded.oval}"
-    height: "{spacing.target-m}"
+    backgroundColor: '{colors.light.container.negative.default}'
+    textColor: '{colors.light.text.on-negative.default}'
+    typography: '{typography.body}'
+    rounded: '{rounded.oval}'
+    height: '{spacing.target-m}'
   icon-button:
-    textColor: "{colors.light.icon.default}"
-    rounded: "{rounded.oval}"
-    size: "{spacing.target-m}"
+    textColor: '{colors.light.icon.default}'
+    rounded: '{rounded.oval}'
+    size: '{spacing.target-m}'
   text-field:
-    backgroundColor: "{colors.light.container.tertiary.default}"
-    textColor: "{colors.light.text.default}"
-    typography: "{typography.body}"
-    rounded: "{rounded.s}"
-    height: "{spacing.target-m}"
+    backgroundColor: '{colors.light.container.tertiary.default}'
+    textColor: '{colors.light.text.default}'
+    typography: '{typography.body}'
+    rounded: '{rounded.s}'
+    height: '{spacing.target-m}'
 ---
 
 ## Overview
