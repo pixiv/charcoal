@@ -13,7 +13,7 @@ const SvgImage = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
   >
     <path
       clipRule="evenodd"
-      d="M6 4a3 3 0 00-3 3v10a3 3 0 003 3h12a3 3 0 003-3V7a3 3 0 00-3-3H6zm13 8.5l-4 2-6-3-4 2V17a1 1 0 001 1h12a1 1 0 001-1v-4.5zM18 9a2 2 0 11-4 0 2 2 0 014 0z"
+      d="M6 4a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm13 8.5-4 2-6-3-4 2V17a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1zM18 9a2 2 0 1 1-4 0 2 2 0 0 1 4 0"
       fill="currentColor"
       fillRule="evenodd"
     />

@@ -16,18 +16,18 @@ const SvgBookmarkOff = (
   >
     <path
       clipRule="evenodd"
-      d="M5 11l5 2.5V3a2 2 0 00-2-2H2a2 2 0 00-2 2v10.5L5 11zm-4 .882l4-2 4 2V3a1 1 0 00-1-1H2a1 1 0 00-1 1v8.882z"
+      d="m5 11 5 2.5V3a2 2 0 0 0-2-2H2a2 2 0 0 0-2 2v10.5zm-4 .882 4-2 4 2V3a1 1 0 0 0-1-1H2a1 1 0 0 0-1 1z"
       fill="currentColor"
       fillRule="evenodd"
     />
     <path
       clipRule="evenodd"
-      d="M1 11.882l4-2 4 2V3a1 1 0 00-1-1H2a1 1 0 00-1 1v8.882z"
+      d="m1 11.882 4-2 4 2V3a1 1 0 0 0-1-1H2a1 1 0 0 0-1 1z"
       fill="#fff"
       fillRule="evenodd"
     />
     <path
-      d="M9 11.882V3a1 1 0 00-1-1H2a1 1 0 00-1 1v8.882l4-2 4 2z"
+      d="M9 11.882V3a1 1 0 0 0-1-1H2a1 1 0 0 0-1 1v8.882l4-2z"
       fill="#fff"
     />
   </svg>

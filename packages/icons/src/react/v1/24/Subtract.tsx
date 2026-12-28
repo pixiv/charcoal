@@ -14,7 +14,7 @@ const SvgSubtract = (
     ref={ref}
     {...props}
   >
-    <path d="M18 10a2 2 0 110 4H6a2 2 0 110-4h12z" fill="currentColor" />
+    <path d="M18 10a2 2 0 1 1 0 4H6a2 2 0 1 1 0-4z" fill="currentColor" />
   </svg>
 )
 export const IconSubtract24: ReturnType<
