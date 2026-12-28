@@ -12,7 +12,7 @@ const SvgMenu = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
     {...props}
   >
     <path
-      d="M8 9.086L4.957 6.043a1 1 0 00-1.414 1.414L8 11.914l4.457-4.457a1 1 0 00-1.414-1.414L8 9.086z"
+      d="M8 9.086 4.957 6.043a1 1 0 0 0-1.414 1.414L8 11.914l4.457-4.457a1 1 0 0 0-1.414-1.414z"
       fill="currentColor"
     />
   </svg>

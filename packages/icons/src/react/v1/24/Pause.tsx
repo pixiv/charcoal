@@ -13,12 +13,12 @@ const SvgPause = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
   >
     <path
       clipRule="evenodd"
-      d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"
+      d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10"
       fill="currentColor"
       fillRule="evenodd"
     />
     <path
-      d="M9 8a1 1 0 00-1 1v6a1 1 0 001 1h1a1 1 0 001-1V9a1 1 0 00-1-1H9zm5 0a1 1 0 00-1 1v6a1 1 0 001 1h1a1 1 0 001-1V9a1 1 0 00-1-1h-1z"
+      d="M9 8a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1zm5 0a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1z"
       fill="#fff"
     />
   </svg>

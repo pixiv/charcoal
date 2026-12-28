@@ -1,2 +1,2 @@
 /** This file is auto generated. DO NOT EDIT BY HAND. */
-export default "<svg  xmlns=\"http://www.w3.org/2000/svg\"  fill=\"none\"  height=\"24\"  viewBox=\"0 0 24 24\"  width=\"24\"><path    clip-rule=\"evenodd\"    d=\"M4.648 17.192l-.451 3.611 4.252-.531a9 9 0 10-3.801-3.08zM12 19a6.97 6.97 0 01-3.223-.785L6.5 18.5l.236-1.886A7 7 0 1112 19z\"    fill=\"currentColor\"    fill-rule=\"evenodd\"  /></svg>"
+export default "<svg  xmlns=\"http://www.w3.org/2000/svg\"  fill=\"none\"  height=\"24\"  viewBox=\"0 0 24 24\"  width=\"24\"><path    clip-rule=\"evenodd\"    d=\"m4.648 17.192-.451 3.611 4.252-.531a9 9 0 1 0-3.801-3.08M12 19a7 7 0 0 1-3.223-.785L6.5 18.5l.236-1.886A7 7 0 1 1 12 19\"    fill=\"currentColor\"    fill-rule=\"evenodd\"  /></svg>"

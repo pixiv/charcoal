@@ -15,7 +15,7 @@ const SvgFrameSize = (
     {...props}
   >
     <path
-      d="M2 2v5a1 1 0 002 0V4h3a1 1 0 000-2H2zm20 0h-5a1 1 0 100 2h3v3a1 1 0 102 0V2zm0 20h-5a1 1 0 110-2h3v-3a1 1 0 112 0v5zM2 22h5a1 1 0 100-2H4v-3a1 1 0 10-2 0v5z"
+      d="M2 2v5a1 1 0 0 0 2 0V4h3a1 1 0 0 0 0-2zm20 0h-5a1 1 0 1 0 0 2h3v3a1 1 0 1 0 2 0zm0 20h-5a1 1 0 1 1 0-2h3v-3a1 1 0 1 1 2 0zM2 22h5a1 1 0 1 0 0-2H4v-3a1 1 0 1 0-2 0z"
       fill="currentColor"
     />
   </svg>

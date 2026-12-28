@@ -12,7 +12,7 @@ const SvgExpand = (props: SVGProps<SVGSVGElement>, ref: Ref<SVGSVGElement>) => (
     {...props}
   >
     <path
-      d="M9 12V9h3a1 1 0 100-2H7v5a1 1 0 102 0zm11-3h3v3a1 1 0 102 0V7h-5a1 1 0 100 2zM9 23h3a1 1 0 110 2H7v-5a1 1 0 112 0v3zm14-3v3h-3a1 1 0 100 2h5v-5a1 1 0 10-2 0z"
+      d="M9 12V9h3a1 1 0 1 0 0-2H7v5a1 1 0 1 0 2 0m11-3h3v3a1 1 0 1 0 2 0V7h-5a1 1 0 1 0 0 2M9 23h3a1 1 0 1 1 0 2H7v-5a1 1 0 1 1 2 0zm14-3v3h-3a1 1 0 1 0 0 2h5v-5a1 1 0 1 0-2 0"
       fill="currentColor"
     />
   </svg>

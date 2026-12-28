@@ -16,7 +16,7 @@ const SvgMobilePhone = (
   >
     <path
       clipRule="evenodd"
-      d="M16 2H8a2 2 0 00-2 2v16a2 2 0 002 2h8a2 2 0 002-2V4a2 2 0 00-2-2zm-3 18a1 1 0 11-2 0 1 1 0 012 0z"
+      d="M16 2H8a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2m-3 18a1 1 0 1 1-2 0 1 1 0 0 1 2 0"
       fill="currentColor"
       fillRule="evenodd"
     />

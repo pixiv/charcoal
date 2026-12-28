@@ -15,7 +15,7 @@ const SvgBookmarkOn = (
     {...props}
   >
     <path
-      d="M11 2H5a2 2 0 00-2 2v10l5-2.5 5 2.5V4a2 2 0 00-2-2z"
+      d="M11 2H5a2 2 0 0 0-2 2v10l5-2.5 5 2.5V4a2 2 0 0 0-2-2"
       fill="currentColor"
     />
   </svg>
