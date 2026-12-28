@@ -128,7 +128,7 @@ function applyReplace(
 type Color4 = readonly [number, number, number, number]
 
 /**
- * NOTE: alpha component must be in range from 0.0 to 1.0. (0.0 represents a fully transparent)
+ * NOTE: alpha component must be in range from 0.0 to 1.0. (0.0 represents fully transparent)
  *
  * @param src `[r, g, b, alpha]` Background
  * @param dst `[r, g, b, alpha]` Foreground
