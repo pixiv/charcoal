@@ -281,6 +281,15 @@ importers:
         specifier: workspace:*
         version: link:../theme
 
+  packages/design-token-resolver:
+    dependencies:
+      '@charcoal-ui/tailwind-config':
+        specifier: workspace:*
+        version: link:../tailwind-config
+      '@charcoal-ui/theme':
+        specifier: workspace:*
+        version: link:../theme
+
   packages/foundation: {}
 
   packages/icon-files: {}
